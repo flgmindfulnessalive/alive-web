@@ -107,8 +107,8 @@ h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1;margin:0}
 /* clientes */
 .clientes{margin-top:34px;max-width:100%;min-width:0}.clientes .k{font-family:var(--fm);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-ink);margin:0 0 14px}
 .cinta{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.cinta ul{display:flex;gap:48px;align-items:center;list-style:none;margin:0;padding:0 32px;flex-shrink:0;animation:cinta 40s linear infinite}
-.cinta img{height:38px;width:auto;filter:brightness(0) invert(1);opacity:.7;transition:opacity .2s}.cinta li:hover img{opacity:1}
+.cinta ul{display:flex;gap:14px;align-items:center;list-style:none;margin:0;padding:0 7px;flex-shrink:0;animation:cinta 30s linear infinite}
+.cinta li{background:#fff;border-radius:12px;height:64px;padding:0 22px;display:flex;align-items:center;flex-shrink:0}.cinta img{height:34px;width:auto;max-width:150px;object-fit:contain}
 .cinta:hover ul{animation-play-state:paused}.cinta.fija{-webkit-mask-image:none;mask-image:none}.cinta.fija ul{animation:none;padding:0;flex-wrap:wrap;row-gap:18px}
 @keyframes cinta{to{transform:translateX(-100%)}}
 @media (prefers-reduced-motion:reduce){.cinta{flex-wrap:wrap;justify-content:center}.cinta ul{animation:none;flex-wrap:wrap;justify-content:center}.cinta ul[aria-hidden]{display:none}}
@@ -180,7 +180,7 @@ h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1;margin:0}
   <p class="nota">* Garantía de reemplazo de 3, 4 o 6 meses según el nivel del puesto.</p>
   <div class="hero__trust"><img src="img/eduardo.webp" alt="" width="480" height="526"><span>Eduardo Lulli Arrarte, fundador de ENLACE y creador de FLOW. Desde 2012, miles de vacantes cubiertas.</span></div>
   <div class="clientes" role="region" aria-label="Empresas que confían en ENLACE"><p class="k">Empresas que confían en ENLACE</p>
-<div class="cinta fija"><ul><li><img src="img/clientes/contrans.webp" alt="Contrans" loading="lazy" height="44"></li><li><img src="img/clientes/crepier.svg" alt="Crepier" loading="lazy" height="44"></li></ul></div></div>
+<div class="cinta"><ul><li><img src="img/clientes/contrans.webp" alt="Contrans" loading="lazy" height="44"></li><li><img src="img/clientes/crepier.svg" alt="Crepier" loading="lazy" height="44"></li><li><img src="img/clientes/rey.png" alt="Corporación Rey" loading="lazy" height="44"></li><li><img src="img/clientes/labocer.png" alt="Labocer" loading="lazy" height="44"></li><li><img src="img/clientes/nazca-tex.png" alt="Nazca Tex" loading="lazy" height="44"></li><li><img src="img/clientes/lc-consulting.png" alt="LC Consulting" loading="lazy" height="44"></li></ul><ul aria-hidden="true"><li><img src="img/clientes/contrans.webp" alt="" data-n="Contrans" loading="lazy" height="44"></li><li><img src="img/clientes/crepier.svg" alt="" data-n="Crepier" loading="lazy" height="44"></li><li><img src="img/clientes/rey.png" alt="" data-n="Corporación Rey" loading="lazy" height="44"></li><li><img src="img/clientes/labocer.png" alt="" data-n="Labocer" loading="lazy" height="44"></li><li><img src="img/clientes/nazca-tex.png" alt="" data-n="Nazca Tex" loading="lazy" height="44"></li><li><img src="img/clientes/lc-consulting.png" alt="" data-n="LC Consulting" loading="lazy" height="44"></li></ul></div></div>
  </div>
  <div class="form-card" id="terna">
  <h2>Solicita una reunión</h2>
