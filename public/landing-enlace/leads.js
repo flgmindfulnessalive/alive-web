@@ -14,7 +14,7 @@
    - Solo da por enviado si el receptor responde 2xx. Si falla, ofrece WhatsApp y nunca dice «enviado».
    - Dispara generate_lead (dataLayer) una sola vez: en la página de gracias o, si no hay, al mostrar el mensaje de éxito.
    - Mide los contactos fuera del formulario: evento «contacto» con canal whatsapp, calendly, telefono o correo.
-     WhatsApp sale con «[Ref. CODIGO-FUENTE]» y Calendly con UTM (y gclid/fbclid en utm_content) para cargarlos en el CRM con su origen.
+     WhatsApp empieza con «[Ref. CODIGO-FUENTE]» y Calendly con UTM (y gclid/fbclid en utm_content) para cargarlos en el CRM con su origen.
    Atributos opcionales del form: data-msg-ok, data-msg-error, data-wa-texto, data-wa-enlace (para la versión en inglés u otros textos). */
 (function () {
   'use strict';
@@ -229,7 +229,7 @@
       var u = new URL(href);
       if (canal === 'whatsapp') {
         var t = u.searchParams.get('text') || ('Hola ' + marca + ', quiero hacer una consulta.');
-        if (t.indexOf('[Ref. ') < 0) u.searchParams.set('text', t + ' [Ref. ' + codigo + ']');
+        if (t.indexOf('[Ref. ') < 0) u.searchParams.set('text', '[Ref. ' + codigo + '] ' + t);
         a.setAttribute('href', u.toString());
       } else if (canal === 'calendly') {
         var o = origen || {};

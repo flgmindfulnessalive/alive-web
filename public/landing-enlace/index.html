@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#081c30">
 <link rel="icon" type="image/png" href="img/emblema.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#081c30;--ink-2:#0c2843;--navy:#11568b;--cian:#048fc0;--cian-2:#22a7d6;--verde:#34a96c;--verde-t:#237a4d;
 --cta:#c43d05;--cta-h:#a83404;--paper:#f5f7f9;--paper-2:#eef2f6;--line:#dde5ec;--line-ink:#1d3b57;--text:#132537;--muted:#5c7286;--muted-ink:#8fb0c9;
@@ -30,7 +30,7 @@ h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1;margin:0}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 .skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--ink);padding:8px 14px;border-radius:8px;z-index:99}.skip:focus{left:8px}
 :focus-visible{outline:3px solid var(--cian-2);outline-offset:2px}
-.eyebrow{font-family:var(--fm);font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);display:inline-block;margin-bottom:14px}
+.eyebrow{font-family:var(--fm);font-size:12.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--navy);display:inline-block;margin-bottom:14px}
 .dark .eyebrow{color:var(--cian-2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15.5px var(--fb);padding:14px 22px;border-radius:10px;border:0;cursor:pointer;text-decoration:none;transition:background .2s,transform .2s;min-height:48px}
 .btn-cta{background:var(--cta);color:#fff}.btn-cta:hover{background:var(--cta-h)}
@@ -103,7 +103,7 @@ h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1;margin:0}
 .pasos li::before{counter-increment:p;content:counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--fd);font-weight:800;margin-bottom:14px}
 .pasos li:last-child::before{content:"✓";background:var(--verde-t)}
 .pasos h3{font-size:17px;color:var(--ink);margin-bottom:6px}.pasos p{margin:0;color:var(--muted);font-size:14.5px}
-.flowline{display:flex;align-items:center;gap:18px;margin-top:28px;color:var(--muted);font-size:15px}.flowline img{height:40px;width:auto}
+.flowline{display:flex;align-items:center;gap:18px;margin-top:28px;color:var(--muted);font-size:15px}.flowline img{height:58px;width:auto}
 /* clientes */
 .clientes{margin-top:34px;max-width:100%;min-width:0}.clientes .k{font-family:var(--fm);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-ink);margin:0 0 14px}
 .cinta{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -112,6 +112,11 @@ h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1;margin:0}
 .cinta:hover ul{animation-play-state:paused}.cinta.fija{-webkit-mask-image:none;mask-image:none}.cinta.fija ul{animation:none;padding:0;flex-wrap:wrap;row-gap:18px}
 @keyframes cinta{to{transform:translateX(-100%)}}
 @media (prefers-reduced-motion:reduce){.cinta{flex-wrap:wrap;justify-content:center}.cinta ul{animation:none;flex-wrap:wrap;justify-content:center}.cinta ul[aria-hidden]{display:none}}
+/* Match (manual de marca): aro cian = empresa, punto naranja = conexión, aro verde = talento */
+.match{display:flex;align-items:center;gap:10px;font-family:var(--fm);font-weight:500;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-ink);margin:2px 0 20px}
+.match i{width:15px;height:15px;border-radius:50%;border:2px solid var(--cian-2);flex-shrink:0}.match i.v{border-color:var(--verde)}
+.match b{width:8px;height:8px;border-radius:50%;background:var(--cta);flex-shrink:0}.match s{width:30px;border-top:2px dashed var(--cian-2)}
+.match.c{justify-content:center}
 /* garantía */
 .head h2 .gar-word{color:var(--navy)}
 .gar{display:grid;grid-template-columns:1fr 1fr;gap:24px}
@@ -169,6 +174,7 @@ h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1;margin:0}
 <section class="hero"><div class="wrap hero__grid">
  <div>
   <span class="eyebrow" style="color:var(--cian-2)">Smart Hunting · Puestos clave</span>
+  <div class="match" aria-hidden="true">Tu empresa <i></i><s></s><b></b><s></s><i class="v"></i> El talento</div>
   <h1>Tu puesto clave, cubierto en <em>10&nbsp;a&nbsp;20&nbsp;días</em>. Con garantía.</h1>
   <p class="lead">Headhunters especializados por nivel del puesto y sector económico. Recibes una <b>terna evaluada con hasta 7 filtros y % de compatibilidad</b> con el «perfil ideal», no una pila de CV.</p>
   <ul class="stats" aria-label="ENLACE en cifras">
@@ -184,8 +190,8 @@ h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1;margin:0}
  </div>
  <div class="form-card" id="terna">
  <h2>Solicita una reunión</h2>
- <p>Cuéntanos el puesto que necesitas cubrir y te respondemos en menos de 24 horas hábiles.</p>
- <form class="f" novalidate data-lead data-marca="ENLACE" data-formulario="terna" data-endpoint="" data-gracias="gracias-terna.html"
+ <p>Cuéntanos el puesto que necesitas cubrir y te respondemos lo antes posible.</p>
+ <form class="f" novalidate data-lead data-marca="ENLACE" data-formulario="reunion" data-endpoint="" data-gracias="gracias-reunion.html"
        data-wa="51945288357" data-wa-texto="Hola ENLACE, quiero solicitar una reunión. El puesto es:" data-msg-error="No pudimos enviar tu solicitud. Inténtalo de nuevo o">
   <div class="row"><label>Nombres<input name="nombres" required maxlength="60" autocomplete="given-name"></label>
    <label>Apellidos<input name="apellidos" required maxlength="60" autocomplete="family-name"></label></div>
@@ -236,7 +242,7 @@ h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1;margin:0}
 <section class="sec paper" id="como"><div class="wrap">
  <div class="head"><span class="eyebrow">Cómo funciona</span>
   <h2>Cinco etapas que puedes seguir <em>en vivo.</em></h2>
-  <p>FLOW es la metodología y el sistema que diseñamos para medir y dar trazabilidad a cada etapa. Tú y tu equipo ven el avance online, con clave propia.</p></div>
+  <p>FLOW Talent HUB es la metodología y el sistema que diseñamos para medir y dar trazabilidad a cada etapa. Tú y tu equipo ven el avance online, con clave propia.</p></div>
  <ol class="pasos">
   <li><h3>Perfil ideal</h3><p>Desde tu organigrama, con IA: requisitos, objetivo del puesto, funciones, competencias técnicas y habilidades blandas.</p></li>
   <li><h3>Publicación</h3><p>Gran cobertura en portales de empleo, bolsas/ATS y redes. Profesional, reservada o con marca empleadora.</p></li>
@@ -244,7 +250,7 @@ h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1;margin:0}
   <li><h3>Evaluación</h3><p>Hasta 7 filtros, con psicometría y reportes con IA, y un % de compatibilidad con el perfil ideal.</p></li>
   <li><h3>Tu terna</h3><p>El ranking de finalistas, con sus entregables, para que elijas. La decisión final siempre es tuya.</p></li>
  </ol>
- <div class="flowline"><img src="img/flow.webp" alt="FLOW" width="560" height="215" loading="lazy"><span>Todo queda registrado en FLOW, sobre Amazon AWS y con clave secreta de acceso.</span></div>
+ <div class="flowline"><img src="img/flow.webp" alt="FLOW Talent HUB" width="600" height="259" loading="lazy"><span>Todo queda registrado en FLOW Talent HUB, sobre Amazon AWS y con clave secreta de acceso.</span></div>
 </div></section>
 
 <section class="sec" id="garantia"><div class="wrap">
@@ -287,7 +293,7 @@ h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1;margin:0}
 
 <section class="sec paper" id="preguntas"><div class="wrap">
  <div class="head"><span class="eyebrow">Preguntas frecuentes</span><h2>Lo que suelen preguntarnos</h2></div>
- <div class="faq"><details><summary>¿En cuánto tiempo cubren el puesto?</summary><p>En 10 a 20 días, frente a los 30 a 60 de un proceso tradicional. Puedes seguir cada etapa en vivo en FLOW, con clave propia.</p></details><details><summary>¿Qué pasa si la persona no funciona?</summary><p>Tienes garantía de reemplazo de 3, 4 o hasta 6 meses, según el nivel del puesto.</p></details><details><summary>¿Me van a mandar muchos CV?</summary><p>No. Recibes una terna de finalistas, y si la primera no te convence, preparamos otra: un ranking objetivo con su % de compatibilidad con el «perfil ideal», KPIs y reportes comparativos con IA. Cada finalista tiene hasta 10 entregables, incluido el Reporte de Ética.</p></details><details><summary>¿Vale la pena contratar a un headhunter?</summary><p>Una vacante crítica no es solo un problema de RR. HH.: es un problema de rentabilidad. Y una mala contratación cuesta hasta 30 % del salario anual, según SHRM.</p></details><details><summary>¿Pueden hacer una búsqueda confidencial?</summary><p>Sí. La publicación puede ser profesional, reservada o con marca empleadora, según la confidencialidad que el puesto necesite. También hacemos headhunting activo en el sector.</p></details><details><summary>¿Qué pasa después de enviar el formulario?</summary><p>Te respondemos en menos de 24 horas hábiles para definir contigo el «perfil ideal» del puesto y enviarte la propuesta de búsqueda.</p></details></div>
+ <div class="faq"><details><summary>¿En cuánto tiempo cubren el puesto?</summary><p>En 10 a 20 días, frente a los 30 a 60 de un proceso tradicional. Puedes seguir cada etapa en vivo en FLOW, con clave propia.</p></details><details><summary>¿Qué pasa si la persona no funciona?</summary><p>Tienes garantía de reemplazo de 3, 4 o hasta 6 meses, según el nivel del puesto.</p></details><details><summary>¿Me van a mandar muchos CV?</summary><p>No. Recibes una terna de finalistas, y si la primera no te convence, preparamos otra: un ranking objetivo con su % de compatibilidad con el «perfil ideal», KPIs y reportes comparativos con IA. Cada finalista tiene hasta 10 entregables, incluido el Reporte de Ética.</p></details><details><summary>¿Vale la pena contratar a un headhunter?</summary><p>Una vacante crítica no es solo un problema de RR. HH.: es un problema de rentabilidad. Y una mala contratación cuesta hasta 30 % del salario anual, según SHRM.</p></details><details><summary>¿Pueden hacer una búsqueda confidencial?</summary><p>Sí. La publicación puede ser profesional, reservada o con marca empleadora, según la confidencialidad que el puesto necesite. También hacemos headhunting activo en el sector.</p></details><details><summary>¿Qué pasa después de enviar el formulario?</summary><p>Te respondemos lo antes posible para definir contigo el «perfil ideal» del puesto y enviarte la propuesta de búsqueda.</p></details></div>
 </div></section>
 
 <section class="final"><div class="wrap">
@@ -302,7 +308,7 @@ h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1;margin:0}
  <div class="foot__grid">
   <div><img src="img/logo.webp" alt="ENLACE Headhunting Digital" width="640" height="175" loading="lazy"><p style="margin:0;max-width:360px">Atracción, evaluación y selección de personal. Liderando en Perú y Latinoamérica la conexión del mejor talento con las empresas que lo necesitan.</p></div>
   <div><h4>Contacto</h4><a href="https://maps.google.com/?q=Calle+Los+Cisnes+545+Oficina+203+San+Isidro+Lima" target="_blank" rel="noopener">Calle Los Cisnes 545, Of. 203<br>San Isidro, Lima</a><a href="tel:+51945288357">+51 945 288 357</a><a href="mailto:contacto@enlacetalento.com">contacto@enlacetalento.com</a></div>
-  <div><h4>ENLACE</h4><a href="https://enlacetalento.com/#servicios">Todos los servicios</a><a href="https://flow-talent.com" target="_blank" rel="noopener">Plataforma FLOW</a><a href="https://flow-talent.com/portal-empleos.html" target="_blank" rel="noopener">Portal de empleos</a><a href="https://www.linkedin.com/company/lulli-asociados-s-a-c-enlace-headhunting-digital/" target="_blank" rel="noopener">LinkedIn</a></div>
+  <div><h4>ENLACE</h4><a href="https://enlacetalento.com/#servicios">Todos los servicios</a><a href="https://flow-talent.com" target="_blank" rel="noopener">FLOW Talent HUB</a><a href="https://flow-talent.com/portal-empleos.html" target="_blank" rel="noopener">Portal de empleos</a><a href="https://www.linkedin.com/company/lulli-asociados-s-a-c-enlace-headhunting-digital/" target="_blank" rel="noopener">LinkedIn</a></div>
  </div>
  <div class="foot__legal"><span>Lulli &amp; Asociados S.A.C. · RUC 20549575138</span><span>© 2026 Enlace Talento</span></div>
 </div></footer>
