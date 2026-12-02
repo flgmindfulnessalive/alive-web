@@ -13,6 +13,8 @@
    - Normaliza nombres de campo (name→nombre, email→correo, telefono→celular…) para que el receptor reciba siempre lo mismo.
    - Solo da por enviado si el receptor responde 2xx. Si falla, ofrece WhatsApp y nunca dice «enviado».
    - Dispara generate_lead (dataLayer) una sola vez: en la página de gracias o, si no hay, al mostrar el mensaje de éxito.
+   - Mide los contactos fuera del formulario: evento «contacto» con canal whatsapp, calendly, telefono o correo.
+     WhatsApp sale con «[Ref. CODIGO-FUENTE]» y Calendly con UTM (y gclid/fbclid en utm_content) para cargarlos en el CRM con su origen.
    Atributos opcionales del form: data-msg-ok, data-msg-error, data-wa-texto, data-wa-enlace (para la versión en inglés u otros textos). */
 (function () {
   'use strict';
@@ -197,6 +199,53 @@
     }, true);
   }
 
-  function iniciar() { Array.prototype.forEach.call(document.querySelectorAll('form[data-lead]'), preparar); }
+
+  // 3 · Contactos fuera del formulario (WhatsApp, Calendly, teléfono y correo)
+  // Cada clic dispara el evento «contacto» con su canal, para medirlo como conversión secundaria.
+  // WhatsApp sale con un código de referencia y Calendly con los UTM, para que el contacto entre a LeadFlow con su origen.
+  // El <body> puede llevar data-marca="ENLACE" y data-ref="SMART-HUNTING" (si no, se toman del primer formulario).
+  function fuente() {
+    var o = origen || {}, s = String(o.utm_source || '').toLowerCase();
+    if (o.gclid || o.gbraid || o.wbraid || /google/.test(s)) return 'GOOGLE';
+    if (o.fbclid || /facebook|instagram|meta|^fb$|^ig$/.test(s)) return 'META';
+    if (/linkedin/.test(s)) return 'LINKEDIN';
+    return s ? s.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 20) : 'WEB';
+  }
+  function canalDe(href) {
+    if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) return 'whatsapp';
+    if (/^https:\/\/calendly\.com\//i.test(href)) return 'calendly';
+    if (/^tel:/i.test(href)) return 'telefono';
+    if (/^mailto:/i.test(href)) return 'correo';
+    return '';
+  }
+  function marcar(a) {
+    var href = a.getAttribute('href') || '', canal = canalDe(href);
+    if (!canal || a.__aliveContacto) return;
+    a.__aliveContacto = true;
+    var f = document.querySelector('form[data-lead]'), b = document.body.dataset;
+    var marca = b.marca || (f && f.dataset.marca) || '', ref = b.ref || (f && f.dataset.formulario) || 'WEB';
+    var codigo = (String(ref).toUpperCase() + '-' + fuente()).replace(/\s+/g, '-');
+    try {
+      var u = new URL(href);
+      if (canal === 'whatsapp') {
+        var t = u.searchParams.get('text') || ('Hola ' + marca + ', quiero hacer una consulta.');
+        if (t.indexOf('[Ref. ') < 0) u.searchParams.set('text', t + ' [Ref. ' + codigo + ']');
+        a.setAttribute('href', u.toString());
+      } else if (canal === 'calendly') {
+        var o = origen || {};
+        var utm = { utm_source: o.utm_source || (fuente() === 'WEB' ? 'web' : fuente().toLowerCase()), utm_medium: o.utm_medium || (o.gclid || o.gbraid || o.wbraid || o.fbclid ? 'cpc' : 'landing'),
+          utm_campaign: o.utm_campaign || String(ref).toLowerCase(), utm_term: o.utm_term || '',
+          utm_content: o.utm_content || (o.gclid ? 'gclid:' + o.gclid : o.fbclid ? 'fbclid:' + o.fbclid : '') };
+        Object.keys(utm).forEach(function (k) { if (utm[k]) u.searchParams.set(k, String(utm[k]).slice(0, 255)); });
+        a.setAttribute('href', u.toString());
+      }
+    } catch (e) { }
+    a.addEventListener('click', function () {
+      empujar({ event: 'contacto', canal: canal, marca: marca, ref: codigo, pagina: location.pathname });
+    });
+  }
+  function contactos() { Array.prototype.forEach.call(document.querySelectorAll('a[href]'), marcar); }
+
+  function iniciar() { Array.prototype.forEach.call(document.querySelectorAll('form[data-lead]'), preparar); contactos(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
