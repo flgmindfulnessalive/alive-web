@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smart Hunting: tu puesto clave cubierto en 10 a 20 días · ENLACE</title>
-<meta name="description" content="Headhunters especializados por nivel y sector. Terna evaluada con hasta 7 filtros y % de compatibilidad, en 10 a 20 días y con garantía de reemplazo. Solicita tu terna.">
+<meta name="description" content="Headhunters especializados por nivel y sector. Terna evaluada con hasta 7 filtros y % de compatibilidad, en 10 a 20 días y con garantía de reemplazo. Solicita una reunión.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://enlacetalento.com/smart-hunting.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ENLACE Headhunting Digital">
 <meta property="og:title" content="Smart Hunting: tu puesto clave cubierto en 10 a 20 días · ENLACE">
-<meta property="og:description" content="Headhunters especializados por nivel y sector. Terna evaluada con hasta 7 filtros y % de compatibilidad, en 10 a 20 días y con garantía de reemplazo. Solicita tu terna.">
+<meta property="og:description" content="Headhunters especializados por nivel y sector. Terna evaluada con hasta 7 filtros y % de compatibilidad, en 10 a 20 días y con garantía de reemplazo. Solicita una reunión.">
 <meta property="og:url" content="https://enlacetalento.com/smart-hunting.html">
 <meta property="og:image" content="https://alivedigital.agency/landing-enlace/img/og-smart-hunting.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -95,6 +95,7 @@ h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1;margin:0}
 .fin .pct{font-family:var(--fd);font-size:24px;font-weight:800;color:#7fe0aa}
 .bar{grid-column:1/-1;height:6px;border-radius:6px;background:#173a5c;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cian-2),var(--verde))}
 .ranking .cap{font-size:13px;color:var(--muted-ink);margin:12px 0 0}
+.ranking.anim .bar i{width:0!important;transition:width 1.4s cubic-bezier(.22,1,.36,1)}.ranking.anim.on .bar i{width:var(--w)!important}.ranking.anim .fin{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}.ranking.anim.on .fin{opacity:1;transform:none}.ranking.anim.on .fin:nth-of-type(2){transition-delay:.15s}.ranking.anim.on .fin:nth-of-type(3){transition-delay:.3s}.ranking.anim.on .fin:nth-of-type(2) .bar i{transition-delay:.15s}.ranking.anim.on .fin:nth-of-type(3) .bar i{transition-delay:.3s}.fin .pct span{font-variant-numeric:tabular-nums;font-size:inherit;color:inherit;display:inline}
 .terna p.lead2{color:#cfe0ee;font-size:17px;margin:18px 0 0}
 /* pasos */
 .pasos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:p}
@@ -103,7 +104,16 @@ h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1;margin:0}
 .pasos li:last-child::before{content:"✓";background:var(--verde-t)}
 .pasos h3{font-size:17px;color:var(--ink);margin-bottom:6px}.pasos p{margin:0;color:var(--muted);font-size:14.5px}
 .flowline{display:flex;align-items:center;gap:18px;margin-top:28px;color:var(--muted);font-size:15px}.flowline img{height:40px;width:auto}
+/* clientes */
+.clientes{padding:40px 0 44px;background:#fff;border-bottom:1px solid #e3ebf2}.clientes .eyebrow{display:block;text-align:center}
+.cinta{display:flex;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.cinta ul{display:flex;gap:64px;align-items:center;list-style:none;margin:0;padding:0 32px;flex-shrink:0;animation:cinta 40s linear infinite}
+.cinta img{height:44px;width:auto;filter:grayscale(1);opacity:.75;transition:filter .2s,opacity .2s}.cinta li:hover img{filter:none;opacity:1}
+.cinta:hover ul{animation-play-state:paused}
+@keyframes cinta{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.cinta{flex-wrap:wrap;justify-content:center}.cinta ul{animation:none;flex-wrap:wrap;justify-content:center}.cinta ul[aria-hidden]{display:none}}
 /* garantía */
+.head .gar-word,.gar-word{font-family:var(--fd);font-weight:800;font-size:clamp(56px,11vw,128px);line-height:.9;letter-spacing:.02em;margin:0 0 14px;color:var(--navy)}
 .gar{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .gar .card{padding:32px}.gar .big{font-family:var(--fd);font-size:44px;font-weight:800;color:var(--navy);line-height:1;margin:6px 0 10px}
 .gar .card.d{background:var(--ink);border-color:var(--ink);color:#fff}.gar .card.d h3{color:#fff}.gar .card.d p{color:#cfe0ee}
@@ -153,7 +163,7 @@ h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1;margin:0}
 <header class="nav"><div class="wrap">
  <a class="nav__logo" href="https://enlacetalento.com/" aria-label="ENLACE, ir al inicio"><img src="img/logo.webp" alt="ENLACE Headhunting Digital" width="640" height="175"></a>
  <nav class="nav__links" aria-label="En esta página"><a href="#terna-que">Qué recibes</a><a href="#como">Cómo funciona</a><a href="#garantia">Garantía</a><a href="#preguntas">Preguntas</a></nav>
- <a class="btn btn-cta" href="#terna" data-cta="nav">Solicitar una terna</a>
+ <a class="btn btn-cta" href="#terna" data-cta="nav">Solicitar una reunión</a>
 </div></header>
 <main id="main">
 <section class="hero"><div class="wrap hero__grid">
@@ -171,10 +181,10 @@ h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1;margin:0}
   <div class="hero__trust"><img src="img/eduardo.webp" alt="" width="480" height="526"><span>Eduardo Lulli Arrarte, fundador de ENLACE y creador de FLOW. Desde 2012, miles de vacantes cubiertas.</span></div>
  </div>
  <div class="form-card" id="terna">
- <h2>Solicita tu terna</h2>
+ <h2>Solicita una reunión</h2>
  <p>Cuéntanos el puesto que necesitas cubrir y te respondemos en menos de 24 horas hábiles.</p>
  <form class="f" novalidate data-lead data-marca="ENLACE" data-formulario="terna" data-endpoint="" data-gracias="gracias-terna.html"
-       data-wa="51945288357" data-wa-texto="Hola ENLACE, quiero solicitar una terna. El puesto es:" data-msg-error="No pudimos enviar tu solicitud. Inténtalo de nuevo o">
+       data-wa="51945288357" data-wa-texto="Hola ENLACE, quiero solicitar una reunión. El puesto es:" data-msg-error="No pudimos enviar tu solicitud. Inténtalo de nuevo o">
   <div class="row"><label>Nombres<input name="nombres" required maxlength="60" autocomplete="given-name"></label>
    <label>Apellidos<input name="apellidos" required maxlength="60" autocomplete="family-name"></label></div>
   <div class="row"><label>Correo de trabajo<input name="correo" type="email" required maxlength="120" autocomplete="email"></label>
@@ -188,9 +198,9 @@ h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1;margin:0}
   <input type="text" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
   <label class="chk"><input type="checkbox" name="acepta_privacidad" required><span>Acepto el tratamiento de mis datos personales para gestionar esta solicitud, conforme a la Ley N.º 29733.</span></label>
   <label class="chk"><input type="checkbox" name="acepta_comunicaciones"><span>Quiero recibir información de ENLACE por correo o WhatsApp (opcional).</span></label>
-  <button class="btn btn-cta" type="submit">Solicitar una terna <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <button class="btn btn-cta" type="submit">Solicitar una reunión <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
   <p data-lead-estado role="status" aria-live="polite"></p>
-  <p class="alt">¿Prefieres WhatsApp? <a href="https://wa.me/51945288357?text=Hola%20ENLACE%2C%20quiero%20solicitar%20una%20terna.%20El%20puesto%20es%3A" target="_blank" rel="noopener" data-cta="wa-form">Escríbenos por aquí</a></p>
+  <p class="alt">¿Prefieres WhatsApp? <a href="https://wa.me/51945288357?text=Hola%20ENLACE%2C%20quiero%20solicitar%20una%20reuni%C3%B3n.%20El%20puesto%20es%3A" target="_blank" rel="noopener" data-cta="wa-form">Escríbenos por aquí</a></p>
  </form>
 </div>
 </div></section>
@@ -216,7 +226,7 @@ h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1;margin:0}
  </div>
  <div class="ranking" role="img" aria-label="Ejemplo de terna: finalista A, 94 % compatible; finalista B, 91 %; finalista C, 89 %">
   <div class="k">Tu terna en FLOW</div>
-  <div class="fin"><div class="av" aria-hidden="true">A</div><div><b>Finalista A</b><span>Idóneo</span></div><div class="pct">94 %</div><div class="bar" aria-hidden="true"><i style="width:94%"></i></div></div><div class="fin"><div class="av" aria-hidden="true">B</div><div><b>Finalista B</b><span>Idóneo</span></div><div class="pct">91 %</div><div class="bar" aria-hidden="true"><i style="width:91%"></i></div></div><div class="fin"><div class="av" aria-hidden="true">C</div><div><b>Finalista C</b><span>Idóneo</span></div><div class="pct">89 %</div><div class="bar" aria-hidden="true"><i style="width:89%"></i></div></div>
+  <div class="fin"><div class="av" aria-hidden="true">A</div><div><b>Finalista A</b><span>Idóneo</span></div><div class="pct"><span data-num="94">94</span> %</div><div class="bar" aria-hidden="true"><i data-w="94" style="width:94%"></i></div></div><div class="fin"><div class="av" aria-hidden="true">B</div><div><b>Finalista B</b><span>Idóneo</span></div><div class="pct"><span data-num="91">91</span> %</div><div class="bar" aria-hidden="true"><i data-w="91" style="width:91%"></i></div></div><div class="fin"><div class="av" aria-hidden="true">C</div><div><b>Finalista C</b><span>Idóneo</span></div><div class="pct"><span data-num="89">89</span> %</div><div class="bar" aria-hidden="true"><i data-w="89" style="width:89%"></i></div></div>
   <p class="cap">Ejemplo ilustrativo de una terna FLOW. La decisión final siempre es tuya.</p>
  </div>
 </div></section>
@@ -236,11 +246,11 @@ h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1;margin:0}
 </div></section>
 
 <section class="sec" id="garantia"><div class="wrap">
- <div class="head"><span class="eyebrow">Garantía</span><h2>Contratas con <em>menos riesgo.</em></h2></div>
+ <div class="head"><p class="gar-word" aria-hidden="true">GARANTÍA</p><h2>Contratas con <em>menos riesgo.</em></h2></div>
  <div class="gar">
   <div class="card"><h3>Garantía de reemplazo</h3><div class="big">3, 4 o 6 meses</div><p>Según el nivel del puesto. Si la persona no funciona en ese plazo, la reemplazamos.</p></div>
   <div class="card d"><h3>Una propuesta sin riesgo</h3><p style="margin-top:10px">Demo en vivo de un proceso real con sus métricas, y piloto con una posición que necesites cubrir hoy.</p>
-   <div class="acts"><a class="btn btn-cta" href="#terna" data-cta="garantia">Solicitar una terna <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="https://calendly.com/enlace-headhunting-digital/60min" target="_blank" rel="noopener" data-cta="calendly-garantia"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg> Agendar reunión</a></div></div>
+   <div class="acts"><a class="btn btn-cta" href="#terna" data-cta="garantia">Solicitar una reunión <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="https://calendly.com/enlace-headhunting-digital/60min" target="_blank" rel="noopener" data-cta="calendly-garantia"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg> Elegir día y hora</a></div></div>
  </div>
 </div></section>
 
@@ -275,14 +285,14 @@ h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1;margin:0}
 
 <section class="sec paper" id="preguntas"><div class="wrap">
  <div class="head"><span class="eyebrow">Preguntas frecuentes</span><h2>Lo que suelen preguntarnos</h2></div>
- <div class="faq"><details><summary>¿En cuánto tiempo cubren el puesto?</summary><p>En 10 a 20 días, frente a los 30 a 60 de un proceso tradicional. Puedes seguir cada etapa en vivo en FLOW, con clave propia.</p></details><details><summary>¿Qué pasa si la persona no funciona?</summary><p>Tienes garantía de reemplazo de 3, 4 o hasta 6 meses, según el nivel del puesto.</p></details><details><summary>¿Me van a mandar muchos CV?</summary><p>No. Recibes una terna: un ranking objetivo de finalistas con su % de compatibilidad con el «perfil ideal», KPIs y reportes comparativos con IA. Cada finalista tiene hasta 10 entregables, incluido el Reporte de Ética.</p></details><details><summary>¿Vale la pena contratar a un headhunter?</summary><p>Una vacante crítica no es solo un problema de RR. HH.: es un problema de rentabilidad. Y una mala contratación cuesta hasta 30 % del salario anual, según SHRM.</p></details><details><summary>¿Pueden hacer una búsqueda confidencial?</summary><p>Sí. La publicación puede ser profesional, reservada o con marca empleadora, según la confidencialidad que el puesto necesite. También hacemos headhunting activo en el sector.</p></details><details><summary>¿Qué pasa después de enviar el formulario?</summary><p>Te respondemos en menos de 24 horas hábiles para definir contigo el «perfil ideal» del puesto y enviarte la propuesta de búsqueda.</p></details></div>
+ <div class="faq"><details><summary>¿En cuánto tiempo cubren el puesto?</summary><p>En 10 a 20 días, frente a los 30 a 60 de un proceso tradicional. Puedes seguir cada etapa en vivo en FLOW, con clave propia.</p></details><details><summary>¿Qué pasa si la persona no funciona?</summary><p>Tienes garantía de reemplazo de 3, 4 o hasta 6 meses, según el nivel del puesto.</p></details><details><summary>¿Me van a mandar muchos CV?</summary><p>No. Recibes una terna de finalistas, y si la primera no te convence, preparamos otra: un ranking objetivo con su % de compatibilidad con el «perfil ideal», KPIs y reportes comparativos con IA. Cada finalista tiene hasta 10 entregables, incluido el Reporte de Ética.</p></details><details><summary>¿Vale la pena contratar a un headhunter?</summary><p>Una vacante crítica no es solo un problema de RR. HH.: es un problema de rentabilidad. Y una mala contratación cuesta hasta 30 % del salario anual, según SHRM.</p></details><details><summary>¿Pueden hacer una búsqueda confidencial?</summary><p>Sí. La publicación puede ser profesional, reservada o con marca empleadora, según la confidencialidad que el puesto necesite. También hacemos headhunting activo en el sector.</p></details><details><summary>¿Qué pasa después de enviar el formulario?</summary><p>Te respondemos en menos de 24 horas hábiles para definir contigo el «perfil ideal» del puesto y enviarte la propuesta de búsqueda.</p></details></div>
 </div></section>
 
 <section class="final"><div class="wrap">
  <span class="eyebrow" style="color:var(--cian-2)">Una propuesta sin riesgo</span>
  <h2>Pruébalo con una <em>vacante real</em> esta semana.</h2>
  <p>Demo en vivo de un proceso real con sus métricas, y piloto con una posición que necesites cubrir hoy. Con garantía de reemplazo de 3, 4 o hasta 6 meses según el nivel del puesto.</p>
- <div class="acts"><a class="btn btn-cta" href="#terna" data-cta="final">Solicitar una terna <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-wa" href="https://wa.me/51945288357?text=Hola%20ENLACE%2C%20quiero%20solicitar%20una%20terna.%20El%20puesto%20es%3A" target="_blank" rel="noopener" data-cta="wa-final"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg> WhatsApp</a><a class="btn btn-ghost" href="https://calendly.com/enlace-headhunting-digital/60min" target="_blank" rel="noopener" data-cta="calendly-final"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg> Agendar reunión (Calendly)</a></div>
+ <div class="acts"><a class="btn btn-cta" href="#terna" data-cta="final">Solicitar una reunión <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-wa" href="https://wa.me/51945288357?text=Hola%20ENLACE%2C%20quiero%20solicitar%20una%20reuni%C3%B3n.%20El%20puesto%20es%3A" target="_blank" rel="noopener" data-cta="wa-final"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg> WhatsApp</a><a class="btn btn-ghost" href="https://calendly.com/enlace-headhunting-digital/60min" target="_blank" rel="noopener" data-cta="calendly-final"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg> Elegir día y hora (Calendly)</a></div>
  <p class="dir">San Isidro, Lima · +51 945 288 357</p>
 </div></section>
 </main>
@@ -294,6 +304,17 @@ h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;line-height:1.1;margin:0}
  </div>
  <div class="foot__legal"><span>Lulli &amp; Asociados S.A.C. · RUC 20549575138</span><span>© 2026 Enlace Talento</span></div>
 </div></footer>
+<script>
+/* Ranking: las barras cargan de izquierda a derecha y los % cuentan desde 0 al entrar en pantalla. Respeta movimiento reducido. */
+(function(){var r=document.querySelector('.ranking');if(!r||!('IntersectionObserver' in window))return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+r.querySelectorAll('.bar i').forEach(function(i){i.style.setProperty('--w',i.dataset.w+'%');});
+var ns=r.querySelectorAll('[data-num]');ns.forEach(function(n){n.textContent='0';});r.classList.add('anim');
+var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();r.classList.add('on');
+ns.forEach(function(n,k){var fin=+n.dataset.num,t0=null,dur=1400,del=k*150;
+function paso(t){if(t0===null)t0=t+del;var x=Math.min(Math.max((t-t0)/dur,0),1);n.textContent=Math.round(fin*(1-Math.pow(1-x,3)));if(x<1)requestAnimationFrame(paso);}
+requestAnimationFrame(paso);});},{threshold:.35});io.observe(r);})();
+</script>
 <script>
 /* Aviso de vista previa mientras el formulario no tenga endpoint. El envío lo maneja leads.js. */
 (function(){var f=document.querySelector('form[data-lead]');if(!f||f.dataset.endpoint)return;
