@@ -5,7 +5,7 @@
   "outputDirectory": "dist",
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/((?!aladerechape-demo(?:/|$)).*)",
       "headers": [
         {
           "key": "Content-Security-Policy",
@@ -403,6 +403,16 @@
       ],
       "destination": "https://massiveco.shop/$1",
       "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/aladerechape-demo",
+      "destination": "https://aladerecha-demo.vercel.app/aladerechape-demo"
+    },
+    {
+      "source": "/aladerechape-demo/:path*",
+      "destination": "https://aladerecha-demo.vercel.app/aladerechape-demo/:path*"
     }
   ]
 }
