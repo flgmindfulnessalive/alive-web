@@ -1,227 +1,383 @@
 <!DOCTYPE html>
-<!-- Origen: prototipo de la web de Group RL (Raising Logistics LLC) · ALIVE · dic 2026. Contenido del brochure 2026 V3. -->
+<!-- Origen: prototipo de la web de Group RL (Raising Logistics LLC) · ALIVE · dic 2026 · v2 interactiva (mapa de rutas, recorrido del pedido, paquete armable, formulario por pasos, búsqueda). Contenido del brochure 2026 V3. -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <title>Group RL · Prototipo web</title>
-<meta name="claude:search" content="Prototipo navegable de la web de un proveedor industrial de Miami con tres líneas de producto: protección contra incendio, eléctrica y control de fluidos. Se recorren las líneas, las marcas con sus productos, un paquete contra incendio y un formulario para enviar una lista de materiales y pedir cotización. Estilo corporativo industrial con bandas de color por línea y fotos de producto.">
+<meta name="claude:search" content="Prototipo navegable de la web de un proveedor industrial de Miami con tres líneas de producto: protección contra incendio, eléctrica y control de fluidos. Mapa animado de rutas de abastecimiento, recorrido del pedido, armado de un paquete contra incendio, búsqueda rápida y formulario por pasos para enviar una lista de materiales.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
 <style>
-/* Retícula: bandas a todo el ancho, contenido hasta 1240 px; color por línea (rojo, amarillo, azul) sobre pizarra y verde de la marca. */
+/* Retícula: bandas a todo el ancho, contenido hasta 1240 px. Elemento propio: mapa de puntos con rutas hacia Miami. Color por línea (rojo, amarillo, azul) sobre pizarra y verde de la marca. */
 :root{color-scheme:light;
-  --navy:#17212D;--slate:#40536B;--ink:#1B2430;--ink2:#56616E;--line:#DCE1E6;--soft:#F2F4F6;--bg:#FFFFFF;
-  --green:#259A47;--green-d:#1D7C39;
+  --navy:#141D28;--navy2:#1B2734;--slate:#40536B;--ink:#1B2430;--ink2:#56616E;--line:#DCE1E6;--soft:#F2F4F6;--bg:#FFFFFF;
+  --green:#259A47;--green-d:#1D7C39;--green-l:#5BC47A;
   --fire:#CF3B2D;--fire-s:#FCE9E6;--elec:#DCA11C;--elec-s:#FDF3DB;--fluid:#3D6DA8;--fluid-s:#E6EEF8;
-  --font:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--head:"Inter Tight","Inter",system-ui,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--head:"Inter Tight","Inter",system-ui,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip;color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3{font-family:var(--head);letter-spacing:-.025em;line-height:1.05;margin:0}
-h1{font-size:clamp(34px,5vw,56px);font-weight:800}
-h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}
+h1{font-size:clamp(36px,5.2vw,62px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,44px);font-weight:800}
 h3{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
 p{margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left))}
 .tag{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink2)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:8px;border:1.5px solid transparent;font:600 15px/1 var(--font);text-decoration:none;cursor:pointer}
-.btn-g{background:var(--green);color:#fff}.btn-g:hover{background:var(--green-d)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:8px;border:1.5px solid transparent;font:600 15px/1 var(--font);text-decoration:none;cursor:pointer;transition:background .2s,transform .2s var(--ease),box-shadow .2s}
+.btn-g{background:var(--green);color:#fff}.btn-g:hover{background:var(--green-d);transform:translateY(-1px);box-shadow:0 6px 18px rgba(37,154,71,.28)}
 .btn-o{border-color:currentColor;background:transparent}
 .btn-w{background:#fff;color:var(--navy)}
+.btn .ar{transition:transform .2s var(--ease)}.btn:hover .ar{transform:translateX(3px)}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
 .muted{color:var(--ink2)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* Encabezado */
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.hrow{display:flex;align-items:center;gap:20px;height:72px}
-.logo img{height:42px;width:auto}
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:box-shadow .25s,border-color .25s}
+header.sc{border-color:var(--line);box-shadow:0 6px 24px rgba(20,29,40,.06)}
+.hrow{display:flex;align-items:center;gap:16px;height:72px;transition:height .25s}
+header.sc .hrow{height:62px}
+.logo img{height:42px;width:auto;transition:height .25s}
+header.sc .logo img{height:36px}
 nav.main{display:flex;gap:2px;margin-left:auto}
-nav.main a{padding:10px 12px;border-radius:6px;text-decoration:none;font-weight:500;font-size:15px}
-nav.main a:hover,nav.main a[aria-current=page]{background:var(--soft)}
-.hcta{margin-left:8px}
-.mbtn{display:none;margin-left:auto;width:46px;height:46px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+nav.main a{position:relative;padding:10px 12px;border-radius:6px;text-decoration:none;font-weight:500;font-size:15px}
+nav.main a::after{content:"";position:absolute;left:12px;right:12px;bottom:5px;height:2px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+nav.main a:hover::after,nav.main a[aria-current]::after{transform:scaleX(1)}
+.kbtn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 10px 0 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink2);font:500 14px var(--font);cursor:pointer}
+.kbtn:hover{border-color:var(--ink2);color:var(--ink)}
+.kbtn kbd{font:500 11px var(--mono);border:1px solid var(--line);border-radius:4px;padding:2px 5px;background:var(--soft)}
+.mbtn{display:none;width:46px;height:46px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
 .drawer{display:none;border-top:1px solid var(--line);padding:8px 0 16px}
 .drawer a{display:block;padding:12px 0;text-decoration:none;font-weight:600;font-size:18px;border-bottom:1px solid var(--line)}
 .drawer .btn{margin-top:14px;width:100%}
 .open .drawer{display:block}
+#wipe{position:fixed;inset:0;z-index:60;pointer-events:none;transform:scaleX(0);background:var(--navy)}
 
-/* Héroe */
-.hero{background:var(--navy);color:#fff}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:64px}
-.hero .lede{font-size:19px;color:#C9D2DC;margin-top:18px;max-width:34em}
-.hero h1 em{font-style:normal;color:#5BC47A}
-.hacts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.hero .btn-o{color:#fff;border-color:#62707F}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
-.chip{display:inline-flex;align-items:center;padding:7px 12px;border-radius:99px;font:500 13px var(--mono);background:rgba(255,255,255,.08);color:#E6EBF0;text-decoration:none}
-.hfig{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:5/4.6;background:#223040}
-.hfig img{width:100%;height:100%;object-fit:cover}
-.hfig figcaption{position:absolute;left:14px;bottom:12px;font:500 12px var(--mono);color:#fff;background:rgba(15,22,30,.6);padding:5px 9px;border-radius:5px}
+/* Héroe con mapa */
+.hero{background:radial-gradient(1200px 600px at 75% 20%,#1E2C3B 0,var(--navy) 60%);color:#fff;overflow:hidden;position:relative}
+.hgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;align-items:center;padding-block:56px 30px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#9FB0C2}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:var(--green-l)}
+.hero h1{margin-top:16px}
+.hero h1 em{font-style:normal;color:var(--green-l)}
+.hero .lede{font-size:18px;color:#C9D2DC;margin-top:18px;max-width:33em}
+.hacts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .btn-o{color:#fff;border-color:#4C5D70}
+.hero .btn-o:hover{border-color:#fff}
+.map{position:relative}
+.map svg{width:100%;height:auto;display:block;overflow:hidden}
+.map .land{stroke:#3A4B5E;stroke-width:3.3;stroke-linecap:round;fill:none}
+.route{fill:none;stroke-width:1.6;stroke-linecap:round;transition:opacity .3s,stroke-width .3s}
+.route.in{stroke:#8FB3D9}
+.route.out{stroke:var(--green-l)}
+.route.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pk{fill:#fff}
+.node{fill:#DDE6EF}
+.node.dest{fill:var(--green-l)}
+.mlabel{font:500 10.5px var(--mono);fill:#B9C6D3;paint-order:stroke;stroke:var(--navy);stroke-width:4px;stroke-linejoin:round;transition:opacity .3s}
+.hub{fill:var(--green)}
+.hubring{fill:none;stroke:var(--green-l);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:ring 2.4s ease-out infinite}
+.hubring.b{animation-delay:1.2s}
+@keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(5);opacity:0}}
+.hublabel{font:700 13px var(--head);fill:#fff;paint-order:stroke;stroke:var(--navy);stroke-width:5px}
+.map[data-focus] .route:not(.on),.map[data-focus] .mlabel:not(.on),.map[data-focus] .pk:not(.on){opacity:.12}
+.map[data-focus] .route.on{stroke-width:2.6}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.legend button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 11px;border-radius:99px;border:1px solid #33445A;background:rgba(255,255,255,.04);color:#DDE6EF;font:500 13px var(--font);cursor:pointer;transition:background .2s,border-color .2s}
+.legend button b{font:500 11px var(--mono);color:#8FA2B6}
+.legend button:hover,.legend button[aria-pressed=true]{background:rgba(91,196,122,.14);border-color:var(--green-l)}
+.mnote{min-height:24px;margin-top:10px;font-size:14px;color:#AEBBC8}
+.mnote b{color:#fff}
+.mkey{display:flex;gap:16px;font:500 11px var(--mono);color:#8FA2B6;margin-top:4px}
+.mkey i{display:inline-block;width:18px;height:2px;vertical-align:3px;margin-right:6px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #2B394A;margin-top:26px}
+.stat{padding:20px 18px 26px 0}
+.stat b{display:block;font:800 40px/1 var(--head);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat b small{font-size:17px;color:var(--green-l);margin-left:4px;letter-spacing:0}
+.stat>span{color:#AEB9C5;font-size:14px}
+
+/* Cinta de marcas */
+.marq{border-block:1px solid var(--line);overflow:hidden;background:#fff}
+.mtrack{display:flex;width:max-content;animation:marq 48s linear infinite}
+.marq:hover .mtrack,.marq:focus-within .mtrack{animation-play-state:paused}
+.mtrack a{display:inline-flex;align-items:center;gap:10px;padding:22px 30px;font:700 22px var(--head);letter-spacing:-.02em;text-decoration:none;white-space:nowrap;color:var(--ink)}
+.mtrack a:hover{color:var(--green-d)}
+.mtrack a .dot{width:8px;height:8px;margin:0}
+@keyframes marq{to{transform:translateX(-50%)}}
 
 /* Bloques */
-.sec{padding-block:72px}
+.sec{padding-block:80px}
 .sec-soft{background:var(--soft)}
 .shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:36px}
 .shead p{color:var(--ink2);font-size:17px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #2B394A}
-.stat{padding:22px 20px 26px 0}
-.stat b{display:block;font:800 40px/1 var(--head);letter-spacing:-.03em}
-.stat b small{font-size:18px;color:#5BC47A;margin-left:4px}
-.stat span{color:#AEB9C5;font-size:14px}
 .lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.lcard{display:grid;grid-template-rows:auto 1fr;border-radius:14px;overflow:hidden;text-decoration:none;background:#fff;border:1px solid var(--line);transition:transform .2s}
-.lcard:hover{transform:translateY(-3px)}
-.lhead{padding:24px 24px 22px;color:#fff;display:grid;gap:8px;min-height:190px;align-content:space-between}
+.lcard{position:relative;display:grid;grid-template-rows:auto 1fr;border-radius:16px;overflow:hidden;text-decoration:none;background:#fff;border:1px solid var(--line);transition:transform .35s var(--ease),box-shadow .35s}
+.lcard:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,29,40,.12)}
+.lhead{position:relative;padding:24px 24px 0;color:#fff;display:grid;gap:8px;min-height:250px;align-content:start;overflow:hidden}
 .lhead .n{font:300 64px/1 var(--head);opacity:.45}
+.lthumbs{position:absolute;left:18px;right:18px;bottom:-6px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lthumbs span{background:#fff;border-radius:10px 10px 0 0;height:96px;display:grid;place-items:center;padding:8px;transform:translateY(34px);transition:transform .45s var(--ease)}
+.lthumbs span:nth-child(2){transition-delay:.05s}.lthumbs span:nth-child(3){transition-delay:.1s}
+.lthumbs img{max-height:78px;width:auto;object-fit:contain}
+.lcard:hover .lthumbs span,.lcard:focus-visible .lthumbs span{transform:translateY(0)}
 .lbody{padding:20px 24px 24px;display:grid;gap:12px;align-content:start}
 .lbody .brands{font-size:14px;color:var(--ink2)}
 .lbody .go{font-weight:600;color:var(--green-d)}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:8px}
-.step{padding:18px 18px 0 0;border-top:3px solid var(--green)}
-.step:nth-child(n+4){border-top-color:var(--slate)}
-.step b{display:block;font:700 18px var(--head)}
-.step span{font-size:14px;color:var(--ink2)}
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
-.photo{margin:0;border-radius:14px;overflow:hidden;position:relative}
-.photo img{width:100%;height:100%;object-fit:cover}
+.photo{margin:0;border-radius:16px;overflow:hidden;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.photo:hover img{transform:scale(1.03)}
 .photo figcaption{position:absolute;right:10px;bottom:8px;font:500 11px var(--mono);color:#fff;background:rgba(0,0,0,.45);padding:3px 7px;border-radius:4px}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
-.bitem{display:flex;align-items:center;gap:10px;min-height:64px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;text-decoration:none;font:700 16px var(--head);letter-spacing:-.01em}
-.bitem:hover{border-color:var(--ink2)}
-.cta{background:var(--navy);color:#fff}
-.cta .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:64px}
-.cta h2 span{color:#8FA0B3}.cta h2 em{font-style:normal;color:#5BC47A}
+.bitem{display:flex;align-items:center;gap:10px;min-height:64px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;text-decoration:none;font:700 16px var(--head);letter-spacing:-.01em;transition:border-color .2s,transform .2s var(--ease)}
+.bitem:hover{border-color:var(--ink2);transform:translateY(-2px)}
+.cta{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:72px}
+.cta h2 span{color:#8FA0B3}.cta h2 em{font-style:normal;color:var(--green-l)}
 .contact{display:grid;gap:10px;font-size:15px;color:#C9D2DC}
 .contact b{color:#fff;font-size:22px;font-family:var(--head)}
 
+/* Recorrido del pedido */
+.journey{background:var(--navy);color:#fff;position:relative}
+.journey.scroll{height:280vh}
+.jstick{position:sticky;top:62px;min-height:calc(100vh - 62px);display:grid;align-content:center;padding-block:48px}
+.jtrack{position:relative;margin:40px 0 8px;height:120px}
+.jtrack>svg:first-child{width:100%;height:100%;overflow:visible}
+#jbox{width:60px;height:40px}
+.jline{stroke:#2E3E51;stroke-width:3;fill:none}
+.jfill{stroke:var(--green-l);stroke-width:3;fill:none}
+.jnode{fill:var(--navy);stroke:#40536B;stroke-width:3;transition:fill .3s,stroke .3s}
+.jnode.on{fill:var(--green-l);stroke:var(--green-l)}
+.jsteps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.jstep{opacity:.38;transition:opacity .35s,transform .35s var(--ease);transform:translateY(6px)}
+.jstep.on{opacity:1;transform:none}
+.jstep .k{font:500 12px var(--mono);color:var(--green-l)}
+.jstep b{display:block;font:700 20px var(--head);margin-top:6px}
+.jstep span{font-size:14px;color:#AEB9C5}
+.jbox{transition:none}
+
+/* Paquete armable */
+.pkb{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.pkopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.pko{position:relative;text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:14px;background:#fff;display:grid;gap:8px;align-content:start;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,box-shadow .25s,transform .25s var(--ease)}
+.pko:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,29,40,.08)}
+.pko[aria-pressed=true]{border-color:var(--fire);box-shadow:0 0 0 3px var(--fire-s)}
+.pko img{height:110px;width:100%;object-fit:contain;transition:transform .35s var(--ease)}
+.pko[aria-pressed=true] img{transform:scale(1.05)}
+.pko b{font:700 19px var(--head)}
+.pko .d{font-size:14px;color:var(--ink2)}
+.pko .mk{font-size:12px;font-weight:600;color:var(--ink2);border-top:1px solid var(--line);padding-top:8px}
+.pko .ck{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;background:#fff;transition:background .2s,border-color .2s}
+.pko[aria-pressed=true] .ck{background:var(--fire);border-color:var(--fire)}
+.pko .ck svg{opacity:0;transition:opacity .2s}
+.pko[aria-pressed=true] .ck svg{opacity:1}
+.pksum{position:sticky;top:90px;background:var(--navy);color:#fff;border-radius:16px;padding:22px;display:grid;gap:14px}
+.pkbar{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.pkbar i{height:8px;border-radius:4px;background:#2E3E51;transition:background .3s}
+.pkbar i.on{background:var(--fire)}
+.pksum ol{margin:0;padding:0;list-style:none;display:grid;gap:8px;min-height:60px}
+.pksum li{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #2B394A;padding-top:8px;font-size:15px;animation:pop .3s var(--ease)}
+.pksum li span{color:#9FB0C2;font-size:13px;text-align:right}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}}
+.pksum .empty{color:#9FB0C2;font-size:14px}
+
 /* Línea */
-.lband{color:#fff}
-.lband .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-block:56px 48px}
-.lband .n{font:300 clamp(80px,12vw,150px)/.8 var(--head);opacity:.35}
+.lband{color:#fff;position:relative;overflow:hidden}
+.lband .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-block:64px 52px;position:relative}
+.lband .n{font:300 clamp(80px,12vw,160px)/.8 var(--head);opacity:.3}
 .lband p{font-size:18px;max-width:36em;margin-top:14px;opacity:.95}
+.lband::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 22px);pointer-events:none}
 .crumbs{font-size:14px;margin-bottom:16px;opacity:.85}
 .crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
 .bcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
-.bcard{display:grid;grid-template-rows:200px auto;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;background:#fff}
-.bcard:hover{border-color:var(--ink2)}
-.bcard .im{background:#fff;display:grid;place-items:center;padding:12px;border-bottom:1px solid var(--line)}
-.bcard .im img{max-height:176px;width:auto;object-fit:contain}
+.bcard{display:grid;grid-template-rows:200px auto;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;background:#fff;transition:border-color .2s,transform .3s var(--ease),box-shadow .3s}
+.bcard:hover{border-color:var(--ink2);transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,29,40,.08)}
+.bcard .im{background:#fff;display:grid;place-items:center;padding:12px;border-bottom:1px solid var(--line);overflow:hidden}
+.bcard .im img{max-height:176px;width:auto;object-fit:contain;transition:transform .5s var(--ease)}
+.bcard:hover .im img{transform:scale(1.06)}
 .bcard .tx{padding:16px 18px 18px;display:grid;gap:6px}
 .bcard h3{font-size:22px}
-.pk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.pkc{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;display:grid;gap:8px;align-content:start}
-.pkc img{height:120px;width:100%;object-fit:contain}
-.pkc b{font:700 19px var(--head)}
-.pkc .mk{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink2);border-top:1px solid var(--line);padding-top:8px}
 .sup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.supc{background:var(--soft);border-radius:12px;padding:20px;display:grid;gap:10px;align-content:start}
+.supc{background:var(--soft);border-radius:14px;padding:20px;display:grid;gap:10px;align-content:start}
 .supc ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
 .supc li{border-top:1px solid var(--line);padding-top:6px}
 
 /* Marca */
 .bhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start;padding-block:44px 56px}
-.bname{font-size:clamp(44px,7vw,80px)}
+.chip{display:inline-flex;align-items:center;padding:7px 12px;border-radius:99px;font:500 13px var(--mono);text-decoration:none}
+.bname{font-size:clamp(44px,7vw,84px)}
 .orig{font:500 13px var(--mono);color:var(--ink2);margin-top:10px}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .badge{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:7px;background:var(--navy);color:#fff;font:700 13px var(--font)}
-.badge i{font-style:normal;color:#5BC47A}
-.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:26px}
-.lists h4{margin:0 0 8px;font:600 13px var(--mono);letter-spacing:.03em}
-.lists ul{margin:0;padding:0 0 0 18px;display:grid;gap:5px;font-size:15px}
+.badge i{font-style:normal;color:var(--green-l)}
+.tabs{margin-top:26px}
+.tablist{display:flex;gap:4px;border-bottom:1px solid var(--line)}
+.tablist button{position:relative;min-height:44px;padding:0 14px;background:none;border:0;font:600 15px var(--font);color:var(--ink2);cursor:pointer}
+.tablist button[aria-selected=true]{color:var(--ink)}
+.tablist button[aria-selected=true]::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:3px;border-radius:3px;background:var(--lc,var(--green))}
+.tabpanel ul{margin:16px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tabpanel li{display:flex;gap:10px;align-items:baseline;padding:10px 12px;background:var(--soft);border-radius:8px;font-size:15px}
+.tabpanel li::before{content:"";flex:none;width:6px;height:6px;border-radius:2px;background:var(--lc,var(--green));transform:translateY(-2px)}
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.gal figure{margin:0;border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px;display:grid;gap:10px;align-content:space-between}
+.gal figure{margin:0;border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px;display:grid;gap:10px;align-content:space-between;overflow:hidden}
 .gal figure:first-child{grid-column:span 2;grid-row:span 2}
-.gal img{width:100%;height:100%;max-height:330px;object-fit:contain}
+.gal img{width:100%;height:100%;max-height:330px;object-fit:contain;transition:transform .5s var(--ease)}
+.gal figure:hover img{transform:scale(1.05)}
 .gal figure:not(:first-child) img{max-height:150px}
 .gal figcaption{font:500 12px var(--mono);color:var(--ink2)}
 .note{font:500 12px var(--mono);color:var(--ink2);margin-top:14px}
 
-/* Formulario */
-.qgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:48px;align-items:start;padding-block:56px 72px}
-.tips{display:grid;gap:0;margin-top:24px}
+/* Formulario por pasos */
+.qgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:48px;align-items:start;padding-block:56px 80px}
+.prog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 22px;padding:0;list-style:none;counter-reset:s}
+.prog li{counter-increment:s;display:grid;gap:8px;font:600 13px var(--font);color:var(--ink2)}
+.prog li::before{content:"";height:4px;border-radius:4px;background:var(--line);transition:background .3s}
+.prog li.on,.prog li.done{color:var(--ink)}
+.prog li.on::before,.prog li.done::before{background:var(--green)}
+.prog li span::before{content:counter(s) " · ";font-family:var(--mono);font-weight:500}
+form{background:var(--soft);border-radius:18px;padding:clamp(18px,3vw,32px)}
+.step{display:grid;gap:18px;border:0;padding:0;margin:0}
+.step[hidden]{display:none}
+.step>legend{font:800 26px var(--head);letter-spacing:-.02em;padding:0;margin-bottom:4px}
+.step.enter{animation:stepin .35s var(--ease)}
+@keyframes stepin{from{opacity:0;transform:translateX(12px)}}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.f{display:grid;gap:6px;align-content:start}
+.f.full{grid-column:1/-1}
+label,.lbl{font-weight:600;font-size:15px}
+.op{font-weight:400;color:var(--ink2)}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid #9AA4AE;border-radius:8px;font:16px var(--font);background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(37,154,71,.15);outline:none}
+textarea{min-height:140px;resize:vertical}
+[aria-invalid=true]{border-color:#C0392B!important}
+.err{color:#B3261E;font-size:14px;font-weight:600}
+.err:empty{display:none}
+fieldset.sub{border:0;padding:0;margin:0;display:grid;gap:8px}
+fieldset.sub legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-weight:500;cursor:pointer;transition:border-color .2s,background .2s}
+.opts label:has(input:checked){border-color:var(--green);background:#EEF8F1}
+.opts input{width:18px;height:18px;accent-color:var(--green)}
+.ctx{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;background:#E3F3E7;border-left:3px solid var(--green);border-radius:6px;font-size:15px}
+.ctx button{background:none;border:0;color:var(--green-d);font:600 15px var(--font);text-decoration:underline;cursor:pointer;min-height:32px}
+.drop{position:relative;border:1.5px dashed #9AA4AE;border-radius:10px;background:#fff;padding:16px;display:grid;gap:8px;transition:border-color .2s,background .2s}
+.drop.on{border-color:var(--green);background:#F1FAF3}
+.files{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.files li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--soft);padding:6px 10px;border-radius:6px;font:500 13px var(--mono);animation:pop .3s var(--ease)}
+.files button{background:none;border:0;color:#B3261E;font:600 13px var(--font);cursor:pointer;min-height:32px}
+.bom{border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;animation:pop .35s var(--ease)}
+.bom p{padding:10px 12px;font-size:14px;background:#EEF8F1;border-bottom:1px solid var(--line)}
+.bom .tw{overflow-x:auto}
+.bom table{border-collapse:collapse;width:100%;font-size:13px}
+.bom th,.bom td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+.bom th{background:var(--soft);font-weight:600}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:400}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--green);flex:none}
+.nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:22px}
+.back{background:none;border:0;font:600 15px var(--font);color:var(--ink2);cursor:pointer;min-height:44px;padding:0 6px;text-decoration:underline}
+.rev{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;margin:0;font-size:15px}
+.rev dt{color:var(--ink2)}
+.rev dd{margin:0;overflow-wrap:anywhere}
+.done{display:grid;gap:14px;background:#E3F3E7;border-radius:18px;padding:28px;animation:pop .4s var(--ease)}
+.demo{font:500 12px var(--mono);color:var(--ink2)}
+.tips{display:grid;margin-top:24px}
 .tips div{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
 .tips i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
 .tips b{display:block;font-family:var(--head)}
 .tips span{font-size:14px;color:var(--ink2)}
-form{background:var(--soft);border-radius:16px;padding:clamp(18px,3vw,32px);display:grid;gap:18px}
-.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.f{display:grid;gap:6px}
-.f.full{grid-column:1/-1}
-label,legend{font-weight:600;font-size:15px}
-.op{font-weight:400;color:var(--ink2)}
-input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid #9AA4AE;border-radius:8px;font:16px var(--font);background:#fff;color:var(--ink)}
-textarea{min-height:130px;resize:vertical}
-[aria-invalid=true]{border-color:#C0392B!important}
-.err{color:#B3261E;font-size:14px;font-weight:600}
-.err:empty{display:none}
-fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-weight:500;cursor:pointer}
-.opts input{width:18px;height:18px;accent-color:var(--green)}
-.ctx{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;background:#E3F3E7;border-left:3px solid var(--green);border-radius:6px;font-size:15px}
-.ctx button{background:none;border:0;color:var(--green-d);font:600 15px var(--font);text-decoration:underline;cursor:pointer;min-height:32px}
-.drop{border:1.5px dashed #9AA4AE;border-radius:8px;background:#fff;padding:14px;display:grid;gap:8px}
-.drop.on{border-color:var(--green);background:#F1FAF3}
-.files{display:grid;gap:6px;margin:0;padding:0;list-style:none}
-.files li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--soft);padding:6px 10px;border-radius:6px;font:500 13px var(--mono)}
-.files button{background:none;border:0;color:#B3261E;font:600 13px var(--font);cursor:pointer;min-height:32px}
-.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:400}
-.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--green);flex:none}
-.done{display:grid;gap:14px;background:#E3F3E7;border-radius:16px;padding:28px}
-.done dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0;font-size:15px}
-.done dt{color:var(--ink2)}
-.demo{font:500 12px var(--mono);color:var(--ink2)}
 
-footer{background:#0F1720;color:#AEB9C5;font-size:14px}
+/* Búsqueda */
+dialog#cmdk{width:min(640px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 80px));margin:10vh auto auto;padding:0;border:0;border-radius:16px;box-shadow:0 30px 80px rgba(10,16,24,.35);overflow:hidden}
+dialog#cmdk::backdrop{background:rgba(14,21,30,.5);backdrop-filter:blur(3px)}
+dialog#cmdk[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;animation:pop .2s var(--ease)}
+.kin{display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line)}
+.kin input{border:0;min-height:60px;font-size:18px;padding:0;box-shadow:none!important}
+.kres{list-style:none;margin:0;padding:8px;overflow:auto}
+.kres li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;cursor:pointer}
+.kres li[aria-selected=true]{background:var(--soft)}
+.kres .t{font-weight:600}
+.kres .s{display:block;font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kres .g{font:500 11px var(--mono);color:var(--ink2);text-transform:uppercase;letter-spacing:.05em}
+.kres .empty{display:block;padding:20px 12px;color:var(--ink2);cursor:default}
+.kfoot{display:flex;gap:16px;padding:10px 16px;border-top:1px solid var(--line);font:500 12px var(--mono);color:var(--ink2)}
+
+footer{background:#0E151D;color:#AEB9C5;font-size:14px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px;padding-block:48px 28px}
 footer img{height:46px;width:auto;margin-bottom:14px}
 footer a{display:block;padding:5px 0;text-decoration:none;color:#E6EBF0}
 footer a:hover{text-decoration:underline}
 .legal{border-top:1px solid #243243;grid-column:1/-1;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px}
 
+/* Aparición al hacer scroll (solo con movimiento permitido) */
+.mo .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.mo .rv.in{opacity:1;transform:none}
+
+@media(max-width:1080px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.pkb{grid-template-columns:minmax(0,1fr)}.pksum{position:static}}
 @media(max-width:960px){
-  nav.main,.hcta{display:none}.mbtn{display:grid;place-items:center}
+  nav.main,.hcta,.kbtn .kl,.kbtn kbd{display:none}.mbtn{display:grid;place-items:center}.hdr-r{margin-left:auto}
   .hgrid,.split,.bhero,.qgrid,.cta .wrap,.shead{grid-template-columns:minmax(0,1fr)}
-  .hgrid{padding-block:40px;gap:28px}
+  .hgrid{padding-block:36px 10px;gap:20px}
   .lines,.sup{grid-template-columns:minmax(0,1fr)}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .steps{grid-template-columns:minmax(0,1fr)}
-  .step{padding:14px 0}
-  .pk{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lthumbs span{transform:none}
+  .jsteps{grid-template-columns:minmax(0,1fr);gap:10px}
+  .jstep span{display:none}
   .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
   footer .wrap{grid-template-columns:minmax(0,1fr)}
+  .mlabel{display:none}
 }
 @media(max-width:560px){
-  .fg,.lists{grid-template-columns:minmax(0,1fr)}
+  .fg,.tabpanel ul{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lband .wrap{grid-template-columns:minmax(0,1fr)}
   .lband .n{display:none}
   .hacts .btn{flex:1 1 100%}
-  .sec{padding-block:52px}
+  .sec{padding-block:56px}
+  .prog li span{font-size:0}.prog li span::before{font-size:12px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .route.draw{stroke-dashoffset:0}
+  .mtrack{flex-wrap:wrap;width:auto;justify-content:center}
+  .mtrack a[aria-hidden]{display:none}
+}
 </style>
 </head>
 <body>
+<a class="sr" href="#app">Saltar al contenido</a>
 <header id="hdr">
   <div class="wrap">
     <div class="hrow">
       <a class="logo" href="#inicio" aria-label="Group RL, inicio"><img src="img/rl-logo-h.png" alt="Raising Logistics LLC" width="754" height="240"></a>
       <nav class="main" aria-label="Principal" id="nav"></nav>
-      <a class="btn btn-g hcta" href="#cotizar">Enviar lista de materiales</a>
-      <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="drawer" aria-label="Abrir menú">
-        <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.8"/></svg>
-      </button>
+      <div class="hdr-r" style="display:flex;gap:8px;align-items:center">
+        <button class="kbtn" id="kopen" type="button" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg><span class="kl">Buscar</span> <kbd id="khint">Ctrl K</kbd></button>
+        <a class="btn btn-g hcta" href="#cotizar">Enviar lista de materiales</a>
+        <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="drawer" aria-label="Abrir menú">
+          <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+      </div>
     </div>
     <div class="drawer" id="drawer"></div>
   </div>
 </header>
+<div id="wipe" aria-hidden="true"></div>
 
-<main id="app"></main>
+<main id="app" tabindex="-1"></main>
+
+<dialog id="cmdk" aria-label="Buscar en el sitio">
+  <div class="kin"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg>
+    <input id="kq" type="text" role="combobox" aria-expanded="true" aria-controls="kres" aria-autocomplete="list" aria-label="Buscar marcas, productos o certificaciones" placeholder="Busca una marca, un producto o una certificación…" autocomplete="off"></div>
+  <ul class="kres" id="kres" role="listbox" aria-label="Resultados"></ul>
+  <div class="kfoot"><span>↑ ↓ para moverte</span><span>Enter para abrir</span><span>Esc para cerrar</span></div>
+</dialog>
 
 <footer>
   <div class="wrap">
@@ -230,13 +386,9 @@ footer a:hover{text-decoration:underline}
       <p>Suministro de materiales industriales para EE. UU., el Caribe y Latinoamérica.</p>
       <p style="margin-top:14px">13250 NW 25th St, Suite 102 · Miami, FL 33182 · EE. UU.<br>info@groupRL.com · +1 (786) 224-4007</p>
     </div>
-    <div>
-      <a href="#fire-safety">Fire Safety</a><a href="#electric">Electric</a><a href="#fluid-control">Fluid Control</a><a href="#paquete">Paquete contra incendio</a>
-    </div>
-    <div>
-      <a href="#marcas">Marcas</a><a href="#nosotros">Cómo trabajamos</a><a href="#cotizar">Enviar lista de materiales</a>
-    </div>
-    <div class="legal"><span>© 2026 Raising Logistics LLC. Marcas, nombres comerciales e imágenes de producto pertenecen a sus titulares.</span><span>Prototipo de ALIVE · vista previa, no publicar</span></div>
+    <div><a href="#fire-safety">Fire Safety</a><a href="#electric">Electric</a><a href="#fluid-control">Fluid Control</a><a href="#paquete">Arma tu paquete</a></div>
+    <div><a href="#marcas">Marcas</a><a href="#nosotros">Cómo trabajamos</a><a href="#cotizar">Enviar lista de materiales</a></div>
+    <div class="legal"><span>© 2026 Raising Logistics LLC. Marcas, nombres comerciales e imágenes de producto pertenecen a sus titulares. Fotos de ambiente: Pexels.</span><span>Prototipo de ALIVE · vista previa</span></div>
   </div>
 </footer>
 
@@ -344,71 +496,192 @@ const SUP = [
   ['Sistemas de vapor',['Trampas de vapor','Purgadores de aire','Intercambiadores de calor','Bombas de condensado']],
 ];
 const STEPS = [['Requerimiento','Tu lista de materiales.'],['Compra','Directa al fabricante o vía red.'],['Calidad','Control y trazabilidad.'],['Logística','Consolidación en Miami.'],['Entrega','Seguimiento hasta obra.']];
-const NAV = [['fire-safety','Fire Safety'],['electric','Electric'],['fluid-control','Fluid Control'],['marcas','Marcas'],['nosotros','Cómo trabajamos']];
 
-const $ = s => document.querySelector(s);
+const NAV = [['fire-safety','Fire Safety'],['electric','Electric'],['fluid-control','Fluid Control'],['marcas','Marcas'],['nosotros','Cómo trabajamos']];
+const MAP = {"W":1000,"H":425,"d":"M9.3 3.1h0M15.5 3.1h0M21.7 3.1h0M27.9 3.1h0M34.1 3.1h0M40.3 3.1h0M46.5 3.1h0M52.7 3.1h0M58.9 3.1h0M65.1 3.1h0M71.3 3.1h0M77.5 3.1h0M89.9 3.1h0M96.1 3.1h0M294.5 3.1h0M300.7 3.1h0M306.9 3.1h0M325.5 3.1h0M331.7 3.1h0M337.9 3.1h0M344.1 3.1h0M350.3 3.1h0M356.5 3.1h0M362.7 3.1h0M368.9 3.1h0M375.1 3.1h0M418.5 3.1h0M424.7 3.1h0M430.9 3.1h0M437.1 3.1h0M443.3 3.1h0M449.5 3.1h0M455.7 3.1h0M461.9 3.1h0M468.1 3.1h0M474.3 3.1h0M616.9 3.1h0M654.1 3.1h0M666.5 3.1h0M672.7 3.1h0M678.9 3.1h0M685.1 3.1h0M691.3 3.1h0M697.5 3.1h0M703.7 3.1h0M709.9 3.1h0M716.1 3.1h0M722.3 3.1h0M728.5 3.1h0M734.7 3.1h0M747.1 3.1h0M753.3 3.1h0M951.7 3.1h0M957.9 3.1h0M964.1 3.1h0M988.9 3.1h0M995.1 3.1h0M3.1 9.3h0M9.3 9.3h0M15.5 9.3h0M21.7 9.3h0M27.9 9.3h0M34.1 9.3h0M40.3 9.3h0M46.5 9.3h0M52.7 9.3h0M58.9 9.3h0M65.1 9.3h0M71.3 9.3h0M77.5 9.3h0M83.7 9.3h0M89.9 9.3h0M96.1 9.3h0M102.3 9.3h0M108.5 9.3h0M114.7 9.3h0M120.9 9.3h0M127.1 9.3h0M133.3 9.3h0M139.5 9.3h0M145.7 9.3h0M164.3 9.3h0M170.5 9.3h0M213.9 9.3h0M220.1 9.3h0M226.3 9.3h0M232.5 9.3h0M238.7 9.3h0M244.9 9.3h0M251.1 9.3h0M269.7 9.3h0M275.9 9.3h0M282.1 9.3h0M288.3 9.3h0M300.7 9.3h0M306.9 9.3h0M313.1 9.3h0M319.3 9.3h0M337.9 9.3h0M344.1 9.3h0M362.7 9.3h0M375.1 9.3h0M381.3 9.3h0M387.5 9.3h0M418.5 9.3h0M424.7 9.3h0M430.9 9.3h0M437.1 9.3h0M443.3 9.3h0M449.5 9.3h0M455.7 9.3h0M461.9 9.3h0M468.1 9.3h0M561.1 9.3h0M567.3 9.3h0M573.5 9.3h0M579.7 9.3h0M635.5 9.3h0M647.9 9.3h0M654.1 9.3h0M660.3 9.3h0M666.5 9.3h0M672.7 9.3h0M678.9 9.3h0M685.1 9.3h0M691.3 9.3h0M697.5 9.3h0M703.7 9.3h0M709.9 9.3h0M716.1 9.3h0M722.3 9.3h0M728.5 9.3h0M734.7 9.3h0M740.9 9.3h0M747.1 9.3h0M753.3 9.3h0M759.5 9.3h0M765.7 9.3h0M771.9 9.3h0M778.1 9.3h0M784.3 9.3h0M790.5 9.3h0M796.7 9.3h0M802.9 9.3h0M809.1 9.3h0M815.3 9.3h0M821.5 9.3h0M827.7 9.3h0M846.3 9.3h0M852.5 9.3h0M895.9 9.3h0M902.1 9.3h0M908.3 9.3h0M914.5 9.3h0M920.7 9.3h0M926.9 9.3h0M933.1 9.3h0M957.9 9.3h0M964.1 9.3h0M970.3 9.3h0M982.7 9.3h0M988.9 9.3h0M995.1 9.3h0M3.1 15.5h0M9.3 15.5h0M15.5 15.5h0M21.7 15.5h0M27.9 15.5h0M34.1 15.5h0M40.3 15.5h0M46.5 15.5h0M52.7 15.5h0M58.9 15.5h0M65.1 15.5h0M71.3 15.5h0M77.5 15.5h0M83.7 15.5h0M89.9 15.5h0M96.1 15.5h0M102.3 15.5h0M108.5 15.5h0M114.7 15.5h0M120.9 15.5h0M127.1 15.5h0M133.3 15.5h0M139.5 15.5h0M145.7 15.5h0M151.9 15.5h0M158.1 15.5h0M164.3 15.5h0M170.5 15.5h0M176.7 15.5h0M182.9 15.5h0M207.7 15.5h0M213.9 15.5h0M220.1 15.5h0M226.3 15.5h0M232.5 15.5h0M238.7 15.5h0M244.9 15.5h0M251.1 15.5h0M257.3 15.5h0M263.5 15.5h0M269.7 15.5h0M275.9 15.5h0M282.1 15.5h0M288.3 15.5h0M294.5 15.5h0M300.7 15.5h0M306.9 15.5h0M313.1 15.5h0M319.3 15.5h0M325.5 15.5h0M331.7 15.5h0M337.9 15.5h0M344.1 15.5h0M356.5 15.5h0M381.3 15.5h0M387.5 15.5h0M393.7 15.5h0M418.5 15.5h0M424.7 15.5h0M430.9 15.5h0M437.1 15.5h0M443.3 15.5h0M449.5 15.5h0M548.7 15.5h0M554.9 15.5h0M561.1 15.5h0M567.3 15.5h0M573.5 15.5h0M579.7 15.5h0M592.1 15.5h0M598.3 15.5h0M610.7 15.5h0M616.9 15.5h0M623.1 15.5h0M629.3 15.5h0M635.5 15.5h0M641.7 15.5h0M647.9 15.5h0M654.1 15.5h0M666.5 15.5h0M672.7 15.5h0M678.9 15.5h0M685.1 15.5h0M691.3 15.5h0M697.5 15.5h0M703.7 15.5h0M709.9 15.5h0M716.1 15.5h0M722.3 15.5h0M728.5 15.5h0M734.7 15.5h0M740.9 15.5h0M747.1 15.5h0M753.3 15.5h0M759.5 15.5h0M765.7 15.5h0M771.9 15.5h0M778.1 15.5h0M784.3 15.5h0M790.5 15.5h0M796.7 15.5h0M802.9 15.5h0M809.1 15.5h0M815.3 15.5h0M821.5 15.5h0M827.7 15.5h0M833.9 15.5h0M840.1 15.5h0M846.3 15.5h0M852.5 15.5h0M858.7 15.5h0M864.9 15.5h0M871.1 15.5h0M877.3 15.5h0M902.1 15.5h0M914.5 15.5h0M920.7 15.5h0M926.9 15.5h0M933.1 15.5h0M939.3 15.5h0M945.5 15.5h0M951.7 15.5h0M957.9 15.5h0M964.1 15.5h0M970.3 15.5h0M976.5 15.5h0M982.7 15.5h0M988.9 15.5h0M995.1 15.5h0M3.1 21.7h0M9.3 21.7h0M15.5 21.7h0M21.7 21.7h0M27.9 21.7h0M34.1 21.7h0M40.3 21.7h0M46.5 21.7h0M52.7 21.7h0M58.9 21.7h0M65.1 21.7h0M71.3 21.7h0M77.5 21.7h0M83.7 21.7h0M89.9 21.7h0M96.1 21.7h0M102.3 21.7h0M108.5 21.7h0M114.7 21.7h0M120.9 21.7h0M127.1 21.7h0M133.3 21.7h0M139.5 21.7h0M145.7 21.7h0M151.9 21.7h0M176.7 21.7h0M201.5 21.7h0M207.7 21.7h0M213.9 21.7h0M220.1 21.7h0M226.3 21.7h0M232.5 21.7h0M238.7 21.7h0M244.9 21.7h0M251.1 21.7h0M257.3 21.7h0M263.5 21.7h0M269.7 21.7h0M275.9 21.7h0M282.1 21.7h0M288.3 21.7h0M294.5 21.7h0M300.7 21.7h0M306.9 21.7h0M313.1 21.7h0M319.3 21.7h0M325.5 21.7h0M331.7 21.7h0M337.9 21.7h0M350.3 21.7h0M356.5 21.7h0M381.3 21.7h0M387.5 21.7h0M418.5 21.7h0M424.7 21.7h0M430.9 21.7h0M437.1 21.7h0M480.5 21.7h0M542.5 21.7h0M548.7 21.7h0M554.9 21.7h0M567.3 21.7h0M573.5 21.7h0M579.7 21.7h0M585.9 21.7h0M592.1 21.7h0M598.3 21.7h0M604.5 21.7h0M610.7 21.7h0M616.9 21.7h0M623.1 21.7h0M629.3 21.7h0M635.5 21.7h0M641.7 21.7h0M647.9 21.7h0M654.1 21.7h0M660.3 21.7h0M666.5 21.7h0M672.7 21.7h0M678.9 21.7h0M685.1 21.7h0M691.3 21.7h0M697.5 21.7h0M703.7 21.7h0M709.9 21.7h0M716.1 21.7h0M722.3 21.7h0M728.5 21.7h0M734.7 21.7h0M740.9 21.7h0M747.1 21.7h0M753.3 21.7h0M759.5 21.7h0M765.7 21.7h0M771.9 21.7h0M778.1 21.7h0M784.3 21.7h0M790.5 21.7h0M796.7 21.7h0M802.9 21.7h0M809.1 21.7h0M815.3 21.7h0M821.5 21.7h0M827.7 21.7h0M833.9 21.7h0M840.1 21.7h0M846.3 21.7h0M852.5 21.7h0M858.7 21.7h0M864.9 21.7h0M871.1 21.7h0M877.3 21.7h0M902.1 21.7h0M926.9 21.7h0M933.1 21.7h0M939.3 21.7h0M945.5 21.7h0M951.7 21.7h0M957.9 21.7h0M964.1 21.7h0M970.3 21.7h0M976.5 21.7h0M982.7 21.7h0M988.9 21.7h0M995.1 21.7h0M3.1 27.9h0M9.3 27.9h0M15.5 27.9h0M21.7 27.9h0M27.9 27.9h0M34.1 27.9h0M40.3 27.9h0M46.5 27.9h0M52.7 27.9h0M58.9 27.9h0M65.1 27.9h0M71.3 27.9h0M77.5 27.9h0M83.7 27.9h0M89.9 27.9h0M96.1 27.9h0M108.5 27.9h0M114.7 27.9h0M120.9 27.9h0M127.1 27.9h0M182.9 27.9h0M189.1 27.9h0M195.3 27.9h0M201.5 27.9h0M220.1 27.9h0M226.3 27.9h0M232.5 27.9h0M238.7 27.9h0M244.9 27.9h0M251.1 27.9h0M257.3 27.9h0M263.5 27.9h0M269.7 27.9h0M275.9 27.9h0M282.1 27.9h0M288.3 27.9h0M294.5 27.9h0M300.7 27.9h0M306.9 27.9h0M313.1 27.9h0M319.3 27.9h0M325.5 27.9h0M362.7 27.9h0M368.9 27.9h0M375.1 27.9h0M424.7 27.9h0M430.9 27.9h0M536.3 27.9h0M542.5 27.9h0M548.7 27.9h0M554.9 27.9h0M567.3 27.9h0M573.5 27.9h0M579.7 27.9h0M585.9 27.9h0M592.1 27.9h0M598.3 27.9h0M604.5 27.9h0M610.7 27.9h0M616.9 27.9h0M623.1 27.9h0M629.3 27.9h0M635.5 27.9h0M641.7 27.9h0M647.9 27.9h0M654.1 27.9h0M660.3 27.9h0M666.5 27.9h0M672.7 27.9h0M678.9 27.9h0M685.1 27.9h0M691.3 27.9h0M697.5 27.9h0M703.7 27.9h0M709.9 27.9h0M716.1 27.9h0M722.3 27.9h0M728.5 27.9h0M734.7 27.9h0M740.9 27.9h0M747.1 27.9h0M753.3 27.9h0M759.5 27.9h0M765.7 27.9h0M771.9 27.9h0M778.1 27.9h0M784.3 27.9h0M790.5 27.9h0M796.7 27.9h0M802.9 27.9h0M809.1 27.9h0M815.3 27.9h0M821.5 27.9h0M827.7 27.9h0M833.9 27.9h0M840.1 27.9h0M852.5 27.9h0M864.9 27.9h0M871.1 27.9h0M877.3 27.9h0M926.9 27.9h0M933.1 27.9h0M939.3 27.9h0M945.5 27.9h0M951.7 27.9h0M957.9 27.9h0M964.1 27.9h0M970.3 27.9h0M976.5 27.9h0M982.7 27.9h0M988.9 27.9h0M995.1 27.9h0M3.1 34.1h0M9.3 34.1h0M15.5 34.1h0M21.7 34.1h0M27.9 34.1h0M34.1 34.1h0M40.3 34.1h0M46.5 34.1h0M52.7 34.1h0M96.1 34.1h0M189.1 34.1h0M238.7 34.1h0M244.9 34.1h0M251.1 34.1h0M257.3 34.1h0M263.5 34.1h0M269.7 34.1h0M275.9 34.1h0M282.1 34.1h0M288.3 34.1h0M294.5 34.1h0M300.7 34.1h0M306.9 34.1h0M313.1 34.1h0M319.3 34.1h0M356.5 34.1h0M362.7 34.1h0M368.9 34.1h0M375.1 34.1h0M536.3 34.1h0M548.7 34.1h0M554.9 34.1h0M573.5 34.1h0M579.7 34.1h0M585.9 34.1h0M592.1 34.1h0M598.3 34.1h0M604.5 34.1h0M610.7 34.1h0M616.9 34.1h0M623.1 34.1h0M629.3 34.1h0M635.5 34.1h0M641.7 34.1h0M647.9 34.1h0M654.1 34.1h0M660.3 34.1h0M666.5 34.1h0M672.7 34.1h0M678.9 34.1h0M685.1 34.1h0M691.3 34.1h0M697.5 34.1h0M703.7 34.1h0M709.9 34.1h0M716.1 34.1h0M722.3 34.1h0M728.5 34.1h0M734.7 34.1h0M740.9 34.1h0M747.1 34.1h0M753.3 34.1h0M759.5 34.1h0M765.7 34.1h0M771.9 34.1h0M778.1 34.1h0M784.3 34.1h0M790.5 34.1h0M796.7 34.1h0M802.9 34.1h0M809.1 34.1h0M815.3 34.1h0M864.9 34.1h0M951.7 34.1h0M957.9 34.1h0M995.1 34.1h0M3.1 40.3h0M9.3 40.3h0M15.5 40.3h0M21.7 40.3h0M27.9 40.3h0M34.1 40.3h0M83.7 40.3h0M89.9 40.3h0M176.7 40.3h0M232.5 40.3h0M238.7 40.3h0M244.9 40.3h0M251.1 40.3h0M257.3 40.3h0M263.5 40.3h0M269.7 40.3h0M275.9 40.3h0M282.1 40.3h0M288.3 40.3h0M294.5 40.3h0M300.7 40.3h0M306.9 40.3h0M313.1 40.3h0M319.3 40.3h0M325.5 40.3h0M356.5 40.3h0M362.7 40.3h0M368.9 40.3h0M375.1 40.3h0M381.3 40.3h0M387.5 40.3h0M511.5 40.3h0M542.5 40.3h0M554.9 40.3h0M573.5 40.3h0M579.7 40.3h0M585.9 40.3h0M592.1 40.3h0M598.3 40.3h0M604.5 40.3h0M610.7 40.3h0M616.9 40.3h0M623.1 40.3h0M629.3 40.3h0M635.5 40.3h0M641.7 40.3h0M647.9 40.3h0M654.1 40.3h0M660.3 40.3h0M666.5 40.3h0M672.7 40.3h0M678.9 40.3h0M685.1 40.3h0M691.3 40.3h0M697.5 40.3h0M703.7 40.3h0M709.9 40.3h0M716.1 40.3h0M722.3 40.3h0M728.5 40.3h0M734.7 40.3h0M740.9 40.3h0M747.1 40.3h0M753.3 40.3h0M759.5 40.3h0M765.7 40.3h0M771.9 40.3h0M778.1 40.3h0M784.3 40.3h0M790.5 40.3h0M796.7 40.3h0M802.9 40.3h0M809.1 40.3h0M815.3 40.3h0M864.9 40.3h0M871.1 40.3h0M957.9 40.3h0M3.1 46.5h0M9.3 46.5h0M15.5 46.5h0M21.7 46.5h0M34.1 46.5h0M71.3 46.5h0M77.5 46.5h0M151.9 46.5h0M232.5 46.5h0M238.7 46.5h0M244.9 46.5h0M251.1 46.5h0M257.3 46.5h0M263.5 46.5h0M269.7 46.5h0M275.9 46.5h0M282.1 46.5h0M288.3 46.5h0M294.5 46.5h0M300.7 46.5h0M306.9 46.5h0M313.1 46.5h0M319.3 46.5h0M325.5 46.5h0M331.7 46.5h0M337.9 46.5h0M350.3 46.5h0M356.5 46.5h0M362.7 46.5h0M368.9 46.5h0M375.1 46.5h0M381.3 46.5h0M387.5 46.5h0M393.7 46.5h0M505.3 46.5h0M517.7 46.5h0M542.5 46.5h0M548.7 46.5h0M554.9 46.5h0M561.1 46.5h0M567.3 46.5h0M573.5 46.5h0M579.7 46.5h0M585.9 46.5h0M592.1 46.5h0M598.3 46.5h0M604.5 46.5h0M610.7 46.5h0M616.9 46.5h0M623.1 46.5h0M629.3 46.5h0M635.5 46.5h0M641.7 46.5h0M647.9 46.5h0M654.1 46.5h0M660.3 46.5h0M666.5 46.5h0M672.7 46.5h0M678.9 46.5h0M685.1 46.5h0M691.3 46.5h0M697.5 46.5h0M703.7 46.5h0M709.9 46.5h0M716.1 46.5h0M722.3 46.5h0M728.5 46.5h0M734.7 46.5h0M740.9 46.5h0M747.1 46.5h0M753.3 46.5h0M759.5 46.5h0M765.7 46.5h0M771.9 46.5h0M778.1 46.5h0M784.3 46.5h0M790.5 46.5h0M796.7 46.5h0M802.9 46.5h0M809.1 46.5h0M815.3 46.5h0M821.5 46.5h0M871.1 46.5h0M3.1 52.7h0M9.3 52.7h0M15.5 52.7h0M21.7 52.7h0M27.9 52.7h0M65.1 52.7h0M238.7 52.7h0M244.9 52.7h0M251.1 52.7h0M257.3 52.7h0M263.5 52.7h0M269.7 52.7h0M275.9 52.7h0M282.1 52.7h0M288.3 52.7h0M294.5 52.7h0M300.7 52.7h0M306.9 52.7h0M313.1 52.7h0M319.3 52.7h0M325.5 52.7h0M331.7 52.7h0M337.9 52.7h0M350.3 52.7h0M356.5 52.7h0M362.7 52.7h0M368.9 52.7h0M375.1 52.7h0M381.3 52.7h0M387.5 52.7h0M393.7 52.7h0M511.5 52.7h0M517.7 52.7h0M523.9 52.7h0M536.3 52.7h0M542.5 52.7h0M548.7 52.7h0M554.9 52.7h0M561.1 52.7h0M567.3 52.7h0M573.5 52.7h0M579.7 52.7h0M585.9 52.7h0M592.1 52.7h0M598.3 52.7h0M604.5 52.7h0M610.7 52.7h0M616.9 52.7h0M623.1 52.7h0M629.3 52.7h0M635.5 52.7h0M641.7 52.7h0M647.9 52.7h0M654.1 52.7h0M660.3 52.7h0M666.5 52.7h0M672.7 52.7h0M678.9 52.7h0M685.1 52.7h0M691.3 52.7h0M697.5 52.7h0M703.7 52.7h0M709.9 52.7h0M716.1 52.7h0M722.3 52.7h0M728.5 52.7h0M734.7 52.7h0M740.9 52.7h0M747.1 52.7h0M753.3 52.7h0M759.5 52.7h0M765.7 52.7h0M771.9 52.7h0M778.1 52.7h0M784.3 52.7h0M790.5 52.7h0M796.7 52.7h0M802.9 52.7h0M809.1 52.7h0M815.3 52.7h0M821.5 52.7h0M827.7 52.7h0M833.9 52.7h0M840.1 52.7h0M846.3 52.7h0M877.3 52.7h0M3.1 58.9h0M9.3 58.9h0M15.5 58.9h0M232.5 58.9h0M238.7 58.9h0M244.9 58.9h0M251.1 58.9h0M257.3 58.9h0M263.5 58.9h0M269.7 58.9h0M275.9 58.9h0M282.1 58.9h0M288.3 58.9h0M294.5 58.9h0M300.7 58.9h0M306.9 58.9h0M313.1 58.9h0M319.3 58.9h0M325.5 58.9h0M331.7 58.9h0M337.9 58.9h0M344.1 58.9h0M350.3 58.9h0M356.5 58.9h0M362.7 58.9h0M393.7 58.9h0M523.9 58.9h0M530.1 58.9h0M536.3 58.9h0M542.5 58.9h0M548.7 58.9h0M554.9 58.9h0M561.1 58.9h0M567.3 58.9h0M573.5 58.9h0M579.7 58.9h0M585.9 58.9h0M592.1 58.9h0M598.3 58.9h0M604.5 58.9h0M610.7 58.9h0M616.9 58.9h0M623.1 58.9h0M629.3 58.9h0M635.5 58.9h0M641.7 58.9h0M647.9 58.9h0M654.1 58.9h0M660.3 58.9h0M666.5 58.9h0M672.7 58.9h0M678.9 58.9h0M685.1 58.9h0M691.3 58.9h0M697.5 58.9h0M703.7 58.9h0M709.9 58.9h0M716.1 58.9h0M722.3 58.9h0M728.5 58.9h0M734.7 58.9h0M740.9 58.9h0M747.1 58.9h0M753.3 58.9h0M759.5 58.9h0M765.7 58.9h0M771.9 58.9h0M778.1 58.9h0M784.3 58.9h0M790.5 58.9h0M796.7 58.9h0M802.9 58.9h0M809.1 58.9h0M815.3 58.9h0M821.5 58.9h0M827.7 58.9h0M833.9 58.9h0M840.1 58.9h0M852.5 58.9h0M3.1 65.1h0M15.5 65.1h0M238.7 65.1h0M244.9 65.1h0M251.1 65.1h0M257.3 65.1h0M263.5 65.1h0M269.7 65.1h0M275.9 65.1h0M282.1 65.1h0M288.3 65.1h0M294.5 65.1h0M300.7 65.1h0M306.9 65.1h0M313.1 65.1h0M319.3 65.1h0M325.5 65.1h0M331.7 65.1h0M337.9 65.1h0M344.1 65.1h0M350.3 65.1h0M356.5 65.1h0M362.7 65.1h0M368.9 65.1h0M399.9 65.1h0M517.7 65.1h0M523.9 65.1h0M530.1 65.1h0M536.3 65.1h0M542.5 65.1h0M548.7 65.1h0M554.9 65.1h0M561.1 65.1h0M567.3 65.1h0M573.5 65.1h0M579.7 65.1h0M585.9 65.1h0M592.1 65.1h0M598.3 65.1h0M604.5 65.1h0M610.7 65.1h0M616.9 65.1h0M623.1 65.1h0M629.3 65.1h0M635.5 65.1h0M641.7 65.1h0M647.9 65.1h0M654.1 65.1h0M660.3 65.1h0M666.5 65.1h0M672.7 65.1h0M678.9 65.1h0M685.1 65.1h0M691.3 65.1h0M697.5 65.1h0M703.7 65.1h0M709.9 65.1h0M716.1 65.1h0M722.3 65.1h0M728.5 65.1h0M734.7 65.1h0M740.9 65.1h0M747.1 65.1h0M753.3 65.1h0M759.5 65.1h0M765.7 65.1h0M771.9 65.1h0M778.1 65.1h0M784.3 65.1h0M790.5 65.1h0M796.7 65.1h0M802.9 65.1h0M809.1 65.1h0M815.3 65.1h0M821.5 65.1h0M827.7 65.1h0M833.9 65.1h0M840.1 65.1h0M846.3 65.1h0M232.5 71.3h0M238.7 71.3h0M244.9 71.3h0M251.1 71.3h0M257.3 71.3h0M263.5 71.3h0M269.7 71.3h0M275.9 71.3h0M282.1 71.3h0M288.3 71.3h0M294.5 71.3h0M300.7 71.3h0M306.9 71.3h0M313.1 71.3h0M319.3 71.3h0M325.5 71.3h0M331.7 71.3h0M337.9 71.3h0M344.1 71.3h0M350.3 71.3h0M356.5 71.3h0M362.7 71.3h0M375.1 71.3h0M523.9 71.3h0M530.1 71.3h0M536.3 71.3h0M542.5 71.3h0M548.7 71.3h0M561.1 71.3h0M567.3 71.3h0M573.5 71.3h0M579.7 71.3h0M585.9 71.3h0M592.1 71.3h0M604.5 71.3h0M616.9 71.3h0M623.1 71.3h0M629.3 71.3h0M635.5 71.3h0M654.1 71.3h0M660.3 71.3h0M666.5 71.3h0M672.7 71.3h0M678.9 71.3h0M685.1 71.3h0M691.3 71.3h0M697.5 71.3h0M703.7 71.3h0M709.9 71.3h0M716.1 71.3h0M722.3 71.3h0M728.5 71.3h0M734.7 71.3h0M740.9 71.3h0M747.1 71.3h0M753.3 71.3h0M759.5 71.3h0M765.7 71.3h0M771.9 71.3h0M778.1 71.3h0M784.3 71.3h0M790.5 71.3h0M796.7 71.3h0M802.9 71.3h0M809.1 71.3h0M815.3 71.3h0M821.5 71.3h0M827.7 71.3h0M833.9 71.3h0M840.1 71.3h0M846.3 71.3h0M3.1 77.5h0M226.3 77.5h0M232.5 77.5h0M238.7 77.5h0M244.9 77.5h0M251.1 77.5h0M257.3 77.5h0M263.5 77.5h0M269.7 77.5h0M275.9 77.5h0M282.1 77.5h0M288.3 77.5h0M294.5 77.5h0M300.7 77.5h0M306.9 77.5h0M313.1 77.5h0M319.3 77.5h0M325.5 77.5h0M331.7 77.5h0M337.9 77.5h0M344.1 77.5h0M350.3 77.5h0M505.3 77.5h0M511.5 77.5h0M523.9 77.5h0M530.1 77.5h0M536.3 77.5h0M554.9 77.5h0M567.3 77.5h0M573.5 77.5h0M579.7 77.5h0M585.9 77.5h0M592.1 77.5h0M623.1 77.5h0M629.3 77.5h0M635.5 77.5h0M647.9 77.5h0M654.1 77.5h0M660.3 77.5h0M666.5 77.5h0M672.7 77.5h0M678.9 77.5h0M685.1 77.5h0M691.3 77.5h0M697.5 77.5h0M703.7 77.5h0M709.9 77.5h0M716.1 77.5h0M722.3 77.5h0M728.5 77.5h0M734.7 77.5h0M740.9 77.5h0M747.1 77.5h0M753.3 77.5h0M759.5 77.5h0M765.7 77.5h0M771.9 77.5h0M778.1 77.5h0M784.3 77.5h0M790.5 77.5h0M796.7 77.5h0M802.9 77.5h0M809.1 77.5h0M815.3 77.5h0M821.5 77.5h0M827.7 77.5h0M833.9 77.5h0M840.1 77.5h0M846.3 77.5h0M864.9 77.5h0M871.1 77.5h0M226.3 83.7h0M232.5 83.7h0M238.7 83.7h0M244.9 83.7h0M251.1 83.7h0M257.3 83.7h0M263.5 83.7h0M269.7 83.7h0M275.9 83.7h0M282.1 83.7h0M288.3 83.7h0M294.5 83.7h0M300.7 83.7h0M306.9 83.7h0M313.1 83.7h0M319.3 83.7h0M325.5 83.7h0M331.7 83.7h0M337.9 83.7h0M344.1 83.7h0M350.3 83.7h0M505.3 83.7h0M511.5 83.7h0M517.7 83.7h0M523.9 83.7h0M530.1 83.7h0M561.1 83.7h0M573.5 83.7h0M579.7 83.7h0M585.9 83.7h0M592.1 83.7h0M604.5 83.7h0M610.7 83.7h0M629.3 83.7h0M635.5 83.7h0M641.7 83.7h0M660.3 83.7h0M666.5 83.7h0M672.7 83.7h0M678.9 83.7h0M685.1 83.7h0M691.3 83.7h0M697.5 83.7h0M703.7 83.7h0M709.9 83.7h0M716.1 83.7h0M722.3 83.7h0M728.5 83.7h0M734.7 83.7h0M740.9 83.7h0M747.1 83.7h0M753.3 83.7h0M759.5 83.7h0M765.7 83.7h0M771.9 83.7h0M778.1 83.7h0M784.3 83.7h0M790.5 83.7h0M796.7 83.7h0M802.9 83.7h0M809.1 83.7h0M815.3 83.7h0M821.5 83.7h0M827.7 83.7h0M833.9 83.7h0M840.1 83.7h0M220.1 89.9h0M226.3 89.9h0M232.5 89.9h0M238.7 89.9h0M244.9 89.9h0M251.1 89.9h0M257.3 89.9h0M263.5 89.9h0M269.7 89.9h0M275.9 89.9h0M282.1 89.9h0M288.3 89.9h0M294.5 89.9h0M300.7 89.9h0M306.9 89.9h0M313.1 89.9h0M319.3 89.9h0M325.5 89.9h0M331.7 89.9h0M337.9 89.9h0M505.3 89.9h0M511.5 89.9h0M517.7 89.9h0M523.9 89.9h0M579.7 89.9h0M592.1 89.9h0M598.3 89.9h0M604.5 89.9h0M610.7 89.9h0M616.9 89.9h0M623.1 89.9h0M629.3 89.9h0M635.5 89.9h0M641.7 89.9h0M660.3 89.9h0M666.5 89.9h0M672.7 89.9h0M678.9 89.9h0M685.1 89.9h0M691.3 89.9h0M697.5 89.9h0M703.7 89.9h0M709.9 89.9h0M716.1 89.9h0M722.3 89.9h0M728.5 89.9h0M734.7 89.9h0M740.9 89.9h0M747.1 89.9h0M753.3 89.9h0M759.5 89.9h0M765.7 89.9h0M771.9 89.9h0M778.1 89.9h0M784.3 89.9h0M790.5 89.9h0M796.7 89.9h0M802.9 89.9h0M809.1 89.9h0M815.3 89.9h0M827.7 89.9h0M871.1 89.9h0M220.1 96.1h0M226.3 96.1h0M232.5 96.1h0M238.7 96.1h0M244.9 96.1h0M251.1 96.1h0M257.3 96.1h0M263.5 96.1h0M269.7 96.1h0M275.9 96.1h0M282.1 96.1h0M288.3 96.1h0M294.5 96.1h0M300.7 96.1h0M306.9 96.1h0M313.1 96.1h0M319.3 96.1h0M325.5 96.1h0M331.7 96.1h0M505.3 96.1h0M511.5 96.1h0M517.7 96.1h0M561.1 96.1h0M579.7 96.1h0M598.3 96.1h0M604.5 96.1h0M610.7 96.1h0M616.9 96.1h0M623.1 96.1h0M629.3 96.1h0M635.5 96.1h0M641.7 96.1h0M660.3 96.1h0M666.5 96.1h0M672.7 96.1h0M678.9 96.1h0M685.1 96.1h0M691.3 96.1h0M697.5 96.1h0M703.7 96.1h0M709.9 96.1h0M716.1 96.1h0M722.3 96.1h0M728.5 96.1h0M734.7 96.1h0M740.9 96.1h0M747.1 96.1h0M753.3 96.1h0M759.5 96.1h0M765.7 96.1h0M771.9 96.1h0M778.1 96.1h0M784.3 96.1h0M790.5 96.1h0M796.7 96.1h0M802.9 96.1h0M809.1 96.1h0M815.3 96.1h0M821.5 96.1h0M846.3 96.1h0M220.1 102.3h0M226.3 102.3h0M232.5 102.3h0M238.7 102.3h0M244.9 102.3h0M251.1 102.3h0M257.3 102.3h0M263.5 102.3h0M269.7 102.3h0M275.9 102.3h0M282.1 102.3h0M288.3 102.3h0M294.5 102.3h0M300.7 102.3h0M306.9 102.3h0M313.1 102.3h0M319.3 102.3h0M325.5 102.3h0M331.7 102.3h0M511.5 102.3h0M523.9 102.3h0M530.1 102.3h0M536.3 102.3h0M542.5 102.3h0M548.7 102.3h0M616.9 102.3h0M623.1 102.3h0M629.3 102.3h0M635.5 102.3h0M641.7 102.3h0M647.9 102.3h0M654.1 102.3h0M660.3 102.3h0M666.5 102.3h0M672.7 102.3h0M678.9 102.3h0M685.1 102.3h0M691.3 102.3h0M697.5 102.3h0M703.7 102.3h0M709.9 102.3h0M716.1 102.3h0M722.3 102.3h0M728.5 102.3h0M734.7 102.3h0M740.9 102.3h0M747.1 102.3h0M753.3 102.3h0M759.5 102.3h0M765.7 102.3h0M771.9 102.3h0M778.1 102.3h0M784.3 102.3h0M790.5 102.3h0M796.7 102.3h0M802.9 102.3h0M809.1 102.3h0M815.3 102.3h0M821.5 102.3h0M827.7 102.3h0M846.3 102.3h0M871.1 102.3h0M877.3 102.3h0M226.3 108.5h0M232.5 108.5h0M238.7 108.5h0M244.9 108.5h0M251.1 108.5h0M257.3 108.5h0M263.5 108.5h0M269.7 108.5h0M275.9 108.5h0M282.1 108.5h0M288.3 108.5h0M294.5 108.5h0M300.7 108.5h0M306.9 108.5h0M313.1 108.5h0M319.3 108.5h0M325.5 108.5h0M511.5 108.5h0M517.7 108.5h0M523.9 108.5h0M530.1 108.5h0M536.3 108.5h0M542.5 108.5h0M548.7 108.5h0M616.9 108.5h0M623.1 108.5h0M629.3 108.5h0M635.5 108.5h0M641.7 108.5h0M647.9 108.5h0M654.1 108.5h0M660.3 108.5h0M666.5 108.5h0M672.7 108.5h0M678.9 108.5h0M685.1 108.5h0M691.3 108.5h0M697.5 108.5h0M703.7 108.5h0M709.9 108.5h0M716.1 108.5h0M722.3 108.5h0M728.5 108.5h0M734.7 108.5h0M740.9 108.5h0M747.1 108.5h0M753.3 108.5h0M759.5 108.5h0M765.7 108.5h0M771.9 108.5h0M778.1 108.5h0M784.3 108.5h0M790.5 108.5h0M796.7 108.5h0M802.9 108.5h0M809.1 108.5h0M815.3 108.5h0M821.5 108.5h0M827.7 108.5h0M871.1 108.5h0M226.3 114.7h0M232.5 114.7h0M238.7 114.7h0M244.9 114.7h0M251.1 114.7h0M257.3 114.7h0M263.5 114.7h0M269.7 114.7h0M275.9 114.7h0M282.1 114.7h0M288.3 114.7h0M294.5 114.7h0M300.7 114.7h0M306.9 114.7h0M313.1 114.7h0M505.3 114.7h0M511.5 114.7h0M517.7 114.7h0M523.9 114.7h0M530.1 114.7h0M536.3 114.7h0M542.5 114.7h0M548.7 114.7h0M554.9 114.7h0M561.1 114.7h0M579.7 114.7h0M585.9 114.7h0M616.9 114.7h0M623.1 114.7h0M629.3 114.7h0M635.5 114.7h0M641.7 114.7h0M647.9 114.7h0M654.1 114.7h0M660.3 114.7h0M666.5 114.7h0M672.7 114.7h0M678.9 114.7h0M685.1 114.7h0M691.3 114.7h0M697.5 114.7h0M703.7 114.7h0M709.9 114.7h0M716.1 114.7h0M722.3 114.7h0M728.5 114.7h0M734.7 114.7h0M740.9 114.7h0M747.1 114.7h0M753.3 114.7h0M759.5 114.7h0M765.7 114.7h0M771.9 114.7h0M778.1 114.7h0M784.3 114.7h0M790.5 114.7h0M796.7 114.7h0M802.9 114.7h0M809.1 114.7h0M815.3 114.7h0M821.5 114.7h0M827.7 114.7h0M833.9 114.7h0M226.3 120.9h0M238.7 120.9h0M244.9 120.9h0M251.1 120.9h0M257.3 120.9h0M263.5 120.9h0M269.7 120.9h0M275.9 120.9h0M282.1 120.9h0M288.3 120.9h0M306.9 120.9h0M313.1 120.9h0M505.3 120.9h0M511.5 120.9h0M517.7 120.9h0M523.9 120.9h0M530.1 120.9h0M536.3 120.9h0M542.5 120.9h0M548.7 120.9h0M554.9 120.9h0M561.1 120.9h0M567.3 120.9h0M573.5 120.9h0M579.7 120.9h0M585.9 120.9h0M592.1 120.9h0M598.3 120.9h0M604.5 120.9h0M610.7 120.9h0M616.9 120.9h0M623.1 120.9h0M629.3 120.9h0M635.5 120.9h0M641.7 120.9h0M647.9 120.9h0M654.1 120.9h0M660.3 120.9h0M666.5 120.9h0M672.7 120.9h0M678.9 120.9h0M685.1 120.9h0M691.3 120.9h0M697.5 120.9h0M703.7 120.9h0M709.9 120.9h0M716.1 120.9h0M722.3 120.9h0M728.5 120.9h0M734.7 120.9h0M740.9 120.9h0M747.1 120.9h0M753.3 120.9h0M759.5 120.9h0M765.7 120.9h0M771.9 120.9h0M778.1 120.9h0M784.3 120.9h0M790.5 120.9h0M796.7 120.9h0M802.9 120.9h0M809.1 120.9h0M815.3 120.9h0M821.5 120.9h0M827.7 120.9h0M833.9 120.9h0M864.9 120.9h0M238.7 127.1h0M244.9 127.1h0M251.1 127.1h0M257.3 127.1h0M263.5 127.1h0M269.7 127.1h0M313.1 127.1h0M499.1 127.1h0M505.3 127.1h0M511.5 127.1h0M517.7 127.1h0M523.9 127.1h0M530.1 127.1h0M536.3 127.1h0M542.5 127.1h0M548.7 127.1h0M554.9 127.1h0M561.1 127.1h0M567.3 127.1h0M573.5 127.1h0M579.7 127.1h0M585.9 127.1h0M592.1 127.1h0M598.3 127.1h0M604.5 127.1h0M610.7 127.1h0M623.1 127.1h0M629.3 127.1h0M635.5 127.1h0M641.7 127.1h0M647.9 127.1h0M660.3 127.1h0M666.5 127.1h0M672.7 127.1h0M678.9 127.1h0M685.1 127.1h0M691.3 127.1h0M697.5 127.1h0M703.7 127.1h0M709.9 127.1h0M716.1 127.1h0M722.3 127.1h0M728.5 127.1h0M734.7 127.1h0M740.9 127.1h0M747.1 127.1h0M753.3 127.1h0M759.5 127.1h0M765.7 127.1h0M771.9 127.1h0M778.1 127.1h0M784.3 127.1h0M790.5 127.1h0M796.7 127.1h0M802.9 127.1h0M809.1 127.1h0M815.3 127.1h0M821.5 127.1h0M827.7 127.1h0M833.9 127.1h0M840.1 127.1h0M238.7 133.3h0M244.9 133.3h0M251.1 133.3h0M257.3 133.3h0M263.5 133.3h0M313.1 133.3h0M319.3 133.3h0M492.9 133.3h0M499.1 133.3h0M505.3 133.3h0M511.5 133.3h0M517.7 133.3h0M523.9 133.3h0M530.1 133.3h0M536.3 133.3h0M542.5 133.3h0M548.7 133.3h0M554.9 133.3h0M561.1 133.3h0M567.3 133.3h0M573.5 133.3h0M579.7 133.3h0M585.9 133.3h0M592.1 133.3h0M598.3 133.3h0M604.5 133.3h0M610.7 133.3h0M623.1 133.3h0M629.3 133.3h0M635.5 133.3h0M641.7 133.3h0M647.9 133.3h0M654.1 133.3h0M678.9 133.3h0M685.1 133.3h0M691.3 133.3h0M697.5 133.3h0M703.7 133.3h0M709.9 133.3h0M716.1 133.3h0M722.3 133.3h0M728.5 133.3h0M734.7 133.3h0M740.9 133.3h0M747.1 133.3h0M753.3 133.3h0M759.5 133.3h0M765.7 133.3h0M771.9 133.3h0M778.1 133.3h0M784.3 133.3h0M790.5 133.3h0M796.7 133.3h0M802.9 133.3h0M809.1 133.3h0M815.3 133.3h0M821.5 133.3h0M827.7 133.3h0M833.9 133.3h0M840.1 133.3h0M232.5 139.5h0M244.9 139.5h0M251.1 139.5h0M257.3 139.5h0M263.5 139.5h0M319.3 139.5h0M492.9 139.5h0M499.1 139.5h0M505.3 139.5h0M511.5 139.5h0M517.7 139.5h0M523.9 139.5h0M530.1 139.5h0M536.3 139.5h0M542.5 139.5h0M548.7 139.5h0M554.9 139.5h0M561.1 139.5h0M567.3 139.5h0M573.5 139.5h0M579.7 139.5h0M585.9 139.5h0M592.1 139.5h0M598.3 139.5h0M604.5 139.5h0M610.7 139.5h0M616.9 139.5h0M629.3 139.5h0M635.5 139.5h0M641.7 139.5h0M647.9 139.5h0M654.1 139.5h0M660.3 139.5h0M672.7 139.5h0M703.7 139.5h0M709.9 139.5h0M716.1 139.5h0M722.3 139.5h0M728.5 139.5h0M734.7 139.5h0M740.9 139.5h0M747.1 139.5h0M753.3 139.5h0M759.5 139.5h0M765.7 139.5h0M771.9 139.5h0M778.1 139.5h0M784.3 139.5h0M790.5 139.5h0M796.7 139.5h0M802.9 139.5h0M809.1 139.5h0M815.3 139.5h0M821.5 139.5h0M827.7 139.5h0M833.9 139.5h0M840.1 139.5h0M244.9 145.7h0M251.1 145.7h0M257.3 145.7h0M263.5 145.7h0M486.7 145.7h0M492.9 145.7h0M499.1 145.7h0M505.3 145.7h0M511.5 145.7h0M517.7 145.7h0M523.9 145.7h0M530.1 145.7h0M536.3 145.7h0M542.5 145.7h0M548.7 145.7h0M554.9 145.7h0M561.1 145.7h0M567.3 145.7h0M573.5 145.7h0M579.7 145.7h0M585.9 145.7h0M592.1 145.7h0M598.3 145.7h0M604.5 145.7h0M610.7 145.7h0M616.9 145.7h0M635.5 145.7h0M641.7 145.7h0M647.9 145.7h0M654.1 145.7h0M660.3 145.7h0M666.5 145.7h0M672.7 145.7h0M678.9 145.7h0M709.9 145.7h0M716.1 145.7h0M722.3 145.7h0M728.5 145.7h0M734.7 145.7h0M740.9 145.7h0M747.1 145.7h0M753.3 145.7h0M759.5 145.7h0M765.7 145.7h0M771.9 145.7h0M778.1 145.7h0M784.3 145.7h0M790.5 145.7h0M796.7 145.7h0M802.9 145.7h0M809.1 145.7h0M815.3 145.7h0M821.5 145.7h0M827.7 145.7h0M833.9 145.7h0M102.3 151.9h0M244.9 151.9h0M251.1 151.9h0M257.3 151.9h0M263.5 151.9h0M319.3 151.9h0M486.7 151.9h0M492.9 151.9h0M499.1 151.9h0M505.3 151.9h0M511.5 151.9h0M517.7 151.9h0M523.9 151.9h0M530.1 151.9h0M536.3 151.9h0M542.5 151.9h0M548.7 151.9h0M554.9 151.9h0M561.1 151.9h0M567.3 151.9h0M573.5 151.9h0M579.7 151.9h0M585.9 151.9h0M592.1 151.9h0M598.3 151.9h0M604.5 151.9h0M610.7 151.9h0M616.9 151.9h0M623.1 151.9h0M635.5 151.9h0M641.7 151.9h0M647.9 151.9h0M654.1 151.9h0M660.3 151.9h0M666.5 151.9h0M672.7 151.9h0M678.9 151.9h0M685.1 151.9h0M716.1 151.9h0M722.3 151.9h0M728.5 151.9h0M734.7 151.9h0M740.9 151.9h0M747.1 151.9h0M753.3 151.9h0M759.5 151.9h0M778.1 151.9h0M784.3 151.9h0M790.5 151.9h0M796.7 151.9h0M802.9 151.9h0M809.1 151.9h0M815.3 151.9h0M244.9 158.1h0M251.1 158.1h0M257.3 158.1h0M263.5 158.1h0M288.3 158.1h0M486.7 158.1h0M492.9 158.1h0M499.1 158.1h0M505.3 158.1h0M511.5 158.1h0M517.7 158.1h0M523.9 158.1h0M530.1 158.1h0M536.3 158.1h0M542.5 158.1h0M548.7 158.1h0M554.9 158.1h0M561.1 158.1h0M567.3 158.1h0M573.5 158.1h0M579.7 158.1h0M585.9 158.1h0M592.1 158.1h0M598.3 158.1h0M604.5 158.1h0M610.7 158.1h0M616.9 158.1h0M623.1 158.1h0M641.7 158.1h0M647.9 158.1h0M654.1 158.1h0M660.3 158.1h0M666.5 158.1h0M672.7 158.1h0M678.9 158.1h0M728.5 158.1h0M734.7 158.1h0M740.9 158.1h0M747.1 158.1h0M753.3 158.1h0M784.3 158.1h0M790.5 158.1h0M796.7 158.1h0M802.9 158.1h0M809.1 158.1h0M251.1 164.3h0M257.3 164.3h0M263.5 164.3h0M269.7 164.3h0M275.9 164.3h0M282.1 164.3h0M319.3 164.3h0M486.7 164.3h0M492.9 164.3h0M499.1 164.3h0M505.3 164.3h0M511.5 164.3h0M517.7 164.3h0M523.9 164.3h0M530.1 164.3h0M536.3 164.3h0M542.5 164.3h0M548.7 164.3h0M554.9 164.3h0M561.1 164.3h0M567.3 164.3h0M573.5 164.3h0M579.7 164.3h0M585.9 164.3h0M592.1 164.3h0M598.3 164.3h0M604.5 164.3h0M610.7 164.3h0M616.9 164.3h0M623.1 164.3h0M629.3 164.3h0M641.7 164.3h0M647.9 164.3h0M654.1 164.3h0M660.3 164.3h0M666.5 164.3h0M672.7 164.3h0M678.9 164.3h0M728.5 164.3h0M734.7 164.3h0M740.9 164.3h0M747.1 164.3h0M753.3 164.3h0M784.3 164.3h0M790.5 164.3h0M796.7 164.3h0M802.9 164.3h0M809.1 164.3h0M815.3 164.3h0M263.5 170.5h0M269.7 170.5h0M275.9 170.5h0M282.1 170.5h0M486.7 170.5h0M492.9 170.5h0M499.1 170.5h0M505.3 170.5h0M511.5 170.5h0M517.7 170.5h0M523.9 170.5h0M530.1 170.5h0M536.3 170.5h0M542.5 170.5h0M548.7 170.5h0M554.9 170.5h0M561.1 170.5h0M567.3 170.5h0M573.5 170.5h0M579.7 170.5h0M585.9 170.5h0M592.1 170.5h0M598.3 170.5h0M604.5 170.5h0M610.7 170.5h0M616.9 170.5h0M623.1 170.5h0M629.3 170.5h0M647.9 170.5h0M654.1 170.5h0M660.3 170.5h0M666.5 170.5h0M728.5 170.5h0M734.7 170.5h0M740.9 170.5h0M747.1 170.5h0M784.3 170.5h0M796.7 170.5h0M802.9 170.5h0M809.1 170.5h0M815.3 170.5h0M858.7 170.5h0M275.9 176.7h0M282.1 176.7h0M288.3 176.7h0M294.5 176.7h0M480.5 176.7h0M486.7 176.7h0M492.9 176.7h0M499.1 176.7h0M505.3 176.7h0M511.5 176.7h0M517.7 176.7h0M523.9 176.7h0M530.1 176.7h0M536.3 176.7h0M542.5 176.7h0M548.7 176.7h0M554.9 176.7h0M561.1 176.7h0M567.3 176.7h0M573.5 176.7h0M579.7 176.7h0M585.9 176.7h0M592.1 176.7h0M598.3 176.7h0M604.5 176.7h0M610.7 176.7h0M616.9 176.7h0M623.1 176.7h0M629.3 176.7h0M635.5 176.7h0M647.9 176.7h0M654.1 176.7h0M660.3 176.7h0M734.7 176.7h0M740.9 176.7h0M796.7 176.7h0M802.9 176.7h0M809.1 176.7h0M815.3 176.7h0M821.5 176.7h0M858.7 176.7h0M288.3 182.9h0M294.5 182.9h0M486.7 182.9h0M492.9 182.9h0M499.1 182.9h0M505.3 182.9h0M511.5 182.9h0M517.7 182.9h0M523.9 182.9h0M530.1 182.9h0M536.3 182.9h0M542.5 182.9h0M548.7 182.9h0M554.9 182.9h0M561.1 182.9h0M567.3 182.9h0M573.5 182.9h0M579.7 182.9h0M585.9 182.9h0M592.1 182.9h0M598.3 182.9h0M604.5 182.9h0M610.7 182.9h0M616.9 182.9h0M623.1 182.9h0M629.3 182.9h0M635.5 182.9h0M641.7 182.9h0M647.9 182.9h0M734.7 182.9h0M740.9 182.9h0M747.1 182.9h0M809.1 182.9h0M815.3 182.9h0M821.5 182.9h0M858.7 182.9h0M864.9 182.9h0M294.5 189.1h0M337.9 189.1h0M486.7 189.1h0M492.9 189.1h0M499.1 189.1h0M505.3 189.1h0M511.5 189.1h0M517.7 189.1h0M523.9 189.1h0M530.1 189.1h0M536.3 189.1h0M542.5 189.1h0M548.7 189.1h0M554.9 189.1h0M561.1 189.1h0M567.3 189.1h0M573.5 189.1h0M579.7 189.1h0M585.9 189.1h0M592.1 189.1h0M598.3 189.1h0M604.5 189.1h0M610.7 189.1h0M616.9 189.1h0M623.1 189.1h0M629.3 189.1h0M635.5 189.1h0M641.7 189.1h0M666.5 189.1h0M740.9 189.1h0M815.3 189.1h0M821.5 189.1h0M864.9 189.1h0M871.1 189.1h0M294.5 195.3h0M319.3 195.3h0M325.5 195.3h0M331.7 195.3h0M337.9 195.3h0M344.1 195.3h0M350.3 195.3h0M356.5 195.3h0M492.9 195.3h0M499.1 195.3h0M505.3 195.3h0M511.5 195.3h0M517.7 195.3h0M523.9 195.3h0M530.1 195.3h0M536.3 195.3h0M542.5 195.3h0M548.7 195.3h0M554.9 195.3h0M561.1 195.3h0M567.3 195.3h0M573.5 195.3h0M579.7 195.3h0M585.9 195.3h0M592.1 195.3h0M598.3 195.3h0M604.5 195.3h0M610.7 195.3h0M616.9 195.3h0M623.1 195.3h0M629.3 195.3h0M635.5 195.3h0M641.7 195.3h0M647.9 195.3h0M654.1 195.3h0M660.3 195.3h0M666.5 195.3h0M740.9 195.3h0M821.5 195.3h0M313.1 201.5h0M319.3 201.5h0M325.5 201.5h0M331.7 201.5h0M337.9 201.5h0M344.1 201.5h0M350.3 201.5h0M356.5 201.5h0M362.7 201.5h0M492.9 201.5h0M499.1 201.5h0M505.3 201.5h0M511.5 201.5h0M517.7 201.5h0M523.9 201.5h0M530.1 201.5h0M536.3 201.5h0M542.5 201.5h0M548.7 201.5h0M554.9 201.5h0M561.1 201.5h0M567.3 201.5h0M573.5 201.5h0M579.7 201.5h0M585.9 201.5h0M592.1 201.5h0M598.3 201.5h0M604.5 201.5h0M610.7 201.5h0M616.9 201.5h0M623.1 201.5h0M629.3 201.5h0M635.5 201.5h0M641.7 201.5h0M647.9 201.5h0M654.1 201.5h0M660.3 201.5h0M802.9 201.5h0M871.1 201.5h0M319.3 207.7h0M325.5 207.7h0M331.7 207.7h0M337.9 207.7h0M344.1 207.7h0M350.3 207.7h0M356.5 207.7h0M362.7 207.7h0M499.1 207.7h0M505.3 207.7h0M511.5 207.7h0M517.7 207.7h0M523.9 207.7h0M530.1 207.7h0M542.5 207.7h0M548.7 207.7h0M554.9 207.7h0M561.1 207.7h0M567.3 207.7h0M573.5 207.7h0M579.7 207.7h0M585.9 207.7h0M592.1 207.7h0M598.3 207.7h0M604.5 207.7h0M610.7 207.7h0M616.9 207.7h0M623.1 207.7h0M629.3 207.7h0M635.5 207.7h0M641.7 207.7h0M647.9 207.7h0M654.1 207.7h0M660.3 207.7h0M753.3 207.7h0M809.1 207.7h0M852.5 207.7h0M319.3 213.9h0M325.5 213.9h0M331.7 213.9h0M337.9 213.9h0M344.1 213.9h0M350.3 213.9h0M356.5 213.9h0M362.7 213.9h0M368.9 213.9h0M375.1 213.9h0M381.3 213.9h0M505.3 213.9h0M548.7 213.9h0M554.9 213.9h0M561.1 213.9h0M567.3 213.9h0M573.5 213.9h0M579.7 213.9h0M585.9 213.9h0M592.1 213.9h0M598.3 213.9h0M604.5 213.9h0M610.7 213.9h0M616.9 213.9h0M623.1 213.9h0M629.3 213.9h0M635.5 213.9h0M641.7 213.9h0M647.9 213.9h0M654.1 213.9h0M660.3 213.9h0M796.7 213.9h0M809.1 213.9h0M846.3 213.9h0M852.5 213.9h0M313.1 220.1h0M319.3 220.1h0M325.5 220.1h0M331.7 220.1h0M337.9 220.1h0M344.1 220.1h0M350.3 220.1h0M356.5 220.1h0M362.7 220.1h0M368.9 220.1h0M375.1 220.1h0M381.3 220.1h0M561.1 220.1h0M567.3 220.1h0M573.5 220.1h0M579.7 220.1h0M585.9 220.1h0M592.1 220.1h0M598.3 220.1h0M604.5 220.1h0M610.7 220.1h0M616.9 220.1h0M623.1 220.1h0M629.3 220.1h0M635.5 220.1h0M641.7 220.1h0M647.9 220.1h0M654.1 220.1h0M802.9 220.1h0M809.1 220.1h0M846.3 220.1h0M852.5 220.1h0M313.1 226.3h0M319.3 226.3h0M325.5 226.3h0M331.7 226.3h0M337.9 226.3h0M344.1 226.3h0M350.3 226.3h0M356.5 226.3h0M362.7 226.3h0M368.9 226.3h0M375.1 226.3h0M381.3 226.3h0M387.5 226.3h0M554.9 226.3h0M561.1 226.3h0M567.3 226.3h0M573.5 226.3h0M579.7 226.3h0M585.9 226.3h0M592.1 226.3h0M598.3 226.3h0M604.5 226.3h0M610.7 226.3h0M616.9 226.3h0M623.1 226.3h0M629.3 226.3h0M635.5 226.3h0M641.7 226.3h0M647.9 226.3h0M802.9 226.3h0M809.1 226.3h0M815.3 226.3h0M833.9 226.3h0M840.1 226.3h0M846.3 226.3h0M852.5 226.3h0M275.9 232.5h0M306.9 232.5h0M313.1 232.5h0M319.3 232.5h0M325.5 232.5h0M331.7 232.5h0M337.9 232.5h0M344.1 232.5h0M350.3 232.5h0M356.5 232.5h0M362.7 232.5h0M368.9 232.5h0M375.1 232.5h0M381.3 232.5h0M387.5 232.5h0M554.9 232.5h0M561.1 232.5h0M567.3 232.5h0M573.5 232.5h0M579.7 232.5h0M585.9 232.5h0M592.1 232.5h0M598.3 232.5h0M604.5 232.5h0M610.7 232.5h0M616.9 232.5h0M623.1 232.5h0M629.3 232.5h0M635.5 232.5h0M641.7 232.5h0M809.1 232.5h0M833.9 232.5h0M840.1 232.5h0M846.3 232.5h0M852.5 232.5h0M306.9 238.7h0M313.1 238.7h0M319.3 238.7h0M325.5 238.7h0M331.7 238.7h0M337.9 238.7h0M344.1 238.7h0M350.3 238.7h0M356.5 238.7h0M362.7 238.7h0M368.9 238.7h0M375.1 238.7h0M381.3 238.7h0M393.7 238.7h0M399.9 238.7h0M554.9 238.7h0M561.1 238.7h0M567.3 238.7h0M573.5 238.7h0M579.7 238.7h0M585.9 238.7h0M592.1 238.7h0M598.3 238.7h0M604.5 238.7h0M610.7 238.7h0M616.9 238.7h0M623.1 238.7h0M629.3 238.7h0M635.5 238.7h0M641.7 238.7h0M809.1 238.7h0M815.3 238.7h0M821.5 238.7h0M833.9 238.7h0M840.1 238.7h0M846.3 238.7h0M889.7 238.7h0M895.9 238.7h0M306.9 244.9h0M313.1 244.9h0M319.3 244.9h0M325.5 244.9h0M331.7 244.9h0M337.9 244.9h0M344.1 244.9h0M350.3 244.9h0M356.5 244.9h0M362.7 244.9h0M368.9 244.9h0M375.1 244.9h0M381.3 244.9h0M387.5 244.9h0M393.7 244.9h0M399.9 244.9h0M406.1 244.9h0M412.3 244.9h0M418.5 244.9h0M561.1 244.9h0M567.3 244.9h0M573.5 244.9h0M579.7 244.9h0M585.9 244.9h0M592.1 244.9h0M598.3 244.9h0M604.5 244.9h0M610.7 244.9h0M616.9 244.9h0M623.1 244.9h0M629.3 244.9h0M635.5 244.9h0M815.3 244.9h0M821.5 244.9h0M846.3 244.9h0M864.9 244.9h0M883.5 244.9h0M889.7 244.9h0M902.1 244.9h0M908.3 244.9h0M914.5 244.9h0M920.7 244.9h0M306.9 251.1h0M313.1 251.1h0M319.3 251.1h0M325.5 251.1h0M331.7 251.1h0M337.9 251.1h0M344.1 251.1h0M350.3 251.1h0M356.5 251.1h0M362.7 251.1h0M368.9 251.1h0M375.1 251.1h0M381.3 251.1h0M387.5 251.1h0M393.7 251.1h0M399.9 251.1h0M406.1 251.1h0M412.3 251.1h0M418.5 251.1h0M424.7 251.1h0M567.3 251.1h0M573.5 251.1h0M579.7 251.1h0M585.9 251.1h0M592.1 251.1h0M598.3 251.1h0M604.5 251.1h0M610.7 251.1h0M616.9 251.1h0M623.1 251.1h0M629.3 251.1h0M635.5 251.1h0M858.7 251.1h0M914.5 251.1h0M920.7 251.1h0M926.9 251.1h0M306.9 257.3h0M313.1 257.3h0M319.3 257.3h0M325.5 257.3h0M331.7 257.3h0M337.9 257.3h0M344.1 257.3h0M350.3 257.3h0M356.5 257.3h0M362.7 257.3h0M368.9 257.3h0M375.1 257.3h0M381.3 257.3h0M387.5 257.3h0M393.7 257.3h0M399.9 257.3h0M406.1 257.3h0M412.3 257.3h0M418.5 257.3h0M424.7 257.3h0M430.9 257.3h0M567.3 257.3h0M573.5 257.3h0M579.7 257.3h0M585.9 257.3h0M592.1 257.3h0M598.3 257.3h0M604.5 257.3h0M610.7 257.3h0M616.9 257.3h0M623.1 257.3h0M629.3 257.3h0M635.5 257.3h0M821.5 257.3h0M827.7 257.3h0M833.9 257.3h0M914.5 257.3h0M920.7 257.3h0M926.9 257.3h0M933.1 257.3h0M313.1 263.5h0M319.3 263.5h0M325.5 263.5h0M331.7 263.5h0M337.9 263.5h0M344.1 263.5h0M350.3 263.5h0M356.5 263.5h0M362.7 263.5h0M368.9 263.5h0M375.1 263.5h0M381.3 263.5h0M387.5 263.5h0M393.7 263.5h0M399.9 263.5h0M406.1 263.5h0M412.3 263.5h0M418.5 263.5h0M424.7 263.5h0M567.3 263.5h0M573.5 263.5h0M579.7 263.5h0M585.9 263.5h0M592.1 263.5h0M598.3 263.5h0M604.5 263.5h0M610.7 263.5h0M616.9 263.5h0M623.1 263.5h0M629.3 263.5h0M635.5 263.5h0M846.3 263.5h0M852.5 263.5h0M864.9 263.5h0M877.3 263.5h0M920.7 263.5h0M933.1 263.5h0M964.1 263.5h0M313.1 269.7h0M319.3 269.7h0M325.5 269.7h0M331.7 269.7h0M337.9 269.7h0M344.1 269.7h0M350.3 269.7h0M356.5 269.7h0M362.7 269.7h0M368.9 269.7h0M375.1 269.7h0M381.3 269.7h0M387.5 269.7h0M393.7 269.7h0M399.9 269.7h0M406.1 269.7h0M412.3 269.7h0M418.5 269.7h0M424.7 269.7h0M567.3 269.7h0M573.5 269.7h0M579.7 269.7h0M585.9 269.7h0M592.1 269.7h0M598.3 269.7h0M604.5 269.7h0M610.7 269.7h0M616.9 269.7h0M623.1 269.7h0M629.3 269.7h0M635.5 269.7h0M939.3 269.7h0M319.3 275.9h0M325.5 275.9h0M331.7 275.9h0M337.9 275.9h0M344.1 275.9h0M350.3 275.9h0M356.5 275.9h0M362.7 275.9h0M368.9 275.9h0M375.1 275.9h0M381.3 275.9h0M387.5 275.9h0M393.7 275.9h0M399.9 275.9h0M406.1 275.9h0M412.3 275.9h0M418.5 275.9h0M567.3 275.9h0M573.5 275.9h0M579.7 275.9h0M585.9 275.9h0M592.1 275.9h0M598.3 275.9h0M604.5 275.9h0M610.7 275.9h0M616.9 275.9h0M623.1 275.9h0M629.3 275.9h0M635.5 275.9h0M895.9 275.9h0M319.3 282.1h0M325.5 282.1h0M331.7 282.1h0M337.9 282.1h0M344.1 282.1h0M350.3 282.1h0M356.5 282.1h0M362.7 282.1h0M368.9 282.1h0M375.1 282.1h0M381.3 282.1h0M387.5 282.1h0M393.7 282.1h0M399.9 282.1h0M406.1 282.1h0M412.3 282.1h0M418.5 282.1h0M567.3 282.1h0M573.5 282.1h0M579.7 282.1h0M585.9 282.1h0M592.1 282.1h0M598.3 282.1h0M604.5 282.1h0M610.7 282.1h0M616.9 282.1h0M623.1 282.1h0M629.3 282.1h0M635.5 282.1h0M660.3 282.1h0M883.5 282.1h0M889.7 282.1h0M895.9 282.1h0M920.7 282.1h0M325.5 288.3h0M331.7 288.3h0M337.9 288.3h0M344.1 288.3h0M350.3 288.3h0M356.5 288.3h0M362.7 288.3h0M368.9 288.3h0M375.1 288.3h0M381.3 288.3h0M387.5 288.3h0M393.7 288.3h0M399.9 288.3h0M406.1 288.3h0M412.3 288.3h0M418.5 288.3h0M561.1 288.3h0M567.3 288.3h0M573.5 288.3h0M579.7 288.3h0M585.9 288.3h0M592.1 288.3h0M598.3 288.3h0M604.5 288.3h0M610.7 288.3h0M616.9 288.3h0M623.1 288.3h0M629.3 288.3h0M635.5 288.3h0M660.3 288.3h0M871.1 288.3h0M877.3 288.3h0M883.5 288.3h0M889.7 288.3h0M895.9 288.3h0M914.5 288.3h0M920.7 288.3h0M982.7 288.3h0M34.1 294.5h0M331.7 294.5h0M337.9 294.5h0M344.1 294.5h0M350.3 294.5h0M356.5 294.5h0M362.7 294.5h0M368.9 294.5h0M375.1 294.5h0M381.3 294.5h0M387.5 294.5h0M393.7 294.5h0M399.9 294.5h0M406.1 294.5h0M412.3 294.5h0M418.5 294.5h0M561.1 294.5h0M567.3 294.5h0M573.5 294.5h0M579.7 294.5h0M585.9 294.5h0M592.1 294.5h0M598.3 294.5h0M604.5 294.5h0M610.7 294.5h0M616.9 294.5h0M623.1 294.5h0M629.3 294.5h0M647.9 294.5h0M654.1 294.5h0M660.3 294.5h0M864.9 294.5h0M871.1 294.5h0M877.3 294.5h0M883.5 294.5h0M889.7 294.5h0M895.9 294.5h0M902.1 294.5h0M914.5 294.5h0M920.7 294.5h0M337.9 300.7h0M344.1 300.7h0M350.3 300.7h0M356.5 300.7h0M362.7 300.7h0M368.9 300.7h0M375.1 300.7h0M381.3 300.7h0M387.5 300.7h0M393.7 300.7h0M399.9 300.7h0M406.1 300.7h0M412.3 300.7h0M418.5 300.7h0M561.1 300.7h0M567.3 300.7h0M573.5 300.7h0M579.7 300.7h0M585.9 300.7h0M592.1 300.7h0M598.3 300.7h0M604.5 300.7h0M610.7 300.7h0M616.9 300.7h0M623.1 300.7h0M647.9 300.7h0M654.1 300.7h0M660.3 300.7h0M858.7 300.7h0M864.9 300.7h0M871.1 300.7h0M877.3 300.7h0M883.5 300.7h0M889.7 300.7h0M895.9 300.7h0M902.1 300.7h0M908.3 300.7h0M914.5 300.7h0M920.7 300.7h0M337.9 306.9h0M344.1 306.9h0M350.3 306.9h0M356.5 306.9h0M362.7 306.9h0M368.9 306.9h0M375.1 306.9h0M381.3 306.9h0M387.5 306.9h0M393.7 306.9h0M399.9 306.9h0M406.1 306.9h0M412.3 306.9h0M567.3 306.9h0M573.5 306.9h0M579.7 306.9h0M585.9 306.9h0M592.1 306.9h0M598.3 306.9h0M604.5 306.9h0M610.7 306.9h0M616.9 306.9h0M647.9 306.9h0M654.1 306.9h0M846.3 306.9h0M852.5 306.9h0M858.7 306.9h0M864.9 306.9h0M871.1 306.9h0M877.3 306.9h0M883.5 306.9h0M889.7 306.9h0M895.9 306.9h0M902.1 306.9h0M908.3 306.9h0M914.5 306.9h0M920.7 306.9h0M926.9 306.9h0M970.3 306.9h0M9.3 313.1h0M344.1 313.1h0M350.3 313.1h0M356.5 313.1h0M362.7 313.1h0M368.9 313.1h0M375.1 313.1h0M381.3 313.1h0M387.5 313.1h0M393.7 313.1h0M399.9 313.1h0M406.1 313.1h0M412.3 313.1h0M567.3 313.1h0M573.5 313.1h0M579.7 313.1h0M585.9 313.1h0M592.1 313.1h0M598.3 313.1h0M604.5 313.1h0M610.7 313.1h0M616.9 313.1h0M647.9 313.1h0M654.1 313.1h0M833.9 313.1h0M840.1 313.1h0M846.3 313.1h0M852.5 313.1h0M858.7 313.1h0M864.9 313.1h0M871.1 313.1h0M877.3 313.1h0M883.5 313.1h0M889.7 313.1h0M895.9 313.1h0M902.1 313.1h0M908.3 313.1h0M914.5 313.1h0M920.7 313.1h0M926.9 313.1h0M344.1 319.3h0M350.3 319.3h0M356.5 319.3h0M362.7 319.3h0M368.9 319.3h0M375.1 319.3h0M381.3 319.3h0M387.5 319.3h0M393.7 319.3h0M399.9 319.3h0M406.1 319.3h0M567.3 319.3h0M573.5 319.3h0M579.7 319.3h0M585.9 319.3h0M592.1 319.3h0M598.3 319.3h0M604.5 319.3h0M610.7 319.3h0M616.9 319.3h0M647.9 319.3h0M833.9 319.3h0M840.1 319.3h0M846.3 319.3h0M852.5 319.3h0M858.7 319.3h0M864.9 319.3h0M871.1 319.3h0M877.3 319.3h0M883.5 319.3h0M889.7 319.3h0M895.9 319.3h0M902.1 319.3h0M908.3 319.3h0M914.5 319.3h0M920.7 319.3h0M926.9 319.3h0M344.1 325.5h0M350.3 325.5h0M356.5 325.5h0M362.7 325.5h0M368.9 325.5h0M375.1 325.5h0M381.3 325.5h0M387.5 325.5h0M393.7 325.5h0M567.3 325.5h0M573.5 325.5h0M579.7 325.5h0M585.9 325.5h0M592.1 325.5h0M598.3 325.5h0M604.5 325.5h0M610.7 325.5h0M833.9 325.5h0M840.1 325.5h0M846.3 325.5h0M852.5 325.5h0M858.7 325.5h0M864.9 325.5h0M871.1 325.5h0M877.3 325.5h0M883.5 325.5h0M889.7 325.5h0M895.9 325.5h0M902.1 325.5h0M908.3 325.5h0M914.5 325.5h0M920.7 325.5h0M926.9 325.5h0M344.1 331.7h0M350.3 331.7h0M356.5 331.7h0M362.7 331.7h0M368.9 331.7h0M375.1 331.7h0M381.3 331.7h0M387.5 331.7h0M393.7 331.7h0M567.3 331.7h0M573.5 331.7h0M579.7 331.7h0M585.9 331.7h0M592.1 331.7h0M598.3 331.7h0M604.5 331.7h0M610.7 331.7h0M827.7 331.7h0M833.9 331.7h0M840.1 331.7h0M846.3 331.7h0M852.5 331.7h0M858.7 331.7h0M864.9 331.7h0M871.1 331.7h0M877.3 331.7h0M883.5 331.7h0M889.7 331.7h0M895.9 331.7h0M902.1 331.7h0M908.3 331.7h0M914.5 331.7h0M920.7 331.7h0M926.9 331.7h0M344.1 337.9h0M350.3 337.9h0M356.5 337.9h0M362.7 337.9h0M368.9 337.9h0M375.1 337.9h0M381.3 337.9h0M387.5 337.9h0M393.7 337.9h0M573.5 337.9h0M579.7 337.9h0M585.9 337.9h0M592.1 337.9h0M598.3 337.9h0M604.5 337.9h0M827.7 337.9h0M833.9 337.9h0M840.1 337.9h0M846.3 337.9h0M852.5 337.9h0M858.7 337.9h0M864.9 337.9h0M871.1 337.9h0M877.3 337.9h0M883.5 337.9h0M889.7 337.9h0M895.9 337.9h0M902.1 337.9h0M908.3 337.9h0M914.5 337.9h0M920.7 337.9h0M344.1 344.1h0M350.3 344.1h0M356.5 344.1h0M362.7 344.1h0M368.9 344.1h0M375.1 344.1h0M381.3 344.1h0M387.5 344.1h0M573.5 344.1h0M579.7 344.1h0M585.9 344.1h0M592.1 344.1h0M598.3 344.1h0M827.7 344.1h0M833.9 344.1h0M840.1 344.1h0M846.3 344.1h0M852.5 344.1h0M858.7 344.1h0M864.9 344.1h0M871.1 344.1h0M877.3 344.1h0M883.5 344.1h0M889.7 344.1h0M895.9 344.1h0M902.1 344.1h0M908.3 344.1h0M914.5 344.1h0M920.7 344.1h0M344.1 350.3h0M350.3 350.3h0M356.5 350.3h0M362.7 350.3h0M368.9 350.3h0M375.1 350.3h0M381.3 350.3h0M387.5 350.3h0M573.5 350.3h0M579.7 350.3h0M585.9 350.3h0M592.1 350.3h0M598.3 350.3h0M827.7 350.3h0M833.9 350.3h0M840.1 350.3h0M846.3 350.3h0M871.1 350.3h0M877.3 350.3h0M883.5 350.3h0M889.7 350.3h0M895.9 350.3h0M902.1 350.3h0M908.3 350.3h0M914.5 350.3h0M344.1 356.5h0M350.3 356.5h0M356.5 356.5h0M362.7 356.5h0M368.9 356.5h0M375.1 356.5h0M381.3 356.5h0M387.5 356.5h0M821.5 356.5h0M871.1 356.5h0M877.3 356.5h0M883.5 356.5h0M889.7 356.5h0M895.9 356.5h0M902.1 356.5h0M908.3 356.5h0M58.9 362.7h0M344.1 362.7h0M350.3 362.7h0M356.5 362.7h0M362.7 362.7h0M368.9 362.7h0M375.1 362.7h0M381.3 362.7h0M877.3 362.7h0M883.5 362.7h0M889.7 362.7h0M895.9 362.7h0M902.1 362.7h0M964.1 362.7h0M65.1 368.9h0M71.3 368.9h0M344.1 368.9h0M350.3 368.9h0M356.5 368.9h0M362.7 368.9h0M368.9 368.9h0M375.1 368.9h0M877.3 368.9h0M883.5 368.9h0M889.7 368.9h0M964.1 368.9h0M71.3 375.1h0M344.1 375.1h0M350.3 375.1h0M356.5 375.1h0M362.7 375.1h0M368.9 375.1h0M957.9 375.1h0M3.1 381.3h0M9.3 381.3h0M71.3 381.3h0M350.3 381.3h0M356.5 381.3h0M362.7 381.3h0M877.3 381.3h0M883.5 381.3h0M945.5 381.3h0M65.1 387.5h0M71.3 387.5h0M350.3 387.5h0M356.5 387.5h0M362.7 387.5h0M933.1 387.5h0M964.1 387.5h0M71.3 393.7h0M350.3 393.7h0M356.5 393.7h0M362.7 393.7h0M920.7 393.7h0M350.3 399.9h0M356.5 399.9h0M362.7 399.9h0M368.9 399.9h0M356.5 406.1h0M362.7 406.1h0M356.5 412.3h0M362.7 412.3h0M368.9 418.5h0M375.1 418.5h0","pts":{"miami":[314.4,136.9],"usa":[311.3,82.4],"korea":[852.1,104.6],"colombia":[322.2,214],"peru":[315.8,276.3],"uk":[518.2,50.5],"germany":[550.2,63.2],"india":[724.5,161.1],"china":[824.2,99.3],"caribe":[337.7,163],"centro":[308.1,197.9],"andina":[316.5,267],"cono":[362.3,341.1],"mexico":[259.2,159.7]}};
+const ORIG = [
+  {k:'usa', n:'EE. UU.', b:['viking','victaulic','potter','f-500','eaton']},
+  {k:'korea', n:'Corea del Sur', b:['sw-valves']},
+  {k:'germany', n:'Alemania', b:['siemens']},
+  {k:'uk', n:'Reino Unido', b:['cmp-products']},
+  {k:'india', n:'India', b:['hd-fire']},
+  {k:'china', n:'China', b:['weifang-east']},
+  {k:'colombia', n:'Colombia', b:['soldexel']},
+  {k:'peru', n:'Perú', b:['siamec']},
+];
+const DEST = [{k:'caribe',n:'Caribe'},{k:'mexico',n:'México'},{k:'centro',n:'Centroamérica'},{k:'cono',n:'Sudamérica'}];
+const PACKD = ['Detectores, pulsadores y supervisión','Panel DACI y notificación','Rociadores y válvulas de sistema','Concentrado, bladder y monitores','Tubería, acoples y válvulas de red'];
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const app = $('#app');
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const motion = () => !RM.matches;
+document.documentElement.classList.toggle('mo', motion());
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const img = (n, alt, extra='') => `<img src="img/${n}.webp" alt="${esc(alt)}" loading="lazy" decoding="async" ${extra}>`;
 const imgR = (n, alt, sizes, extra='') => `<img src="img/${n}-1200.webp" srcset="img/${n}-600.webp 600w, img/${n}-1200.webp 1200w" sizes="${sizes}" alt="${esc(alt)}" loading="lazy" decoding="async" ${extra}>`;
+const ar = '<span class="ar" aria-hidden="true">→</span>';
+const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
+$('#khint').textContent = isMac ? '⌘K' : 'Ctrl K';
 
 $('#nav').innerHTML = NAV.map(([h,t]) => `<a href="#${h}" data-r="${h}">${t}</a>`).join('');
-$('#drawer').innerHTML = NAV.map(([h,t]) => `<a href="#${h}">${t}</a>`).join('') + '<a class="btn btn-g" href="#cotizar">Enviar lista de materiales</a>';
+$('#drawer').innerHTML = NAV.map(([h,t]) => `<a href="#${h}">${t}</a>`).join('') + '<a href="#paquete">Arma tu paquete</a><a class="btn btn-g" href="#cotizar">Enviar lista de materiales</a>';
 
-const lineCard = id => { const L = LINES[id];
-  return `<a class="lcard" href="#${id}"><div class="lhead" style="background:${L.color};${L.dark?'color:#1B2430':''}"><span class="n">${L.n}</span><h3 style="font-size:28px">${L.name}</h3></div>
-  <div class="lbody"><p>${L.desc}</p><p class="brands">${L.brands.map(b=>B[b].name).join(' · ')}</p><span class="go">Ver la línea →</span></div></a>`; };
+/* ---------- Mapa de rutas ---------- */
+function arc(a, b, bend=.28){
+  const mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2, dx=b[0]-a[0], dy=b[1]-a[1], d=Math.hypot(dx,dy)||1;
+  let nx=-dy/d, ny=dx/d; if (ny>0){nx=-nx;ny=-ny;}
+  const k = Math.min(.42, bend + 18/d);
+  return `M${a[0]} ${a[1]}Q${(mx+nx*d*k).toFixed(1)} ${(my+ny*d*k).toFixed(1)} ${b[0]} ${b[1]}`;
+}
+function mapSVG(){
+  const P = MAP.pts, M = P.miami;
+  let r = '', lab = '', nodes = '';
+  ORIG.forEach(o => { const p = P[o.k];
+    r += `<path class="route in draw" data-o="${o.k}" pathLength="1" d="${arc(p, M)}"/>`;
+    nodes += `<circle class="node" data-o="${o.k}" cx="${p[0]}" cy="${p[1]}" r="3.6"/>`;
+    const right = p[0] > 600 || o.k==='uk' || o.k==='germany';
+    lab += `<text class="mlabel" data-o="${o.k}" x="${p[0] + (right?0:-8)}" y="${p[1] - 9}" text-anchor="${right?'middle':'end'}">${esc(o.n)}</text>`; });
+  DEST.forEach(d => { const p = P[d.k];
+    r += `<path class="route out draw" data-d="${d.k}" pathLength="1" d="${arc(M, p, .18)}"/>`;
+    nodes += `<circle class="node dest" cx="${p[0]}" cy="${p[1]}" r="3.2"/>`;
+    lab += `<text class="mlabel" data-d="${d.k}" x="${p[0] + (d.k==='mexico'?-8:8)}" y="${p[1] + 4}" text-anchor="${d.k==='mexico'?'end':'start'}">${esc(d.n)}</text>`; });
+  return `<svg viewBox="190 10 720 380" role="img" aria-labelledby="mapt mapd">
+    <title id="mapt">Mapa de abastecimiento de Group RL</title>
+    <desc id="mapd">Rutas desde los países de origen de las marcas (${ORIG.map(o=>o.n).join(', ')}) hacia el centro de consolidación en Miami, y desde Miami hacia el Caribe, México, Centroamérica y Sudamérica.</desc>
+    <path class="land" d="${MAP.d}"/>
+    <g>${r}</g><g id="pkts"></g>${nodes}${lab}
+    <circle class="hubring" cx="${M[0]}" cy="${M[1]}" r="5"/><circle class="hubring b" cx="${M[0]}" cy="${M[1]}" r="5"/>
+    <circle class="hub" cx="${M[0]}" cy="${M[1]}" r="5.5"/>
+    <text class="hublabel" x="${M[0]-10}" y="${M[1]+4}" text-anchor="end">Miami</text>
+  </svg>`;
+}
+let mapRAF = 0;
+function initMap(){
+  const box = $('#map'); if (!box) return;
+  box.querySelectorAll('.route.draw').forEach((p,i) => p.style.animationDelay = (0.25 + i*0.09)+'s');
+  const note = $('#mnote');
+  const setFocus = k => {
+    if (!k){ box.removeAttribute('data-focus'); $$('#map .on').forEach(e=>e.classList.remove('on')); note.innerHTML = 'Toca un país para ver qué marcas llegan desde allí.'; $$('.legend button').forEach(b=>b.setAttribute('aria-pressed','false')); return; }
+    box.setAttribute('data-focus', k);
+    $$('#map [data-o],#map [data-d]').forEach(e => e.classList.toggle('on', e.dataset.o===k || !!e.dataset.d));
+    const o = ORIG.find(x=>x.k===k);
+    note.innerHTML = `<b>${esc(o.n)}</b>: ${o.b.map(id=>`<a href="#marca-${id}" style="color:#fff">${esc(B[id].name)}</a>`).join(', ')} → Miami → tu obra.`;
+    $$('.legend button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.k===k)));
+  };
+  $$('.legend button').forEach(b => {
+    b.onclick = () => setFocus(b.getAttribute('aria-pressed')==='true' ? null : b.dataset.k);
+    b.onmouseenter = () => { if (!$('.legend button[aria-pressed=true]')) { box.setAttribute('data-focus', b.dataset.k); $$('#map [data-o],#map [data-d]').forEach(e => e.classList.toggle('on', e.dataset.o===b.dataset.k || !!e.dataset.d)); } };
+    b.onmouseleave = () => { if (!$('.legend button[aria-pressed=true]')) { box.removeAttribute('data-focus'); } };
+  });
+  setFocus(null);
+  // paquetes que viajan por las rutas
+  if (!motion()) return;
+  const paths = [...box.querySelectorAll('.route')], g = box.querySelector('#pkts');
+  const pk = paths.map((p,i) => { const c = document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('r','2.3'); c.setAttribute('class','pk'); if (p.dataset.o) c.dataset.o = p.dataset.o; g.appendChild(c); return {p, c, len:p.getTotalLength(), off:(i*0.37)%1, dur: p.classList.contains('out') ? 3200 : 4200}; });
+  let vis = true; const io = new IntersectionObserver(e => vis = e[0].isIntersecting); io.observe(box);
+  const t0 = performance.now();
+  const tick = now => { mapRAF = requestAnimationFrame(tick); if (!vis || document.hidden) return;
+    const el = now - t0 - 1800; if (el < 0) return;
+    const f = $('#map').getAttribute('data-focus');
+    for (const q of pk){ const t = ((el/q.dur)+q.off)%1; const pt = q.p.getPointAtLength(t*q.len); q.c.setAttribute('cx',pt.x.toFixed(1)); q.c.setAttribute('cy',pt.y.toFixed(1)); q.c.setAttribute('opacity', (t<.08? t/.08 : t>.92 ? (1-t)/.08 : 1).toFixed(2)); q.c.classList.toggle('on', !f || q.c.dataset.o===f || !q.c.dataset.o); }
+  };
+  mapRAF = requestAnimationFrame(tick);
+}
 
+/* ---------- Bloques comunes ---------- */
+const lineCard = id => { const L = LINES[id]; const th = L.brands.slice(0,3).map(b => `<span>${img(B[b].img,'')}</span>`).join('');
+  return `<a class="lcard rv" href="#${id}"><div class="lhead" style="background:${L.color};${L.dark?'color:#1B2430':''}"><span class="n">${L.n}</span><h3 style="font-size:30px">${L.name}</h3><div class="lthumbs" aria-hidden="true">${th}</div></div>
+  <div class="lbody"><p>${L.desc}</p><p class="brands">${L.brands.map(b=>B[b].name).join(' · ')}</p><span class="go">Ver la línea ${ar}</span></div></a>`; };
 const brandCard = id => { const b = B[id];
-  return `<a class="bcard" href="#marca-${id}"><div class="im">${img(b.img, b.name+': '+b.short)}</div><div class="tx"><span class="tag">${esc(b.cat)}</span><h3>${esc(b.name)}</h3><p class="muted" style="font-size:15px">${esc(b.short)}</p></div></a>`; };
-
+  return `<a class="bcard rv" href="#marca-${id}"><div class="im">${img(b.img, b.name+': '+b.short)}</div><div class="tx"><span class="tag">${esc(b.cat)}</span><h3>${esc(b.name)}</h3><p class="muted" style="font-size:15px">${esc(b.short)}</p></div></a>`; };
 const ctaBand = (ctx='') => `<section class="cta"><div class="wrap">
-  <h2>Envíanos tu lista de materiales <span>y te devolvemos una</span> <em>mejor propuesta.</em></h2>
-  <div class="contact"><a class="btn btn-g" href="#cotizar${ctx}" style="justify-self:start">Enviar lista de materiales</a>
+  <h2 class="rv">Envíanos tu lista de materiales <span>y te devolvemos una</span> <em>mejor propuesta.</em></h2>
+  <div class="contact rv"><a class="btn btn-g" href="#cotizar${ctx}" style="justify-self:start">Enviar lista de materiales ${ar}</a>
   <span>O escríbenos a</span><b>info@groupRL.com</b><span>+1 (786) 224-4007 · Miami, FL</span></div></div></section>`;
+const marquee = () => { const items = Object.entries(B).map(([id,b]) => `<a href="#marca-${id}"><span class="dot" style="background:${LINES[b.line].color}"></span>${esc(b.name)}</a>`).join('');
+  return `<section class="marq" aria-label="Marcas que comercializamos"><div class="mtrack">${items}${items.replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ')}</div></section>`; };
+const journey = () => `<section class="journey ${motion()?'scroll':''}" id="recorrido" aria-labelledby="jh"><div class="jstick"><div class="wrap">
+  <span class="eyebrow">Cómo trabajamos</span>
+  <h2 id="jh" style="margin-top:14px;max-width:16em">De la fábrica a tu obra, con un solo interlocutor</h2>
+  <div class="jtrack" aria-hidden="true"><svg viewBox="0 0 1000 120" preserveAspectRatio="none">
+    <line class="jline" x1="20" y1="70" x2="980" y2="70"/><line class="jfill" id="jfill" x1="20" y1="70" x2="980" y2="70" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    ${STEPS.map((s,i)=>`<circle class="jnode" data-i="${i}" cx="${20+i*240}" cy="70" r="9"/>`).join('')}
+  </svg>
+  <svg id="jbox" class="jbox" viewBox="0 0 60 40" width="60" height="40" style="position:absolute;top:22px;left:0;transform:translateX(-10px)"><rect x="2" y="6" width="56" height="28" rx="3" fill="#259A47"/><path d="M12 10v20M22 10v20M32 10v20M42 10v20" stroke="#1D7C39" stroke-width="3"/><text x="30" y="25" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="#fff" font-weight="500">RL</text></svg></div>
+  <ol class="jsteps" style="list-style:none;margin:0;padding:0">${STEPS.map((s,i)=>`<li class="jstep" data-i="${i}"><span class="k">0${i+1}</span><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol>
+</div></div></section>`;
+function initJourney(){
+  const sec = $('#recorrido'); if (!sec) return;
+  const fill = $('#jfill'), box = $('#jbox'), track = sec.querySelector('.jtrack');
+  const set = p => { fill.style.strokeDashoffset = 1 - p; const w = track.clientWidth; box.style.transform = `translateX(${(w*0.02 + p*(w*0.96)) - 30}px)`;
+    const a = Math.min(4, Math.floor(p*5 + 0.08)); $$('.jnode').forEach(n => n.classList.toggle('on', +n.dataset.i <= a)); $$('.jstep').forEach(n => n.classList.toggle('on', +n.dataset.i <= a)); };
+  if (!motion()){ set(1); return; }
+  const on = () => { const r = sec.getBoundingClientRect(); const p = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight))); set(p); };
+  addEventListener('scroll', on, {passive:true}); addEventListener('resize', on); on();
+  cleanups.push(() => { removeEventListener('scroll', on); removeEventListener('resize', on); });
+}
+const packBuilder = (full) => `<div class="pkb">
+  <div class="pkopts" role="group" aria-label="Etapas del sistema contra incendio">${PACK.map((p,i)=>`<button type="button" class="pko" data-i="${i}" aria-pressed="${i<3}"><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2"/></svg></span>${img('paquete-'+(i+1),'')}<b>${p[0]}</b>${full?`<span class="d">${p[1]}</span>`:`<span class="d">${PACKD[i]}</span>`}<span class="mk">${p[2]}</span></button>`).join('')}</div>
+  <aside class="pksum" aria-live="polite"><span class="eyebrow">Tu paquete</span><div class="pkbar" aria-hidden="true">${PACK.map(()=>'<i></i>').join('')}</div><ol id="pklist"></ol>
+    <p id="pkmeta" style="font-size:14px;color:#AEBBC8"></p><button class="btn btn-g" type="button" id="pkgo">Cotizar este paquete ${ar}</button></aside>
+</div>`;
+function initPack(){
+  const opts = $$('.pko'); if (!opts.length) return;
+  const draw = () => { const sel = opts.filter(o=>o.getAttribute('aria-pressed')==='true').map(o=>+o.dataset.i);
+    $$('.pkbar i').forEach((x,i)=>x.classList.toggle('on', sel.includes(i)));
+    $('#pklist').innerHTML = sel.length ? sel.map(i=>`<li><b>${PACK[i][0]}</b><span>${PACK[i][2]}</span></li>`).join('') : '<li class="empty" style="border:0">Elige al menos una etapa.</li>';
+    const brands = new Set(sel.flatMap(i=>PACK[i][2].split(' · ')));
+    $('#pkmeta').textContent = sel.length ? `${sel.length} de 5 etapas · ${brands.size} marcas · una sola orden de compra` : '';
+    $('#pkgo').disabled = !sel.length; $('#pkgo').style.opacity = sel.length?1:.5; };
+  opts.forEach(o => o.onclick = () => { o.setAttribute('aria-pressed', String(o.getAttribute('aria-pressed')!=='true')); draw(); });
+  $('#pkgo').onclick = () => { const sel = opts.filter(o=>o.getAttribute('aria-pressed')==='true').map(o=>+o.dataset.i);
+    sessionStorage.setItem('rl-prefill', 'Paquete contra incendio:\n' + sel.map(i=>`- ${PACK[i][0]}: ${PACK[i][1]} (${PACK[i][2]})`).join('\n') + '\n\nCantidades y especificación: ');
+    location.hash = '#cotizar-paquete'; };
+  draw();
+}
 
+/* ---------- Vistas ---------- */
 const views = {
   inicio: () => `
   <section class="hero"><div class="wrap">
     <div class="hgrid">
       <div>
-        <h1>Suministro de materiales para EE. UU., <em>el Caribe y LATAM</em></h1>
+        <span class="eyebrow">Raising Logistics · Miami, FL</span>
+        <h1>Suministro de materiales para EE.&nbsp;UU., <em>el Caribe y LATAM</em></h1>
         <p class="lede">Todo lo que necesitas, en un solo lugar. Negociamos con fabricantes locales e internacionales, optimizamos plazos y formas de entrega y mejoramos las propuestas vigentes para tus paradas de planta, ampliaciones y mantenimiento.</p>
-        <div class="hacts"><a class="btn btn-g" href="#cotizar">Enviar lista de materiales</a><a class="btn btn-o" href="#lineas">Ver líneas de producto</a></div>
-        <div class="chips">${Object.entries(LINES).map(([id,L])=>`<a class="chip" href="#${id}"><span class="dot" style="background:${L.color}"></span>${L.name}</a>`).join('')}</div>
+        <div class="hacts"><a class="btn btn-g" href="#cotizar">Enviar lista de materiales ${ar}</a><a class="btn btn-o" href="#lineas">Ver líneas de producto</a></div>
       </div>
-      <figure class="hfig">${imgR('hero-refineria','Vista aérea de una refinería con torres, tanques y racks de cañerías','(max-width:960px) 100vw, 50vw','fetchpriority="high" loading="eager"')}<figcaption>Foto: Tom Fisk · Pexels</figcaption></figure>
+      <div>
+        <div class="map" id="map">${mapSVG()}</div>
+        <div class="mkey" aria-hidden="true"><span><i style="background:#8FB3D9"></i>Desde el fabricante</span><span><i style="background:var(--green-l)"></i>Hacia tu obra</span></div>
+        <div class="legend" aria-label="Países de origen de las marcas">${ORIG.map(o=>`<button type="button" data-k="${o.k}" aria-pressed="false">${esc(o.n)} <b>${o.b.length}</b></button>`).join('')}</div>
+        <p class="mnote" id="mnote" aria-live="polite"></p>
+      </div>
     </div>
     <div class="stats">
-      <div class="stat"><b>+10<small>años</small></b><span>de soluciones globales de abastecimiento</span></div>
-      <div class="stat"><b>ISO<small>9001</small></b><span>procesos estandarizados en la calidad de los productos</span></div>
-      <div class="stat"><b>3<small>líneas</small></b><span>Fire Safety, Electric y Fluid Control</span></div>
-      <div class="stat"><b>15<small>marcas</small></b><span>y otras a pedido del proyecto</span></div>
+      <div class="stat"><b><span data-count="10" data-pre="+">+10</span><small>años</small></b><span>de soluciones globales de abastecimiento</span></div>
+      <div class="stat"><b>ISO<small>9001</small></b><span>procesos estandarizados en la calidad</span></div>
+      <div class="stat"><b><span data-count="3">3</span><small>líneas</small></b><span>Fire Safety, Electric y Fluid Control</span></div>
+      <div class="stat"><b><span data-count="15">15</span><small>marcas</small></b><span>y otras a pedido del proyecto</span></div>
+      <div class="stat"><b><span data-count="8">8</span><small>países</small></b><span>de origen de nuestras marcas</span></div>
     </div>
   </div></section>
-
+  ${marquee()}
   <section class="sec" id="lineas"><div class="wrap">
-    <div class="shead"><h2>Distribuimos marcas reconocidas para cada línea de producto</h2><p>Elige la línea de tu proyecto y encuentra las marcas, los productos y las certificaciones que pide tu especificación.</p></div>
+    <div class="shead rv"><h2>Distribuimos marcas reconocidas para cada línea de producto</h2><p>Elige la línea de tu proyecto y encuentra las marcas, los productos y las certificaciones que pide tu especificación.</p></div>
     <div class="lines">${Object.keys(LINES).map(lineCard).join('')}</div>
   </div></section>
-
-  <section class="sec sec-soft"><div class="wrap split">
-    <div><span class="tag">Fire Safety · Arma tu paquete</span><h2 style="margin-top:10px">Todo el paquete contra incendio en una sola orden de compra</h2>
-      <p class="muted" style="font-size:17px;margin-top:14px">Detectar, controlar, extinguir, espuma y conducir: una sola compra con marcas listadas UL y FM para cada etapa del sistema.</p>
-      <a class="btn btn-g" href="#paquete" style="margin-top:24px">Ver el paquete</a></div>
-    <div class="pk" style="grid-template-columns:repeat(3,minmax(0,1fr))">${PACK.slice(0,3).map((p,i)=>`<div class="pkc">${img('paquete-'+(i+1),p[0])}<b>${p[0]}</b><span class="mk">${p[2]}</span></div>`).join('')}</div>
+  ${journey()}
+  <section class="sec sec-soft"><div class="wrap">
+    <div class="shead rv"><div><span class="tag">Fire Safety</span><h2 style="margin-top:10px">Arma tu paquete contra incendio</h2></div><p>Elige las etapas que necesita tu proyecto. Te cotizamos el sistema completo, con marcas listadas UL y FM, en una sola orden de compra.</p></div>
+    ${packBuilder(false)}
   </div></section>
-
-  <section class="sec" id="como"><div class="wrap split">
-    <figure class="photo" style="aspect-ratio:4/3.2">${imgR('puerto','Buque portacontenedores amarrado junto a grúas de muelle en un puerto','(max-width:960px) 100vw, 50vw')}<figcaption>Foto: Tom Fisk · Pexels</figcaption></figure>
-    <div><h2>Especialistas en gestión de compras de productos industriales</h2>
-      <p class="muted" style="font-size:17px;margin-top:14px">Consolidamos en Miami y seguimos cada pedido hasta la obra.</p>
-      <div class="steps" style="grid-template-columns:minmax(0,1fr);margin-top:22px">${STEPS.map(s=>`<div class="step" style="padding:12px 0"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div>
-  </div></section>
-
-  <section class="sec sec-soft" id="marcas-home"><div class="wrap">
-    <div class="shead"><h2>Marcas que comercializamos</h2><p>Si necesitas una marca que no está aquí, la conseguimos con nuestra red de fabricantes.</p></div>
-    ${brandGrid()}
+  <section class="sec"><div class="wrap split">
+    <figure class="photo rv" style="aspect-ratio:4/3.2">${imgR('hero-refineria','Vista aérea de una refinería con torres, tanques y racks de cañerías','(max-width:960px) 100vw, 50vw')}<figcaption>Foto: Tom Fisk · Pexels</figcaption></figure>
+    <div class="rv"><span class="tag">Paradas de planta · Ampliaciones · Mantenimiento</span><h2 style="margin-top:10px">Comparamos fabricantes con la misma especificación</h2>
+      <p class="muted" style="font-size:17px;margin-top:14px">Mejoramos las propuestas vigentes para generar ahorro, sin cambiar lo que pide tu ingeniería: misma norma, misma certificación, mejor plazo.</p>
+      <a class="btn btn-g" href="#nosotros" style="margin-top:24px">Cómo trabajamos ${ar}</a></div>
   </div></section>
   ${ctaBand()}`,
 
@@ -423,147 +696,248 @@ const views = {
     <p class="crumbs"><a href="#inicio">Inicio</a> / <a href="#fire-safety">Fire Safety</a> / Arma tu paquete</p>
     <h1>Todo el paquete contra incendio en una sola orden de compra</h1>
     <p>Del detector al acople: elige las etapas que necesita tu proyecto y te cotizamos el conjunto con marcas listadas.</p></div></div></section>
-  <section class="sec"><div class="wrap">
-    <div class="pk">${PACK.map((p,i)=>`<div class="pkc">${img('paquete-'+(i+1),p[0])}<b>${p[0]}</b><span class="muted" style="font-size:14px">${p[1]}</span><span class="mk">${p[2]}</span></div>`).join('')}</div>
-    <div style="margin-top:28px"><a class="btn btn-g" href="#cotizar-paquete">Cotizar el paquete completo</a></div>
-  </div></section>${ctaBand('-paquete')}`; },
+  <section class="sec"><div class="wrap">${packBuilder(true)}</div></section>${ctaBand('-paquete')}`; },
 
   suministro: () => { const L = LINES['fluid-control']; return `
   <section class="lband" style="background:${L.color}"><div class="wrap"><div>
     <p class="crumbs"><a href="#inicio">Inicio</a> / <a href="#fluid-control">Fluid Control</a> / Suministro integral</p>
     <h1>Todo lo demás para tu parada de planta</h1><p>Con nuestra red de fabricantes: tubería, bridas, automatización y vapor en la misma propuesta.</p></div></div></section>
-  <section class="sec"><div class="wrap"><div class="sup">${SUP.map(s=>`<div class="supc"><h3>${s[0]}</h3><ul>${s[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+  <section class="sec"><div class="wrap"><div class="sup">${SUP.map(s=>`<div class="supc rv"><h3>${s[0]}</h3><ul>${s[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
   <p class="note">Marcas comercializadas: Emerson · Fisher · Swagelok · Circor · Westlock</p></div></section>${ctaBand('-fluid-control')}`; },
 
   nosotros: () => `
   <section class="sec"><div class="wrap split">
     <div><p class="crumbs"><a href="#inicio">Inicio</a> / Cómo trabajamos</p><h1>Especialistas en gestión de compras de productos industriales</h1>
       <p class="muted" style="font-size:18px;margin-top:16px">Negociamos con fabricantes locales e internacionales, optimizamos plazos y formas de entrega y mejoramos las propuestas vigentes para generar ahorro, en paradas de planta, ampliaciones y mantenimiento.</p></div>
-    <figure class="photo" style="aspect-ratio:16/10">${imgR('almacen','Autoelevador moviendo pallets en un almacén','(max-width:960px) 100vw, 50vw')}<figcaption>Foto: Léster Lau · Pexels</figcaption></figure>
+    <figure class="photo rv" style="aspect-ratio:16/10">${imgR('almacen','Autoelevador moviendo pallets en un almacén','(max-width:960px) 100vw, 50vw')}<figcaption>Foto: Léster Lau · Pexels</figcaption></figure>
   </div></section>
-  <section class="sec sec-soft"><div class="wrap"><h2>Cómo trabajamos</h2><div class="steps" style="margin-top:26px">${STEPS.map(s=>`<div class="step"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div></section>
+  ${journey()}
   <section class="sec"><div class="wrap split">
-    <figure class="photo" style="aspect-ratio:4/3.2">${imgR('puerto','Buque portacontenedores amarrado junto a grúas de muelle en un puerto','(max-width:960px) 100vw, 50vw')}<figcaption>Foto: Tom Fisk · Pexels</figcaption></figure>
-    <div><h2>Oficina y almacén en Miami</h2><p class="muted" style="font-size:17px;margin-top:14px">13250 NW 25th St, Suite 102 · Miami, FL 33182 · EE. UU.</p>
-    <div class="stats" style="border-color:var(--line);margin-top:22px;grid-template-columns:repeat(2,minmax(0,1fr))"><div class="stat"><b>+10<small>años</small></b><span class="muted">de soluciones globales de abastecimiento</span></div><div class="stat"><b>ISO<small>9001</small></b><span class="muted">procesos estandarizados en la calidad</span></div></div></div>
+    <figure class="photo rv" style="aspect-ratio:4/3.2">${imgR('puerto','Buque portacontenedores amarrado junto a grúas de muelle en un puerto','(max-width:960px) 100vw, 50vw')}<figcaption>Foto: Tom Fisk · Pexels</figcaption></figure>
+    <div class="rv"><h2>Oficina y almacén en Miami</h2><p class="muted" style="font-size:17px;margin-top:14px">13250 NW 25th St, Suite 102 · Miami, FL 33182 · EE. UU.</p>
+    <p class="muted" style="font-size:17px;margin-top:14px">Consolidamos en Miami los pedidos de distintos fabricantes y los despachamos juntos, con seguimiento hasta la obra.</p></div>
   </div></section>${ctaBand()}`,
 };
 function brandGrid(){ return `<div class="bgrid">${Object.entries(B).map(([id,b])=>`<a class="bitem" href="#marca-${id}"><span class="dot" style="background:${LINES[b.line].color}"></span>${esc(b.name)}</a>`).join('')}</div>`; }
 
 function lineView(id){ const L = LINES[id]; const fg = L.dark ? 'color:#1B2430' : '';
   let extra = '';
-  if (id==='fire-safety') extra = `<section class="sec sec-soft"><div class="wrap"><div class="shead"><h2>Arma tu paquete contra incendio</h2><p>Todo el sistema en una sola orden de compra.</p></div><div class="pk">${PACK.map((p,i)=>`<div class="pkc">${img('paquete-'+(i+1),p[0])}<b>${p[0]}</b><span class="mk">${p[2]}</span></div>`).join('')}</div><a class="btn btn-g" href="#paquete" style="margin-top:24px">Ver el paquete</a></div></section>`;
-  if (id==='fluid-control') extra = `<section class="sec sec-soft"><div class="wrap"><div class="shead"><h2>Suministro integral</h2><p>Todo lo demás para tu parada de planta, con nuestra red de fabricantes.</p></div><div class="sup">${SUP.map(s=>`<div class="supc" style="background:#fff"><h3>${s[0]}</h3><ul>${s[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div><p class="note">También: Emerson · Fisher · Swagelok · Circor · Westlock y otras marcas a pedido del proyecto.</p></div></section>`;
+  if (id==='fire-safety') extra = `<section class="sec sec-soft"><div class="wrap"><div class="shead"><h2>Arma tu paquete contra incendio</h2><p>Elige las etapas: todo el sistema en una sola orden de compra.</p></div>${packBuilder(false)}</div></section>`;
+  if (id==='fluid-control') extra = `<section class="sec sec-soft"><div class="wrap"><div class="shead"><h2>Suministro integral</h2><p>Todo lo demás para tu parada de planta, con nuestra red de fabricantes.</p></div><div class="sup">${SUP.map(s=>`<div class="supc rv" style="background:#fff"><h3>${s[0]}</h3><ul>${s[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div><p class="note">También: Emerson · Fisher · Swagelok · Circor · Westlock y otras marcas a pedido del proyecto.</p></div></section>`;
   return `<section class="lband" style="background:${L.color};${fg}"><div class="wrap"><div>
     <p class="crumbs"><a href="#inicio">Inicio</a> / Líneas / ${L.name}</p><h1>${L.name}</h1><p>${L.desc}</p>
-    <div class="hacts"><a class="btn ${L.dark?'btn-g':'btn-w'}" href="#cotizar-${id}">Cotizar ${L.name}</a></div></div><span class="n" aria-hidden="true">${L.n}</span></div></section>
+    <div class="hacts"><a class="btn ${L.dark?'btn-g':'btn-w'}" href="#cotizar-${id}">Cotizar ${L.name} ${ar}</a></div></div><span class="n" aria-hidden="true">${L.n}</span></div></section>
   <section class="sec"><div class="wrap"><div class="shead"><h2>Marcas principales</h2><p>Gama referencial: modelos y certificaciones se confirman en la cotización.</p></div><div class="bcards">${L.brands.map(brandCard).join('')}</div></div></section>
   ${extra}${ctaBand('-'+id)}`; }
 
-function brandView(id){ const b = B[id]; if(!b) return null; const L = LINES[b.line];
-  return `<section><div class="wrap">
+function brandView(id){ const b = B[id]; if(!b) return null; const L = LINES[b.line]; const tabs = Object.entries(b.lists);
+  const others = L.brands.filter(x=>x!==id).slice(0,4);
+  return `<section style="--lc:${L.color}"><div class="wrap">
     <div class="bhero">
       <div><p class="crumbs" style="color:var(--ink2)"><a href="#inicio">Inicio</a> / <a href="#${b.line}">${L.name}</a> / ${esc(b.name)}</p>
         <span class="chip" style="background:${L.soft};color:var(--ink)"><span class="dot" style="background:${L.color}"></span>${esc(b.cat)}</span>
         <h1 class="bname" style="margin-top:14px">${esc(b.name)}</h1><p class="orig">${esc(b.orig)}</p>
         <p style="font-size:19px;margin-top:18px">${esc(b.desc)}</p>
         <div class="badges">${b.certs.map(c=>`<span class="badge"><i>✓</i>${esc(c)}</span>`).join('')}</div>
-        <div class="lists">${Object.entries(b.lists).map(([h,xs])=>`<div><h4 style="color:${L.color}">${esc(h)}</h4><ul>${xs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
-        <div class="hacts"><a class="btn btn-g" href="#cotizar-marca-${id}">Cotizar ${esc(b.name)}</a><a class="btn btn-o" href="#${b.line}">Otras marcas de ${L.name}</a></div>
+        <div class="tabs"><div class="tablist" role="tablist" aria-label="Productos de ${esc(b.name)}">${tabs.map(([h],i)=>`<button role="tab" id="tab-${i}" aria-controls="tp-${i}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${esc(h)}</button>`).join('')}</div>
+          ${tabs.map(([h,xs],i)=>`<div class="tabpanel" role="tabpanel" id="tp-${i}" aria-labelledby="tab-${i}" ${i?'hidden':''}><ul>${xs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+        <div class="hacts"><a class="btn btn-g" href="#cotizar-marca-${id}">Cotizar ${esc(b.name)} ${ar}</a><a class="btn btn-o" href="#${b.line}">Otras marcas de ${L.name}</a></div>
         <p class="note">${esc(b.foot)} · Gama referencial: se confirma en la cotización.</p>
       </div>
-      <div class="gal" style="${b.gal.length===1?'grid-template-columns:minmax(0,1fr)':''}">${b.gal.map(([n,c])=>`<figure>${img(n,c)}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
-    </div></div></section>${ctaBand('-marca-'+id)}`; }
+      <div class="gal" style="${b.gal.length===1?'grid-template-columns:minmax(0,1fr)':''}">${b.gal.map(([n,c])=>`<figure class="rv">${img(n,c)}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
+    </div></div></section>
+  ${others.length?`<section class="sec sec-soft"><div class="wrap"><div class="shead"><h2>Más marcas de ${L.name}</h2><p>Combínalas en la misma orden de compra.</p></div><div class="bcards">${others.map(brandCard).join('')}</div></div></section>`:''}
+  ${ctaBand('-marca-'+id)}`; }
+function initTabs(){
+  const tl = $('[role=tablist]'); if (!tl) return; const tabs = [...tl.querySelectorAll('[role=tab]')];
+  const sel = t => { tabs.forEach(x => { const on = x===t; x.setAttribute('aria-selected', on); x.tabIndex = on?0:-1; $('#'+x.getAttribute('aria-controls')).hidden = !on; }); t.focus(); };
+  tabs.forEach((t,i) => { t.onclick = () => sel(t); t.onkeydown = e => { if (e.key==='ArrowRight') sel(tabs[(i+1)%tabs.length]); if (e.key==='ArrowLeft') sel(tabs[(i-1+tabs.length)%tabs.length]); }; });
+}
 
-// --- Formulario ---
+/* ---------- Formulario por pasos ---------- */
+const STEPN = ['Materiales','Condiciones','Contacto','Revisar'];
 const quoteView = ctx => `<section><div class="wrap qgrid">
   <div><p class="crumbs" style="color:var(--ink2)"><a href="#inicio">Inicio</a> / Enviar lista de materiales</p>
-    <h1>Con estos datos te respondemos más rápido</h1>
-    <p class="muted" style="font-size:17px;margin-top:14px">Una lista completa evita idas y vueltas y nos permite comparar fabricantes con la misma especificación.</p>
-    <div class="tips">${[['Lista de materiales','Ítem, descripción, diámetro o medida y cantidad.'],['Marca o equivalente','Indica si la marca es obligatoria o aceptas alternativas.'],['Norma y certificación','UL, FM, ATEX/IECEx, NEMA, API, ASTM, según el proyecto.'],['Condiciones del servicio','Fluido, presión, temperatura o clasificación de área.'],['Destino y plazo','Lugar de entrega, fecha requerida e Incoterm preferido.'],['Planos o fichas','Si los tienes, adjúntalos: aceleran la validación técnica.']].map((t,i)=>`<div><i>${i+1}</i><p><b>${t[0]}</b><span>${t[1]}</span></p></div>`).join('')}</div>
+    <h1 style="font-size:clamp(32px,4vw,48px)">Envíanos tu lista y te devolvemos una mejor propuesta</h1>
+    <p class="muted" style="font-size:17px;margin-top:14px">Cuatro pasos. Una lista completa evita idas y vueltas y nos permite comparar fabricantes con la misma especificación.</p>
+    <div class="tips">${[['Lista de materiales','Ítem, descripción, medida y cantidad. Si tienes un Excel, súbelo.'],['Marca o equivalente','Indica si la marca es obligatoria o aceptas alternativas.'],['Norma y certificación','UL, FM, ATEX/IECEx, NEMA, API, ASTM, según el proyecto.'],['Destino y plazo','Lugar de entrega, fecha requerida e Incoterm.']].map((t,i)=>`<div><i>${i+1}</i><p><b>${t[0]}</b><span>${t[1]}</span></p></div>`).join('')}</div>
     <p class="muted" style="margin-top:22px;font-size:15px">¿Prefieres el correo? <b style="color:var(--ink)">info@groupRL.com</b> · +1 (786) 224-4007</p></div>
   <div id="qbox">
+  <ol class="prog" id="prog">${STEPN.map((s,i)=>`<li data-i="${i}"><span>${s}</span></li>`).join('')}</ol>
   <form id="qform" novalidate>
-    <div class="ctx" id="ctx" hidden><span>Consulta sobre <b id="ctxn"></b></span><button type="button" id="ctxx">Quitar</button></div>
-    <div class="fg">
-      <div class="f"><label for="q-nombre">Nombre y apellido</label><input type="text" id="q-nombre" autocomplete="name"><p class="err" id="e-nombre"></p></div>
-      <div class="f"><label for="q-empresa">Empresa</label><input type="text" id="q-empresa" autocomplete="organization"><p class="err" id="e-empresa"></p></div>
-      <div class="f"><label for="q-mail">Correo</label><input type="email" id="q-mail" autocomplete="email"><p class="err" id="e-mail"></p></div>
-      <div class="f"><label for="q-tel">Teléfono <span class="op">(opcional)</span></label><input type="tel" id="q-tel" autocomplete="tel"></div>
-      <div class="f"><label for="q-pais">País de entrega</label><input type="text" id="q-pais" autocomplete="country-name"><p class="err" id="e-pais"></p></div>
-      <div class="f"><label for="q-linea">Línea <span class="op">(opcional)</span></label><select id="q-linea"><option value="">Varias o no sé</option>${Object.values(LINES).map(L=>`<option>${L.name}</option>`).join('')}</select></div>
-      <div class="f full"><label for="q-lista">Lista de materiales</label><textarea id="q-lista" placeholder="Pega tu lista o descríbela: ítem, descripción, medida y cantidad."></textarea><p class="err" id="e-lista"></p></div>
-      <fieldset class="f full"><legend>Marca</legend><div class="opts"><label><input type="radio" name="marca" id="q-m1" value="Obligatoria"> La marca es obligatoria</label><label><input type="radio" name="marca" id="q-m2" value="Acepta alternativas" checked> Acepto alternativas equivalentes</label></div></fieldset>
-      <fieldset class="f full"><legend>Normas y certificaciones <span class="op">(opcional)</span></legend><div class="opts">${['UL','FM','ATEX/IECEx','NEMA','API','ASTM'].map((n,i)=>`<label><input type="checkbox" id="q-n${i}" value="${n}"> ${n}</label>`).join('')}</div></fieldset>
-      <div class="f full"><label for="q-serv">Condiciones del servicio <span class="op">(opcional)</span></label><input type="text" id="q-serv" placeholder="Fluido, presión, temperatura o clasificación de área"></div>
-      <div class="f"><label for="q-dest">Lugar de entrega <span class="op">(opcional)</span></label><input type="text" id="q-dest"></div>
-      <div class="f"><label for="q-inc">Incoterm preferido <span class="op">(opcional)</span></label><select id="q-inc"><option value="">Sin preferencia</option>${['EXW','FCA','FOB','CIF','DAP','DDP'].map(x=>`<option>${x}</option>`).join('')}</select></div>
-      <div class="f"><label for="q-fecha">Fecha requerida <span class="op">(opcional)</span></label><input type="date" id="q-fecha"></div>
-      <div class="f full"><span style="font-weight:600;font-size:15px" id="l-adj">Planos, fichas o lista en archivo <span class="op">(opcional, hasta 20 MB)</span></span>
-        <div class="drop" id="drop"><label class="btn btn-o" for="q-adj" style="justify-self:start;color:var(--ink)">Elegir archivos</label><span class="muted" style="font-size:14px">PDF, Excel, Word o imagen. También puedes arrastrarlos aquí.</span>
-        <input type="file" id="q-adj" multiple accept=".pdf,.xls,.xlsx,.csv,.doc,.docx,.png,.jpg,.jpeg,.dwg" aria-labelledby="l-adj" style="position:absolute;width:1px;height:1px;opacity:0"><ul class="files" id="flist"></ul></div><p class="err" id="e-adj"></p></div>
-      <div class="f full"><label class="check" for="q-priv"><input type="checkbox" id="q-priv"> <span>Acepto que Raising Logistics LLC use estos datos para responder mi solicitud, según su política de privacidad.</span></label><p class="err" id="e-priv"></p></div>
-    </div>
-    <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><button class="btn btn-g" type="submit">Enviar lista de materiales</button><span class="demo">Prototipo: no se envía ningún dato.</span></div>
+    <fieldset class="step" data-s="0"><legend tabindex="-1">¿Qué necesitas?</legend>
+      <div class="ctx" id="ctx" hidden><span>Consulta sobre <b id="ctxn"></b></span><button type="button" id="ctxx">Quitar</button></div>
+      <div class="f"><label for="q-lista">Lista de materiales</label><textarea id="q-lista" placeholder="Pega tu lista o descríbela: ítem, descripción, medida y cantidad."></textarea><p class="err" id="e-lista"></p></div>
+      <div class="f"><span class="lbl" id="l-adj">O sube tu lista en Excel, CSV o PDF <span class="op">(hasta 20 MB)</span></span>
+        <div class="drop" id="drop"><label class="btn btn-o" for="q-adj" style="justify-self:start;color:var(--ink)">Elegir archivos</label><span class="muted" style="font-size:14px">También puedes arrastrarlos aquí. Si es Excel o CSV, te mostramos al instante lo que leímos.</span>
+        <input type="file" id="q-adj" multiple accept=".pdf,.xls,.xlsx,.csv,.doc,.docx,.png,.jpg,.jpeg,.dwg" aria-labelledby="l-adj" style="position:absolute;width:1px;height:1px;opacity:0"><ul class="files" id="flist"></ul></div><p class="err" id="e-adj"></p>
+        <div id="bom"></div></div>
+    </fieldset>
+    <fieldset class="step" data-s="1" hidden><legend tabindex="-1">Condiciones del pedido</legend>
+      <div class="fg">
+        <div class="f"><label for="q-linea">Línea <span class="op">(opcional)</span></label><select id="q-linea"><option value="">Varias o no sé</option>${Object.values(LINES).map(L=>`<option>${L.name}</option>`).join('')}</select></div>
+        <div class="f"><label for="q-pais">País de entrega</label><input type="text" id="q-pais" autocomplete="country-name"><p class="err" id="e-pais"></p></div>
+        <fieldset class="sub f full"><legend>Marca</legend><div class="opts"><label><input type="radio" name="marca" id="q-m1" value="Obligatoria"> La marca es obligatoria</label><label><input type="radio" name="marca" id="q-m2" value="Acepta alternativas" checked> Acepto alternativas equivalentes</label></div></fieldset>
+        <fieldset class="sub f full"><legend>Normas y certificaciones <span class="op">(opcional)</span></legend><div class="opts">${['UL','FM','ATEX/IECEx','NEMA','API','ASTM'].map((n,i)=>`<label><input type="checkbox" id="q-n${i}" value="${n}"> ${n}</label>`).join('')}</div></fieldset>
+        <div class="f full"><label for="q-serv">Condiciones del servicio <span class="op">(opcional)</span></label><input type="text" id="q-serv" placeholder="Fluido, presión, temperatura o clasificación de área"></div>
+        <div class="f"><label for="q-inc">Incoterm preferido <span class="op">(opcional)</span></label><select id="q-inc"><option value="">Sin preferencia</option>${['EXW','FCA','FOB','CIF','DAP','DDP'].map(x=>`<option>${x}</option>`).join('')}</select></div>
+        <div class="f"><label for="q-fecha">Fecha requerida <span class="op">(opcional)</span></label><input type="date" id="q-fecha"></div>
+      </div>
+    </fieldset>
+    <fieldset class="step" data-s="2" hidden><legend tabindex="-1">¿A quién le respondemos?</legend>
+      <div class="fg">
+        <div class="f"><label for="q-nombre">Nombre y apellido</label><input type="text" id="q-nombre" autocomplete="name"><p class="err" id="e-nombre"></p></div>
+        <div class="f"><label for="q-empresa">Empresa</label><input type="text" id="q-empresa" autocomplete="organization"><p class="err" id="e-empresa"></p></div>
+        <div class="f"><label for="q-mail">Correo</label><input type="email" id="q-mail" autocomplete="email"><p class="err" id="e-mail"></p></div>
+        <div class="f"><label for="q-tel">Teléfono <span class="op">(opcional)</span></label><input type="tel" id="q-tel" autocomplete="tel"></div>
+        <div class="f full"><label class="check" for="q-priv"><input type="checkbox" id="q-priv"> <span>Acepto que Raising Logistics LLC use estos datos para responder mi solicitud, según su política de privacidad.</span></label><p class="err" id="e-priv"></p></div>
+      </div>
+    </fieldset>
+    <fieldset class="step" data-s="3" hidden><legend tabindex="-1">Revisa y envía</legend><dl class="rev" id="rev"></dl></fieldset>
+    <div class="nav"><button type="button" class="back" id="qback" hidden>← Atrás</button><span class="demo" id="qdemo">Prototipo: no se envía ningún dato.</span><button class="btn btn-g" type="submit" id="qnext">Continuar ${ar}</button></div>
   </form></div></div></section>`;
+
+/* Lectura de Excel (.xlsx) y CSV en el navegador, sin librerías */
+async function readXLSX(buf){
+  const dv = new DataView(buf), u8 = new Uint8Array(buf); let e = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 66000); i--) if (dv.getUint32(i, true) === 0x06054b50){ e = i; break; }
+  if (e < 0) throw new Error('zip');
+  const n = dv.getUint16(e+10, true); let p = dv.getUint32(e+16, true); const files = {};
+  for (let k = 0; k < n; k++){ const m = dv.getUint16(p+10,true), cs = dv.getUint32(p+20,true), nl = dv.getUint16(p+28,true), xl = dv.getUint16(p+30,true), cl = dv.getUint16(p+32,true), off = dv.getUint32(p+42,true);
+    const name = new TextDecoder().decode(u8.subarray(p+46, p+46+nl)); files[name] = {m, cs, off}; p += 46+nl+xl+cl; }
+  const get = async name => { const f = files[name]; if (!f) return null; const ln = dv.getUint16(f.off+26,true), lx = dv.getUint16(f.off+28,true); const data = u8.subarray(f.off+30+ln+lx, f.off+30+ln+lx+f.cs);
+    if (f.m === 0) return new TextDecoder().decode(data);
+    const s = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw')); return await new Response(s).text(); };
+  const P = new DOMParser(); const ss = [];
+  const sst = await get('xl/sharedStrings.xml'); if (sst) P.parseFromString(sst,'application/xml').querySelectorAll('si').forEach(si => ss.push([...si.querySelectorAll('t')].map(t=>t.textContent).join('')));
+  const sheet = Object.keys(files).filter(f=>/^xl\/worksheets\/sheet\d+\.xml$/.test(f)).sort()[0];
+  const doc = P.parseFromString(await get(sheet),'application/xml'); const rows = [];
+  doc.querySelectorAll('row').forEach(r => { const row = []; r.querySelectorAll('c').forEach(c => { const ref = c.getAttribute('r')||''; const col = ref.replace(/\d+/g,'').split('').reduce((a,ch)=>a*26+ch.charCodeAt(0)-64,0)-1; const t = c.getAttribute('t'); const v = c.querySelector('v');
+      let val = t==='s' ? ss[+(v&&v.textContent)] : t==='inlineStr' ? (c.querySelector('t')||{}).textContent : v ? v.textContent : ''; row[col>=0?col:row.length] = val ?? ''; });
+    if (row.some(x=>String(x||'').trim())) rows.push([...row].map(x=>x??'')); });
+  return rows;
+}
+function readCSV(t){ const lines = t.split(/\r?\n/).filter(l=>l.trim()); const sep = (lines[0].match(/;/g)||[]).length > (lines[0].match(/,/g)||[]).length ? ';' : ',';
+  return lines.map(l => { const out=[]; let cur='', q=false; for (const ch of l){ if (ch==='"'){ q=!q; continue; } if (ch===sep && !q){ out.push(cur); cur=''; } else cur+=ch; } out.push(cur); return out; }); }
 
 const HOT = window.claude?.hot; let saved = {}, restore = {};
 HOT?.snapshot?.(() => ({saved}));
 function bindForm(ctx){
   const f = $('#qform'); if(!f) return;
+  let step = 0, files = [], bomRows = 0;
   const fields = () => [...f.querySelectorAll('input[type=text],input[type=email],input[type=tel],input[type=date],textarea,select')];
+  const pre = sessionStorage.getItem('rl-prefill'); if (pre){ $('#q-lista').value = pre; sessionStorage.removeItem('rl-prefill'); }
   fields().forEach(e => { if (restore[e.id] !== undefined) e.value = restore[e.id]; });
-  restore = {};
-  f.addEventListener('input', () => { saved = Object.fromEntries(fields().map(e => [e.id, e.value])); });
-  const ctxBox = $('#ctx');
-  if (ctx){ ctxBox.hidden = false; $('#ctxn').textContent = ctx; }
-  $('#ctxx').onclick = () => { ctxBox.hidden = true; ctx = ''; };
-  let files = [];
-  const drawFiles = () => { $('#flist').innerHTML = files.map((x,i)=>`<li><span>${esc(x.name)} · ${Math.max(1,Math.round(x.size/1024))} KB</span><button type="button" data-i="${i}">Quitar</button></li>`).join(''); };
-  const add = list => { $('#e-adj').textContent=''; for (const x of list){ if (x.size > 20*1024*1024){ $('#e-adj').textContent = `«${x.name}» pesa más de 20 MB.`; continue; } files.push(x);} drawFiles(); };
+  if (restore._step) step = restore._step; restore = {};
+  const save = () => { saved = Object.fromEntries(fields().map(e => [e.id, e.value])); saved._step = step; };
+  f.addEventListener('input', save);
+  if (ctx){ $('#ctx').hidden = false; $('#ctxn').textContent = ctx; }
+  $('#ctxx').onclick = () => { $('#ctx').hidden = true; ctx = ''; };
+  const drawFiles = () => { $('#flist').innerHTML = files.map((x,i)=>`<li><span>${esc(x.name)} · ${Math.max(1,Math.round(x.size/1024))} KB</span><button type="button" data-i="${i}">Quitar</button></li>`).join(''); if (!files.length){ $('#bom').innerHTML=''; bomRows=0; } };
+  const preview = async x => { const ext = x.name.toLowerCase().split('.').pop(); if (!['xlsx','csv'].includes(ext)) return;
+    try { const rows = ext==='csv' ? readCSV(await x.text()) : await readXLSX(await x.arrayBuffer()); if (!rows.length) return;
+      const head = rows[0], body = rows.slice(1); bomRows += body.length; const nc = Math.min(6, Math.max(...rows.slice(0,8).map(r=>r.length)));
+      $('#bom').innerHTML = `<div class="bom" role="status"><p><b>Leímos ${body.length} ${body.length===1?'ítem':'ítems'}</b> de «${esc(x.name)}». Así lo vamos a recibir:</p><div class="tw"><table><thead><tr>${Array.from({length:nc},(_,i)=>`<th>${esc(head[i]??'')}</th>`).join('')}</tr></thead><tbody>${body.slice(0,6).map(r=>`<tr>${Array.from({length:nc},(_,i)=>`<td>${esc(r[i]??'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${body.length>6?`<p style="background:none;border:0;border-top:1px solid var(--line)">… y ${body.length-6} ítems más.</p>`:''}</div>`;
+    } catch(err){ $('#bom').innerHTML = `<p class="muted" style="font-size:14px">No pudimos previsualizar «${esc(x.name)}», pero se adjunta igual.</p>`; } };
+  const add = list => { $('#e-adj').textContent=''; for (const x of list){ if (x.size > 20*1024*1024){ $('#e-adj').textContent = `«${x.name}» pesa más de 20 MB.`; continue; } files.push(x); preview(x);} drawFiles(); $('#e-lista').textContent=''; $('#q-lista').setAttribute('aria-invalid','false'); };
   $('#q-adj').onchange = e => { add(e.target.files); e.target.value=''; };
   $('#flist').onclick = e => { const i = e.target.dataset.i; if (i!==undefined){ files.splice(+i,1); drawFiles(); } };
   const drop = $('#drop');
   ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on');}));
   ['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('on');}));
   drop.addEventListener('drop', e => add(e.dataTransfer.files));
-  const rules = {nombre:v=>v.trim().length<2&&'Escribe tu nombre.', empresa:v=>v.trim().length<2&&'Escribe tu empresa.',
-    mail:v=>!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())&&'Revisa el correo (ej. nombre@empresa.com).', pais:v=>v.trim().length<2&&'Indica el país de entrega.',
-    lista:v=>(v.trim().length<10&&!files.length)&&'Pega tu lista o adjunta el archivo.'};
-  f.onsubmit = e => { e.preventDefault(); let first=null;
-    for (const [k,fn] of Object.entries(rules)){ const el=$('#q-'+k); const m=fn(el.value)||''; $('#e-'+k).textContent=m; el.setAttribute('aria-invalid', m?'true':'false'); if(m&&!first) first=el; }
-    const p=$('#q-priv'); $('#e-priv').textContent = p.checked?'':'Necesitamos tu aceptación para responderte.'; if(!p.checked&&!first) first=p;
-    if (first){ first.focus(); return; }
-    const norms=[...f.querySelectorAll('[id^=q-n]:checked')].map(x=>x.value).join(', ')||'—';
-    const rows=[['Nombre',$('#q-nombre').value],['Empresa',$('#q-empresa').value],['Correo',$('#q-mail').value],['Consulta sobre',ctx||$('#q-linea').value||'General'],['Marca',f.querySelector('[name=marca]:checked').value],['Normas',norms],['Adjuntos',files.length?files.map(x=>x.name).join(', '):'Sin adjuntos']];
-    $('#qbox').innerHTML = `<div class="done" role="status" tabindex="-1" id="done"><h2 style="font-size:28px">Solicitud de demostración validada. No se enviaron datos.</h2><p>En la web real, la lista llega al equipo comercial con sus adjuntos y el cliente recibe una confirmación por correo.</p><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl><a class="btn btn-g" href="#cotizar" style="justify-self:start">Cargar otra lista</a></div>`;
-    $('#done').focus(); };
+  const rules = [
+    {lista:v=>(v.trim().length<10&&!files.length)&&'Pega tu lista o sube el archivo.'},
+    {pais:v=>v.trim().length<2&&'Indica el país de entrega.'},
+    {nombre:v=>v.trim().length<2&&'Escribe tu nombre.', empresa:v=>v.trim().length<2&&'Escribe tu empresa.', mail:v=>!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())&&'Revisa el correo (ej. nombre@empresa.com).'},
+    {}];
+  const check = s => { let first=null; for (const [k,fn] of Object.entries(rules[s])){ const el=$('#q-'+k); const m=fn(el.value)||''; $('#e-'+k).textContent=m; el.setAttribute('aria-invalid', m?'true':'false'); if(m&&!first) first=el; }
+    if (s===2){ const p=$('#q-priv'); $('#e-priv').textContent = p.checked?'':'Necesitamos tu aceptación para responderte.'; if(!p.checked&&!first) first=p; }
+    if (first){ first.focus(); return false; } return true; };
+  const review = () => { const norms=[...f.querySelectorAll('[id^=q-n]:checked')].map(x=>x.value).join(', ')||'—'; const lista = $('#q-lista').value.trim();
+    const rows=[['Consulta sobre',ctx||$('#q-linea').value||'General'],['Materiales', (lista? lista.split('\n').length+' líneas escritas':'') + (lista&&files.length?' · ':'') + (files.length? files.length+' archivo(s)'+(bomRows?` · ${bomRows} ítems leídos`:''):'')],['Marca',f.querySelector('[name=marca]:checked').value],['Normas',norms],['Entrega',[$('#q-pais').value,$('#q-inc').value,$('#q-fecha').value].filter(Boolean).join(' · ')],['Contacto',`${$('#q-nombre').value} · ${$('#q-empresa').value}`],['Correo',$('#q-mail').value]];
+    $('#rev').innerHTML = rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join(''); };
+  const show = (s, focus=true) => { step = s; save();
+    $$('.step').forEach(x => { const on = +x.dataset.s===s; x.hidden = !on; if (on && motion()){ x.classList.remove('enter'); void x.offsetWidth; x.classList.add('enter'); } });
+    $$('#prog li').forEach(li => { const i=+li.dataset.i; li.className = i<s?'done':i===s?'on':''; li.toggleAttribute('aria-current', i===s); });
+    $('#qback').hidden = s===0; $('#qnext').innerHTML = s===3 ? 'Enviar lista de materiales' : `Continuar ${ar}`;
+    if (s===3) review();
+    if (focus) $(`.step[data-s="${s}"] legend`).focus(); };
+  $('#qback').onclick = () => show(step-1);
+  f.onsubmit = e => { e.preventDefault(); if (step<3){ if (check(step)) show(step+1); return; }
+    $('#qbox').innerHTML = `<div class="done" role="status" tabindex="-1" id="done"><h2 style="font-size:28px">Solicitud de demostración validada. No se enviaron datos.</h2><p>En la web real, la lista llega al equipo comercial con sus adjuntos, el cliente recibe una confirmación por correo y la oportunidad queda registrada para darle seguimiento.</p><dl class="rev">${$('#rev').innerHTML}</dl><a class="btn btn-g" href="#cotizar" style="justify-self:start">Cargar otra lista</a></div>`;
+    saved = {}; $('#done').focus(); };
+  show(step, false);
 }
 
-// --- Rutas ---
-function route(){
-  const h = (location.hash||'#inicio').slice(1) || 'inicio';
+/* ---------- Búsqueda (Ctrl/⌘ K) ---------- */
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const IDX = [
+  ...[['inicio','Inicio','Página principal'],['paquete','Arma tu paquete contra incendio','Fire Safety'],['suministro','Suministro integral','Tubería, bridas, automatización y vapor'],['marcas','Todas las marcas','15 marcas en 3 líneas'],['nosotros','Cómo trabajamos','Oficina y almacén en Miami'],['cotizar','Enviar lista de materiales','Cotización en 4 pasos']].map(([h,t,s])=>({h,t,s,g:'Página'})),
+  ...Object.entries(LINES).map(([h,L])=>({h,t:L.name,s:L.desc,g:'Línea',c:L.color})),
+  ...Object.entries(B).map(([id,b])=>({h:'marca-'+id,t:b.name,s:b.short+' · '+b.certs.join(' · '),g:'Marca',c:LINES[b.line].color,k:b.cat+' '+b.orig+' '+b.certs.join(' ')})),
+  ...Object.entries(B).flatMap(([id,b])=>Object.values(b.lists).flat().map(x=>({h:'marca-'+id,t:x,s:b.name,g:'Producto',c:LINES[b.line].color}))),
+].map(x => ({...x, n: norm(x.t+' '+x.s+' '+(x.k||''))}));
+const dlg = $('#cmdk'), kq = $('#kq'), kres = $('#kres'); let kSel = 0, kList = [];
+function kRender(){ const terms = norm(kq.value).split(/\s+/).filter(Boolean);
+  kList = (terms.length ? IDX.filter(x => terms.every(t => x.n.includes(t))) : IDX.filter(x=>x.g==='Línea'||x.g==='Página').slice(0,9)).slice(0,12);
+  kSel = 0; kres.innerHTML = kList.length ? kList.map((x,i)=>`<li role="option" id="ko-${i}" aria-selected="${i===0}" data-i="${i}"><span class="dot" style="background:${x.c||'var(--slate)'};margin:0"></span><span><span class="t">${esc(x.t)}</span><span class="s">${esc(x.s)}</span></span><span class="g">${x.g}</span></li>`).join('') : '<li class="empty" role="option" aria-disabled="true">Sin resultados. Envíanos tu lista y lo buscamos por ti.</li>';
+  kq.setAttribute('aria-activedescendant', kList.length?'ko-0':''); }
+function kMove(d){ if (!kList.length) return; kSel = (kSel + d + kList.length) % kList.length; $$('#kres [role=option]').forEach((li,i)=>li.setAttribute('aria-selected', i===kSel)); kq.setAttribute('aria-activedescendant','ko-'+kSel); $('#ko-'+kSel).scrollIntoView({block:'nearest'}); }
+function kGo(i){ const x = kList[i]; if (!x) return; dlg.close(); location.hash = '#'+x.h; }
+function kOpen(){ if (dlg.open) return; kq.value=''; kRender(); dlg.showModal(); kq.focus(); }
+$('#kopen').onclick = kOpen;
+kq.oninput = kRender;
+kq.onkeydown = e => { if (e.key==='ArrowDown'){e.preventDefault();kMove(1);} if (e.key==='ArrowUp'){e.preventDefault();kMove(-1);} if (e.key==='Enter'){e.preventDefault();kGo(kSel);} };
+kres.onclick = e => { const li = e.target.closest('[data-i]'); if (li) kGo(+li.dataset.i); };
+dlg.addEventListener('click', e => { if (e.target===dlg) dlg.close(); });
+dlg.addEventListener('close', () => $('#kopen').focus());
+addEventListener('keydown', e => { if ((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='k'){ e.preventDefault(); dlg.open ? dlg.close() : kOpen(); } });
+
+/* ---------- Efectos de página ---------- */
+let cleanups = [];
+function initReveal(){ if (!motion()){ return; } const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
+  $$('.rv').forEach((el,i) => { el.style.transitionDelay = ((i%4)*60)+'ms'; io.observe(el); }); cleanups.push(() => io.disconnect()); }
+function initCounters(){ const els = $$('[data-count]'); if (!els.length || !motion()) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); const el = e.target, n = +el.dataset.count, pre = el.dataset.pre||''; const t0 = performance.now();
+    const step = now => { const t = Math.min(1,(now-t0)/1200), v = Math.round(n*(1-Math.pow(1-t,3))); el.textContent = pre+v; if (t<1) requestAnimationFrame(step); }; requestAnimationFrame(step); }));
+  els.forEach(el => { el.textContent = (el.dataset.pre||'')+'0'; io.observe(el); }); cleanups.push(() => io.disconnect()); }
+addEventListener('scroll', () => $('#hdr').classList.toggle('sc', scrollY > 8), {passive:true});
+
+/* ---------- Rutas ---------- */
+function routeColor(h){ if (LINES[h]) return LINES[h].color; if (h.startsWith('marca-') && B[h.slice(6)]) return LINES[B[h.slice(6)].line].color; if (h==='paquete') return LINES['fire-safety'].color; if (h==='suministro') return LINES['fluid-control'].color; return 'var(--navy)'; }
+function render(h){
+  cleanups.forEach(f=>f()); cleanups = []; cancelAnimationFrame(mapRAF);
   let html, ctx = '';
-  if (h.startsWith('cotizar')){
-    const k = h.replace(/^cotizar-?/,'');
-    if (k.startsWith('marca-')) ctx = B[k.slice(6)]?.name || '';
-    else if (k==='paquete') ctx = 'Paquete contra incendio';
-    else if (LINES[k]) ctx = LINES[k].name;
+  if (h.startsWith('cotizar')){ const k = h.replace(/^cotizar-?/,'');
+    if (k.startsWith('marca-')) ctx = B[k.slice(6)]?.name || ''; else if (k==='paquete') ctx = 'Paquete contra incendio'; else if (LINES[k]) ctx = LINES[k].name;
     html = quoteView(ctx);
   } else if (h.startsWith('marca-')) html = brandView(h.slice(6));
   else if (LINES[h]) html = lineView(h);
   else if (views[h]) html = views[h]();
-  if (!html){ html = views.inicio(); }
+  if (!html){ html = views.inicio(); h = h==='lineas' ? h : 'inicio'; }
+  if (h==='lineas') html = views.inicio();
   app.innerHTML = html;
-  document.querySelectorAll('nav.main a').forEach(a => a.toggleAttribute('aria-current', h===a.dataset.r || (h.startsWith('marca-') && a.dataset.r==='marcas') || (LINES[a.dataset.r] && (B[h.slice(6)]?.line===a.dataset.r))));
-  if (h.startsWith('cotizar')){ bindForm(ctx); if (ctx){ const ln = Object.values(LINES).find(L=>ctx===L.name || (B[h.replace('cotizar-marca-','')]?.line && LINES[B[h.replace('cotizar-marca-','')].line]===L)); if (ln) $('#q-linea').value = ln.name; } }
-  if (h==='lineas'){ app.innerHTML = views.inicio(); document.getElementById('lineas').scrollIntoView(); }
-  else window.scrollTo(0,0);
-  document.getElementById('hdr').classList.remove('open'); $('#mbtn').setAttribute('aria-expanded','false');
+  $$('nav.main a').forEach(a => a.toggleAttribute('aria-current', h===a.dataset.r || (h.startsWith('marca-') && B[h.slice(6)]?.line===a.dataset.r)));
+  if (h.startsWith('cotizar')){ bindForm(ctx); const bl = B[h.replace('cotizar-marca-','')]; const ln = ctx && (Object.values(LINES).find(L=>L.name===ctx) || (bl && LINES[bl.line]) || (ctx==='Paquete contra incendio' && LINES['fire-safety'])); if (ln) $('#q-linea').value = ln.name; }
+  initMap(); initJourney(); initPack(); initTabs(); initReveal(); initCounters();
+  if (h==='lineas') document.getElementById('lineas').scrollIntoView(); else scrollTo(0,0);
+  $('#hdr').classList.remove('open'); $('#mbtn').setAttribute('aria-expanded','false');
+}
+let first = true;
+async function route(){
+  const h = (location.hash||'#inicio').slice(1) || 'inicio';
+  if (first || !motion() || !document.body.animate){ first = false; render(h); return; }
+  const w = $('#wipe'); w.style.background = routeColor(h);
+  await w.animate([{transform:'scaleX(0)',transformOrigin:'left'},{transform:'scaleX(1)',transformOrigin:'left'}],{duration:260,easing:'cubic-bezier(.7,0,.3,1)',fill:'forwards'}).finished;
+  render(h);
+  await w.animate([{transform:'scaleX(1)',transformOrigin:'right'},{transform:'scaleX(0)',transformOrigin:'right'}],{duration:320,easing:'cubic-bezier(.7,0,.3,1)',fill:'forwards'}).finished;
+  app.focus({preventScroll:true});
 }
 addEventListener('hashchange', () => { saved = {}; route(); });
-$('#mbtn').onclick = () => { const o = document.getElementById('hdr').classList.toggle('open'); $('#mbtn').setAttribute('aria-expanded', String(o)); };
-addEventListener('keydown', e => { if (e.key==='Escape' && document.getElementById('hdr').classList.contains('open')){ document.getElementById('hdr').classList.remove('open'); $('#mbtn').setAttribute('aria-expanded','false'); $('#mbtn').focus(); } });
+$('#mbtn').onclick = () => { const o = $('#hdr').classList.toggle('open'); $('#mbtn').setAttribute('aria-expanded', String(o)); };
+addEventListener('keydown', e => { if (e.key==='Escape' && $('#hdr').classList.contains('open')){ $('#hdr').classList.remove('open'); $('#mbtn').setAttribute('aria-expanded','false'); $('#mbtn').focus(); } });
+RM.addEventListener?.('change', () => { document.documentElement.classList.toggle('mo', motion()); render((location.hash||'#inicio').slice(1)||'inicio'); });
 if (HOT?.ready) HOT.ready(d => { restore = d?.saved || {}; route(); }); else route();
 }
 </script>
