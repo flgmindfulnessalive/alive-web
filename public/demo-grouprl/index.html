@@ -148,7 +148,11 @@ nav.main a:hover::after,nav.main a[aria-current]::after{transform:scaleX(1)}
 /* Recorrido del pedido */
 .journey{background:var(--navy);color:#fff;position:relative}
 .journey.scroll{height:280vh}
-.jstick{position:sticky;top:62px;min-height:calc(100vh - 62px);display:grid;align-content:center;padding-block:48px}
+.jstick{position:sticky;top:62px;min-height:calc(100vh - 62px);display:grid;align-content:center;padding-block:48px;overflow:hidden;isolation:isolate}
+.jbg{position:absolute;inset:-14% 0;z-index:-1;will-change:transform}
+.jbg img{width:100%;height:100%;object-fit:cover;opacity:.28;filter:grayscale(.35) contrast(1.05)}
+.jstick::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--navy) 0%,rgba(20,29,40,.55) 30%,rgba(20,29,40,.6) 70%,var(--navy) 100%)}
+.jcred{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:10px;font:500 10px var(--mono);color:rgba(255,255,255,.45)}
 .jtrack{position:relative;margin:40px 0 8px;height:120px}
 .jtrack>svg:first-child{width:100%;height:100%;overflow:visible}
 #jbox{width:60px;height:40px}
@@ -601,7 +605,7 @@ const ctaBand = (ctx='') => `<section class="cta"><div class="wrap">
   <span>O escríbenos a</span><b>info@groupRL.com</b><span>+1 (786) 224-4007 · Miami, FL</span></div></div></section>`;
 const marquee = () => { const items = Object.entries(B).map(([id,b]) => `<a href="#marca-${id}"><span class="dot" style="background:${LINES[b.line].color}"></span>${esc(b.name)}</a>`).join('');
   return `<section class="marq" aria-label="Marcas que comercializamos"><div class="mtrack">${items}${items.replace(/<a /g,'<a aria-hidden="true" tabindex="-1" ')}</div></section>`; };
-const journey = () => `<section class="journey ${motion()?'scroll':''}" id="recorrido" aria-labelledby="jh"><div class="jstick"><div class="wrap">
+const journey = () => `<section class="journey ${motion()?'scroll':''}" id="recorrido" aria-labelledby="jh"><div class="jstick"><div class="jbg" aria-hidden="true"><img src="img/puerto-gruas-1600.webp" srcset="img/puerto-gruas-900.webp 900w, img/puerto-gruas-1600.webp 1600w" sizes="100vw" alt="" loading="lazy" decoding="async"></div><div class="wrap">
   <span class="eyebrow">Cómo trabajamos</span>
   <h2 id="jh" style="margin-top:14px;max-width:16em">De la fábrica a tu obra, con un solo interlocutor</h2>
   <div class="jtrack" aria-hidden="true"><svg viewBox="0 0 1000 120" preserveAspectRatio="none">
@@ -610,14 +614,15 @@ const journey = () => `<section class="journey ${motion()?'scroll':''}" id="reco
   </svg>
   <svg id="jbox" class="jbox" viewBox="0 0 60 40" width="60" height="40" style="position:absolute;top:22px;left:0;transform:translateX(-10px)"><rect x="2" y="6" width="56" height="28" rx="3" fill="#259A47"/><path d="M12 10v20M22 10v20M32 10v20M42 10v20" stroke="#1D7C39" stroke-width="3"/><text x="30" y="25" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="#fff" font-weight="500">RL</text></svg></div>
   <ol class="jsteps" style="list-style:none;margin:0;padding:0">${STEPS.map((s,i)=>`<li class="jstep" data-i="${i}"><span class="k">0${i+1}</span><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol>
-</div></div></section>`;
+</div><span class="jcred">Foto: Kelly · Pexels</span></div></section>`;
 function initJourney(){
   const sec = $('#recorrido'); if (!sec) return;
-  const fill = $('#jfill'), box = $('#jbox'), track = sec.querySelector('.jtrack');
+  const fill = $('#jfill'), box = $('#jbox'), track = sec.querySelector('.jtrack'), bg = sec.querySelector('.jbg');
   const set = p => { fill.style.strokeDashoffset = 1 - p; const w = track.clientWidth; box.style.transform = `translateX(${(w*0.02 + p*(w*0.96)) - 30}px)`;
     const a = Math.min(4, Math.floor(p*5 + 0.08)); $$('.jnode').forEach(n => n.classList.toggle('on', +n.dataset.i <= a)); $$('.jstep').forEach(n => n.classList.toggle('on', +n.dataset.i <= a)); };
   if (!motion()){ set(1); return; }
-  const on = () => { const r = sec.getBoundingClientRect(); const p = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight))); set(p); };
+  const on = () => { const r = sec.getBoundingClientRect(); const p = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));
+    const q = Math.max(-1, Math.min(2, -r.top / (r.height - innerHeight))); bg.style.transform = `translate3d(0,${(0.5 - q) * 10}%,0) scale(${1.04 + q * 0.04})`; set(p); };
   addEventListener('scroll', on, {passive:true}); addEventListener('resize', on); on();
   cleanups.push(() => { removeEventListener('scroll', on); removeEventListener('resize', on); });
 }

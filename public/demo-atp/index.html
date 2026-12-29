@@ -51,8 +51,8 @@
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --step--1: .8125rem; --step-0: 1rem; --step-1: 1.1875rem; --step-2: 1.5rem; --step-3: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
   --step-4: clamp(2.25rem, 1.3rem + 3.4vw, 4.25rem);
-  --gutter: max(16px, env(safe-area-inset-left, 0px));
-  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  --gutter: max(clamp(18px, 4vw, 56px), env(safe-area-inset-left, 0px));
+  --gutter-r: max(clamp(18px, 4vw, 56px), env(safe-area-inset-right, 0px));
   --max: 1320px;
   --header-h: 72px;
 }
