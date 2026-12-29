@@ -610,7 +610,7 @@ html.js .rv.d1 { transition-delay: .06s; } html.js .rv.d2 { transition-delay: .1
 
 <header class="site-header" id="top">
   <div class="wrap header-row">
-    <a class="brand" href="#top" aria-label="ATP Solutions, inicio">
+    <a class="brand" href="./" aria-label="ATP Solutions, inicio">
       <img class="logo" src="img/atp-logo.png" width="342" height="120" alt="ATP Solutions">
     </a>
     <nav class="nav" aria-label="Principal">
@@ -1225,6 +1225,15 @@ document.documentElement.lang = 'es-AR';
     new IntersectionObserver(function (es) { heroVis = es[0].isIntersecting; upd(); }).observe(heroEl);
     new IntersectionObserver(function (es) { quoteVis = es[0].isIntersecting; upd(); }).observe(quoteEl);
   }
+
+  /* Logo: en la portada vuelve arriba (sin recargar) */
+  var brand = document.querySelector('.site-header .brand');
+  if (brand) brand.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (typeof closeDrawer === 'function') closeDrawer(false);
+    window.scrollTo({ top: 0, behavior: motion ? 'smooth' : 'auto' });
+    if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+  });
 })();
 
 </script>

@@ -1014,6 +1014,7 @@ async function route(){
   app.focus({preventScroll:true});
 }
 addEventListener('hashchange', () => { saved = {}; route(); });
+$('#hdr .logo').addEventListener('click', e => { const h = (location.hash||'#inicio').slice(1)||'inicio'; if (h!=='inicio') return; e.preventDefault(); scrollTo({top:0, behavior: motion() ? 'smooth' : 'auto'}); $('#hdr').classList.remove('open'); $('#mbtn').setAttribute('aria-expanded','false'); });
 $('#mbtn').onclick = () => { const o = $('#hdr').classList.toggle('open'); $('#mbtn').setAttribute('aria-expanded', String(o)); };
 addEventListener('keydown', e => { if (e.key==='Escape' && $('#hdr').classList.contains('open')){ $('#hdr').classList.remove('open'); $('#mbtn').setAttribute('aria-expanded','false'); $('#mbtn').focus(); } });
 RM.addEventListener?.('change', () => { document.documentElement.classList.toggle('mo', motion()); render((location.hash||'#inicio').slice(1)||'inicio'); });
