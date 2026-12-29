@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<!-- Origen: prototipo de la web de Group RL (Raising Logistics LLC) · ALIVE · dic 2026. Contenido del brochure 2026 V3. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Group RL · Prototipo web</title>
+<meta name="claude:search" content="Prototipo navegable de la web de un proveedor industrial de Miami con tres líneas de producto: protección contra incendio, eléctrica y control de fluidos. Se recorren las líneas, las marcas con sus productos, un paquete contra incendio y un formulario para enviar una lista de materiales y pedir cotización. Estilo corporativo industrial con bandas de color por línea y fotos de producto.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Retícula: bandas a todo el ancho, contenido hasta 1240 px; color por línea (rojo, amarillo, azul) sobre pizarra y verde de la marca. */
+:root{color-scheme:light;
+  --navy:#17212D;--slate:#40536B;--ink:#1B2430;--ink2:#56616E;--line:#DCE1E6;--soft:#F2F4F6;--bg:#FFFFFF;
+  --green:#259A47;--green-d:#1D7C39;
+  --fire:#CF3B2D;--fire-s:#FCE9E6;--elec:#DCA11C;--elec-s:#FDF3DB;--fluid:#3D6DA8;--fluid-s:#E6EEF8;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--head:"Inter Tight","Inter",system-ui,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip;color-scheme:light}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.025em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,56px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:800}
+h3{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left))}
+.tag{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--ink2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:8px;border:1.5px solid transparent;font:600 15px/1 var(--font);text-decoration:none;cursor:pointer}
+.btn-g{background:var(--green);color:#fff}.btn-g:hover{background:var(--green-d)}
+.btn-o{border-color:currentColor;background:transparent}
+.btn-w{background:#fff;color:var(--navy)}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
+.muted{color:var(--ink2)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+
+/* Encabezado */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:20px;height:72px}
+.logo img{height:42px;width:auto}
+nav.main{display:flex;gap:2px;margin-left:auto}
+nav.main a{padding:10px 12px;border-radius:6px;text-decoration:none;font-weight:500;font-size:15px}
+nav.main a:hover,nav.main a[aria-current=page]{background:var(--soft)}
+.hcta{margin-left:8px}
+.mbtn{display:none;margin-left:auto;width:46px;height:46px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.drawer{display:none;border-top:1px solid var(--line);padding:8px 0 16px}
+.drawer a{display:block;padding:12px 0;text-decoration:none;font-weight:600;font-size:18px;border-bottom:1px solid var(--line)}
+.drawer .btn{margin-top:14px;width:100%}
+.open .drawer{display:block}
+
+/* Héroe */
+.hero{background:var(--navy);color:#fff}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:64px}
+.hero .lede{font-size:19px;color:#C9D2DC;margin-top:18px;max-width:34em}
+.hero h1 em{font-style:normal;color:#5BC47A}
+.hacts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .btn-o{color:#fff;border-color:#62707F}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chip{display:inline-flex;align-items:center;padding:7px 12px;border-radius:99px;font:500 13px var(--mono);background:rgba(255,255,255,.08);color:#E6EBF0;text-decoration:none}
+.hfig{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:5/4.6;background:#223040}
+.hfig img{width:100%;height:100%;object-fit:cover}
+.hfig figcaption{position:absolute;left:14px;bottom:12px;font:500 12px var(--mono);color:#fff;background:rgba(15,22,30,.6);padding:5px 9px;border-radius:5px}
+
+/* Bloques */
+.sec{padding-block:72px}
+.sec-soft{background:var(--soft)}
+.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:36px}
+.shead p{color:var(--ink2);font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #2B394A}
+.stat{padding:22px 20px 26px 0}
+.stat b{display:block;font:800 40px/1 var(--head);letter-spacing:-.03em}
+.stat b small{font-size:18px;color:#5BC47A;margin-left:4px}
+.stat span{color:#AEB9C5;font-size:14px}
+.lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.lcard{display:grid;grid-template-rows:auto 1fr;border-radius:14px;overflow:hidden;text-decoration:none;background:#fff;border:1px solid var(--line);transition:transform .2s}
+.lcard:hover{transform:translateY(-3px)}
+.lhead{padding:24px 24px 22px;color:#fff;display:grid;gap:8px;min-height:190px;align-content:space-between}
+.lhead .n{font:300 64px/1 var(--head);opacity:.45}
+.lbody{padding:20px 24px 24px;display:grid;gap:12px;align-content:start}
+.lbody .brands{font-size:14px;color:var(--ink2)}
+.lbody .go{font-weight:600;color:var(--green-d)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:8px}
+.step{padding:18px 18px 0 0;border-top:3px solid var(--green)}
+.step:nth-child(n+4){border-top-color:var(--slate)}
+.step b{display:block;font:700 18px var(--head)}
+.step span{font-size:14px;color:var(--ink2)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.photo{margin:0;border-radius:14px;overflow:hidden;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo figcaption{position:absolute;right:10px;bottom:8px;font:500 11px var(--mono);color:#fff;background:rgba(0,0,0,.45);padding:3px 7px;border-radius:4px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.bitem{display:flex;align-items:center;gap:10px;min-height:64px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;text-decoration:none;font:700 16px var(--head);letter-spacing:-.01em}
+.bitem:hover{border-color:var(--ink2)}
+.cta{background:var(--navy);color:#fff}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:64px}
+.cta h2 span{color:#8FA0B3}.cta h2 em{font-style:normal;color:#5BC47A}
+.contact{display:grid;gap:10px;font-size:15px;color:#C9D2DC}
+.contact b{color:#fff;font-size:22px;font-family:var(--head)}
+
+/* Línea */
+.lband{color:#fff}
+.lband .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-block:56px 48px}
+.lband .n{font:300 clamp(80px,12vw,150px)/.8 var(--head);opacity:.35}
+.lband p{font-size:18px;max-width:36em;margin-top:14px;opacity:.95}
+.crumbs{font-size:14px;margin-bottom:16px;opacity:.85}
+.crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.bcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.bcard{display:grid;grid-template-rows:200px auto;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;background:#fff}
+.bcard:hover{border-color:var(--ink2)}
+.bcard .im{background:#fff;display:grid;place-items:center;padding:12px;border-bottom:1px solid var(--line)}
+.bcard .im img{max-height:176px;width:auto;object-fit:contain}
+.bcard .tx{padding:16px 18px 18px;display:grid;gap:6px}
+.bcard h3{font-size:22px}
+.pk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.pkc{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;display:grid;gap:8px;align-content:start}
+.pkc img{height:120px;width:100%;object-fit:contain}
+.pkc b{font:700 19px var(--head)}
+.pkc .mk{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--ink2);border-top:1px solid var(--line);padding-top:8px}
+.sup{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.supc{background:var(--soft);border-radius:12px;padding:20px;display:grid;gap:10px;align-content:start}
+.supc ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+.supc li{border-top:1px solid var(--line);padding-top:6px}
+
+/* Marca */
+.bhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start;padding-block:44px 56px}
+.bname{font-size:clamp(44px,7vw,80px)}
+.orig{font:500 13px var(--mono);color:var(--ink2);margin-top:10px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:7px;background:var(--navy);color:#fff;font:700 13px var(--font)}
+.badge i{font-style:normal;color:#5BC47A}
+.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:26px}
+.lists h4{margin:0 0 8px;font:600 13px var(--mono);letter-spacing:.03em}
+.lists ul{margin:0;padding:0 0 0 18px;display:grid;gap:5px;font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gal figure{margin:0;border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px;display:grid;gap:10px;align-content:space-between}
+.gal figure:first-child{grid-column:span 2;grid-row:span 2}
+.gal img{width:100%;height:100%;max-height:330px;object-fit:contain}
+.gal figure:not(:first-child) img{max-height:150px}
+.gal figcaption{font:500 12px var(--mono);color:var(--ink2)}
+.note{font:500 12px var(--mono);color:var(--ink2);margin-top:14px}
+
+/* Formulario */
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:48px;align-items:start;padding-block:56px 72px}
+.tips{display:grid;gap:0;margin-top:24px}
+.tips div{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.tips i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.tips b{display:block;font-family:var(--head)}
+.tips span{font-size:14px;color:var(--ink2)}
+form{background:var(--soft);border-radius:16px;padding:clamp(18px,3vw,32px);display:grid;gap:18px}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.f{display:grid;gap:6px}
+.f.full{grid-column:1/-1}
+label,legend{font-weight:600;font-size:15px}
+.op{font-weight:400;color:var(--ink2)}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid #9AA4AE;border-radius:8px;font:16px var(--font);background:#fff;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+[aria-invalid=true]{border-color:#C0392B!important}
+.err{color:#B3261E;font-size:14px;font-weight:600}
+.err:empty{display:none}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-weight:500;cursor:pointer}
+.opts input{width:18px;height:18px;accent-color:var(--green)}
+.ctx{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;background:#E3F3E7;border-left:3px solid var(--green);border-radius:6px;font-size:15px}
+.ctx button{background:none;border:0;color:var(--green-d);font:600 15px var(--font);text-decoration:underline;cursor:pointer;min-height:32px}
+.drop{border:1.5px dashed #9AA4AE;border-radius:8px;background:#fff;padding:14px;display:grid;gap:8px}
+.drop.on{border-color:var(--green);background:#F1FAF3}
+.files{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.files li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--soft);padding:6px 10px;border-radius:6px;font:500 13px var(--mono)}
+.files button{background:none;border:0;color:#B3261E;font:600 13px var(--font);cursor:pointer;min-height:32px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:400}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--green);flex:none}
+.done{display:grid;gap:14px;background:#E3F3E7;border-radius:16px;padding:28px}
+.done dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:0;font-size:15px}
+.done dt{color:var(--ink2)}
+.demo{font:500 12px var(--mono);color:var(--ink2)}
+
+footer{background:#0F1720;color:#AEB9C5;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px;padding-block:48px 28px}
+footer img{height:46px;width:auto;margin-bottom:14px}
+footer a{display:block;padding:5px 0;text-decoration:none;color:#E6EBF0}
+footer a:hover{text-decoration:underline}
+.legal{border-top:1px solid #243243;grid-column:1/-1;padding-top:18px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px}
+
+@media(max-width:960px){
+  nav.main,.hcta{display:none}.mbtn{display:grid;place-items:center}
+  .hgrid,.split,.bhero,.qgrid,.cta .wrap,.shead{grid-template-columns:minmax(0,1fr)}
+  .hgrid{padding-block:40px;gap:28px}
+  .lines,.sup{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .step{padding:14px 0}
+  .pk{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+  footer .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){
+  .fg,.lists{grid-template-columns:minmax(0,1fr)}
+  .lband .wrap{grid-template-columns:minmax(0,1fr)}
+  .lband .n{display:none}
+  .hacts .btn{flex:1 1 100%}
+  .sec{padding-block:52px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header id="hdr">
+  <div class="wrap">
+    <div class="hrow">
+      <a class="logo" href="#inicio" aria-label="Group RL, inicio"><img src="img/rl-logo-h.png" alt="Raising Logistics LLC" width="754" height="240"></a>
+      <nav class="main" aria-label="Principal" id="nav"></nav>
+      <a class="btn btn-g hcta" href="#cotizar">Enviar lista de materiales</a>
+      <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="drawer" aria-label="Abrir menú">
+        <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+    </div>
+    <div class="drawer" id="drawer"></div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="img/rl-logo-h-neg.png" alt="Raising Logistics LLC" width="754" height="240">
+      <p>Suministro de materiales industriales para EE. UU., el Caribe y Latinoamérica.</p>
+      <p style="margin-top:14px">13250 NW 25th St, Suite 102 · Miami, FL 33182 · EE. UU.<br>info@groupRL.com · +1 (786) 224-4007</p>
+    </div>
+    <div>
+      <a href="#fire-safety">Fire Safety</a><a href="#electric">Electric</a><a href="#fluid-control">Fluid Control</a><a href="#paquete">Paquete contra incendio</a>
+    </div>
+    <div>
+      <a href="#marcas">Marcas</a><a href="#nosotros">Cómo trabajamos</a><a href="#cotizar">Enviar lista de materiales</a>
+    </div>
+    <div class="legal"><span>© 2026 Raising Logistics LLC. Marcas, nombres comerciales e imágenes de producto pertenecen a sus titulares.</span><span>Prototipo de ALIVE · vista previa, no publicar</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const LINES = {
+  'fire-safety': {n:'01', name:'Fire Safety', color:'var(--fire)', soft:'var(--fire-s)',
+    desc:'Detección, alarma, control y extinción de incendios, con la red de tubería y acoples para montarlo todo.',
+    brands:['viking','hd-fire','victaulic','weifang-east','potter','siemens','f-500']},
+  'electric': {n:'02', name:'Electric', color:'var(--elec)', soft:'var(--elec-s)', dark:true,
+    desc:'Canalización, conexiones y equipos eléctricos para industria y áreas clasificadas, de la bandeja hasta la luminaria.',
+    brands:['siamec','cplast','procoat','cmetal','soldexel','eaton','cmp-products','weifang-east']},
+  'fluid-control': {n:'03', name:'Fluid Control', color:'var(--fluid)', soft:'var(--fluid-s)',
+    desc:'Conducción y control de fluidos para paradas de planta, ampliaciones y mantenimiento: válvulas, tubería, bridas, automatización y vapor.',
+    brands:['sw-valves']},
+};
+const B = {
+  'viking': {name:'Viking', line:'fire-safety', orig:'EE. UU. · Viking Group', cat:'Rociadores y válvulas', short:'Rociadores y válvulas de diluvio, preacción y tubería seca',
+    desc:'Rociadores para cada riesgo y válvulas de sistema listas para armar el riser.', certs:['UL Listed','FM Approved'],
+    lists:{'Rociadores':['Montantes y colgantes','De pared y ocultos','Respuesta rápida y cobertura extendida','ESFR para almacenes','Residenciales e institucionales','Acero inoxidable'],
+           'Válvulas y sistemas':['Diluvio y preacción VXD (1½"–10")','Diluvio Model F (2½"–8")','Tubería seca VXR','Alarma húmeda y control de flujo','Preacción simple y doble interlock','Trims y aceleradores']},
+    img:'viking-vxd', gal:[['viking-vxd','Válvula de diluvio y preacción VXD'],['viking-colgante','Rociador colgante'],['viking-esfr','Rociador ESFR'],['viking-montante','Rociador montante'],['viking-vxr','Válvula de tubería seca VXR']], foot:'Listados UL / FM según modelo'},
+  'hd-fire': {name:'HD Fire', line:'fire-safety', orig:'India · HD Fire Protect', cat:'Espuma contra incendio', short:'Espuma, tanques bladder, monitores y válvulas',
+    desc:'Sistemas completos de espuma para tanques, refinerías y petroquímica: del concentrado al monitor.', certs:['UL Listed','FM Approved'],
+    lists:{'Concentrados':['AFFF al 1 %, 3 % y 6 %','AR-AFFF 3 × 3','Sin flúor AR-SFFF','Tanques bladder','Proporcionadores y unidades móviles'],
+           'Descarga y válvulas':['Monitores hidro-espuma (500–2,000 GPM)','Rociadores foam-water','Boquillas de agua pulverizada','Alarma, diluvio y preacción']},
+    img:'hdfire-bladder', gal:[['hdfire-bladder','Tanque bladder de proporcionamiento']], foot:'Listados UL / FM según modelo · Espuma de baja expansión FM'},
+  'victaulic': {name:'Victaulic', line:'fire-safety', orig:'EE. UU. · Línea FireLock', cat:'Acoples y válvulas', short:'Acoples ranurados, accesorios y válvulas FireLock',
+    desc:'Unión ranurada para montar la red contra incendio más rápido y sin soldadura.', certs:['UL Listed','FM Approved'],
+    lists:{'Acoples y accesorios':['Rígidos y flexibles (Style 005, 009N, 107, 109)','De reducción (Style 750)','Codos y tees Installation-Ready','Reducciones y tapas'],
+           'Válvulas FireLock':['Mariposa supervisada (765 / 766)','Compuerta OS&Y (771) y NRS (772)','Retención (717)','Tubería seca NXT 768N','Postes indicadores, test & drain']},
+    img:'victaulic-firelock', gal:[['victaulic-firelock','Válvulas, acoples y accesorios FireLock']], foot:'Listados UL / FM según modelo'},
+  'weifang-east': {name:'Weifang East', line:'fire-safety', also:'electric', orig:'China · Weifang East Steel Pipe', cat:'Tubería de acero', short:'Tubería de acero contra incendio y conduit eléctrico',
+    desc:'Tubería de acero para redes de rociadores y conduit eléctrico, del mismo fabricante.', certs:['UL Listed','FM Approved'],
+    lists:{'Contra incendio':['Acero ERW y sin costura','ASTM A795, SCH 40','Pintada en rojo','Extremos según proyecto'],
+           'Conduit eléctrico':['Rígido galvanizado RGS','Metálico EMT','Hasta 4"','Agua, gas y desagüe']},
+    img:'weifang-roja', gal:[['weifang-roja','Tubería roja para rociadores']], foot:'Certificados UL / FM por producto, a solicitud'},
+  'potter': {name:'Potter', line:'fire-safety', orig:'EE. UU. · Potter Electric Signal', cat:'Detección y alarma', short:'Paneles DACI, detectores de flujo y supervisores',
+    desc:'Paneles de alarma y supervisión de rociadores: cada evento del sistema, reportado al panel.', certs:['UL Listed','FM Approved'],
+    lists:{'Paneles':['Direccionable PFC-6800','Direccionable AFC-1000','Convencional PFC-4064','SignaLink inalámbrico para flujo y tamper'],
+           'Supervisión y notificación':['Detectores de flujo VSR','Supervisores de válvula PCVS','Interruptores de presión','Campanas, sirenas y estrobos']},
+    img:'potter-afc1000', gal:[['potter-afc1000','Panel direccionable AFC-1000']], foot:'Equipos para sistemas NFPA 72'},
+  'siemens': {name:'Siemens', line:'fire-safety', orig:'Alemania · Fire Safety', cat:'Detección y control', short:'Paneles, detectores y periféricos de incendio',
+    desc:'Paneles y detectores inteligentes, de un edificio a una red de plantas.', certs:['UL Listed','FM Approved'],
+    lists:{'Paneles':['Desigo Fire Safety y Cerberus PRO','Compactos FC2025 / FC2050','Modulares, en red','Monitoreo remoto'],
+           'Detección y periféricos':['Humo, temperatura y multicriterio','Tecnología ASA','Pulsadores manuales','Módulos de entrada y salida']},
+    img:'siemens-fc2025', gal:[['siemens-fc2025','Panel compacto FC2025']], foot:'Portafolio UL / ULC y EN según mercado'},
+  'f-500': {name:'F-500', line:'fire-safety', orig:'EE. UU. · Hazard Control Technologies', cat:'Agentes especiales', short:'Agente encapsulador y sistemas de extinción',
+    desc:'Agente sin flúor que encapsula el combustible: para incendios difíciles y baterías de litio.', certs:['UL Listed'],
+    lists:{'Agente F-500 EA':['Sin flúor y biodegradable','Clases A, B y D','Baterías de litio','Balde 5 gal · tambor 55 gal · tote 175 gal'],
+           'Sistemas y aplicaciones':['Proporcionamiento fijo 1 % y 3 %','Dosificadores para redes existentes','Unidades portátiles y móviles','Petroquímica, energía, BESS, reciclaje']},
+    img:'f500-familia', gal:[['f500-familia','Familia F-500 EA']], foot:'Agente según NFPA 18A'},
+  'siamec': {name:'Siamec', line:'electric', orig:'Perú · Metalmecánica', cat:'Canalización y soportería', short:'Bandejas, strut y sujeción · certificados UL / FM',
+    desc:'Bandejas y soportería fabricadas en Lima, del diseño y cálculo estructural al montaje.', certs:['UL Listed','FM Approved'],
+    lists:{'Canalización':['Bandejas portacables metálicas','Accesorios de bandeja','Fabricación a medida'],
+           'Soportería':['Rieles strut','Accesorios de sujeción','Postes metálicos','Tableros eléctricos']},
+    img:'siamec-taller', gal:[['siamec-taller','Taller de fabricación metalmecánica']], foot:'Productos certificados UL / FM'},
+  'cplast': {name:'Cplast', line:'electric', orig:'Conduit de PVC certificado UL', cat:'Canalización PVC', short:'Tubería conduit PVC SCH 40 y SCH 80',
+    desc:'Tubería y accesorios PVC para canalización empotrada, subterránea e industrial.', certs:['UL Listed'],
+    lists:{'Tubería':['SCH 40: empotrada, subterránea, interior','SCH 80: mayor resistencia al impacto','De ½" a 6", 10 ft con embone'],
+           'Accesorios':['Curvas de 90°','Uniones','Adaptadores macho y hembra','Conectores end bell']},
+    img:'cplast-curva', gal:[['cplast-curva','Curva conduit 90° SCH 40']], foot:'UL 651 · NEMA TC-2 / TC-3'},
+  'procoat': {name:'Procoat', line:'electric', orig:'Conduit revestido en PVC', cat:'Ambientes corrosivos', short:'Conduit y accesorios revestidos en PVC',
+    desc:'Conduit de acero con doble protección para plantas químicas, costa y minería.', certs:['UL Listed','ETL Listed'],
+    lists:{'Tubería':['RGS revestido: PVC 40 mil + uretano 2 mil','De ½" a 6", 10 ft','Curvas de 90°','Abrazaderas U-bolt y strut'],
+           'Accesorios':['Uniones universales Ex','Condulets Forma 7','Conectores hub y liquidtight','Bushings con tierra']},
+    img:'procoat-rgs', gal:[['procoat-rgs','Conduit RGS revestido en PVC']], foot:'UL / ETL según ítem'},
+  'cmetal': {name:'Cmetal', line:'electric', orig:'Cajas condulet', cat:'Conexión', short:'Cajas condulet en hierro galvanizado y aluminio',
+    desc:'Condulets de hierro maleable galvanizado y aluminio, con stock local.', certs:['UL Listed','NEMA 4X'],
+    lists:{'Cajas condulet':['Tipos C, LB, LL, LR, T, X','Forma 5 y Forma 7','De ½" a 4"'],
+           'Materiales y complementos':['Hierro maleable galvanizado en caliente','Aluminio fundido','Tapas y empaquetaduras de neopreno']},
+    img:'cmetal-condulet', gal:[['cmetal-condulet','Conduit body tipo T']], foot:'UL · NEMA 4X'},
+  'soldexel': {name:'Soldexel', line:'electric', orig:'Colombia · Equipos Ex', cat:'Áreas clasificadas', short:'Cajas y accesorios para áreas clasificadas',
+    desc:'Cajas, accesorios y equipos para zonas con gas, vapores o polvo combustible.', certs:['Clase I','NEMA 7'],
+    lists:{'Cajas, mando y potencia':['Cajas de paso GUA y GUB','A prueba de explosión NEMA 7','Intemperie NEMA 4','Botoneras, seccionadores y tableros NEMA 7'],
+           'Accesorios Ex y tierra':['Sellos cortafuego','Uniones universales y acoples flexibles','Codos, reducciones, tapones','Soldadura exotérmica, varillas y pararrayos']},
+    img:'soldexel-caja', gal:[['soldexel-caja','Caja a prueba de explosión NEMA 7']], foot:'Clase I · NEMA 7 · NEMA 4'},
+  'eaton': {name:'Eaton', line:'electric', orig:'EE. UU. · Crouse-Hinds', cat:'Áreas clasificadas', short:'Luminarias y tomacorrientes a prueba de explosión',
+    desc:'Iluminación y energía portátil a prueba de explosión para la industria de proceso.', certs:['UL Listed','CSA Certified'],
+    lists:{'Luminarias':['Champ (VMVL, MLLA)','Hazard-Gard EVM','Vaporgard'],
+           'Tomacorrientes y enchufes':['Arktite CPS / CPP','Ark-Gard ENR interbloqueado','BHR / BHP pin-and-sleeve']},
+    img:'eaton-tomacorriente', gal:[['eaton-tomacorriente','Tomacorriente interbloqueado Ark-Gard ENR']], foot:'Clase I Div. 1 y 2 · Zona 1 y 2'},
+  'cmp-products': {name:'CMP Products', line:'electric', orig:'Reino Unido · Cable glands', cat:'Prensaestopas', short:'Prensaestopas para cable armado y no armado',
+    desc:'Entradas de cable seguras para áreas peligrosas, onshore, offshore y minería.', certs:['ATEX','IECEx'],
+    lists:{'Cable armado y no armado':['E1FW: Ex d / Ex e','CWe y CW: SWA y AWA','T3CDS a prueba de diluvio','A2F para cable no armado'],
+           'Accesorios y materiales':['Adaptadores y reductores','Tapones y uniones','Respiraderos y drenajes','Latón, niquelado, inox 316L']},
+    img:'cmp-prensaestopa', gal:[['cmp-prensaestopa','Prensaestopa para cable armado']], foot:'ATEX · IECEx'},
+  'sw-valves': {name:'S&W Valves', line:'fluid-control', orig:'Corea del Sur · Desde 1997', cat:'Válvulas industriales', short:'Válvulas de mariposa, esféricas y de retención',
+    desc:'Válvulas de mariposa, esféricas y de retención, de servicio estándar a severo.', certs:['API 609 · 594 · 6D','ISO 9001'],
+    lists:{'Mariposa':['Concéntrica Monarch 250','Doble excéntrica Monarch 1414','Triple excéntrica Monarch 1732'],
+           'Esféricas y retención':['Flotantes Sfera F360','Trunnion Sfera T360 (API 6D)','Asiento metálico X360 / R360','Retención doble placa Gemini 180']},
+    img:'sw-mariposa', gal:[['sw-mariposa','Válvula de mariposa S&W'],['sw-monarch250','Monarch 250 · mariposa concéntrica'],['sw-sfera-t360','Sfera T360 · esférica trunnion']], foot:'API 609 · API 594 · API 6D · ISO 9001 · ISO 14001'},
+};
+const PACK = [
+  ['Detectar','Detectores, pulsadores y supervisión de flujo y válvulas.','Siemens · Potter'],
+  ['Controlar','Panel DACI y dispositivos de notificación.','Potter · Siemens'],
+  ['Extinguir','Rociadores y válvulas de diluvio, preacción y tubería seca.','Viking · HD Fire'],
+  ['Espuma','Concentrado, tanque bladder, monitores y agente F-500.','HD Fire · F-500'],
+  ['Conducir','Tubería, acoples ranurados y válvulas de red.','Weifang · Victaulic'],
+];
+const SUP = [
+  ['Tubería y accesorios',['Acero al carbono y aleaciones','HDPE, PVC y CPVC','Tees, codos, reducciones, niples','Barras, chapas y placas']],
+  ['Bridas y juntas',['WN, SO, ciega, roscada, SW','RTJ y de orificio','Juntas espiraladas y RTJ','Juntas de expansión']],
+  ['Automatización e instrumentación',['Actuadores y posicionadores','Solenoides y cajas de límites','Transmisores y manómetros','Caudalímetros y HART']],
+  ['Sistemas de vapor',['Trampas de vapor','Purgadores de aire','Intercambiadores de calor','Bombas de condensado']],
+];
+const STEPS = [['Requerimiento','Tu lista de materiales.'],['Compra','Directa al fabricante o vía red.'],['Calidad','Control y trazabilidad.'],['Logística','Consolidación en Miami.'],['Entrega','Seguimiento hasta obra.']];
+const NAV = [['fire-safety','Fire Safety'],['electric','Electric'],['fluid-control','Fluid Control'],['marcas','Marcas'],['nosotros','Cómo trabajamos']];
+
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img = (n, alt, extra='') => `<img src="img/${n}.webp" alt="${esc(alt)}" loading="lazy" decoding="async" ${extra}>`;
+const imgR = (n, alt, sizes, extra='') => `<img src="img/${n}-1200.webp" srcset="img/${n}-600.webp 600w, img/${n}-1200.webp 1200w" sizes="${sizes}" alt="${esc(alt)}" loading="lazy" decoding="async" ${extra}>`;
+
+$('#nav').innerHTML = NAV.map(([h,t]) => `<a href="#${h}" data-r="${h}">${t}</a>`).join('');
+$('#drawer').innerHTML = NAV.map(([h,t]) => `<a href="#${h}">${t}</a>`).join('') + '<a class="btn btn-g" href="#cotizar">Enviar lista de materiales</a>';
+
+const lineCard = id => { const L = LINES[id];
+  return `<a class="lcard" href="#${id}"><div class="lhead" style="background:${L.color};${L.dark?'color:#1B2430':''}"><span class="n">${L.n}</span><h3 style="font-size:28px">${L.name}</h3></div>
+  <div class="lbody"><p>${L.desc}</p><p class="brands">${L.brands.map(b=>B[b].name).join(' · ')}</p><span class="go">Ver la línea →</span></div></a>`; };
+
+const brandCard = id => { const b = B[id];
+  return `<a class="bcard" href="#marca-${id}"><div class="im">${img(b.img, b.name+': '+b.short)}</div><div class="tx"><span class="tag">${esc(b.cat)}</span><h3>${esc(b.name)}</h3><p class="muted" style="font-size:15px">${esc(b.short)}</p></div></a>`; };
+
+const ctaBand = (ctx='') => `<section class="cta"><div class="wrap">
+  <h2>Envíanos tu lista de materiales <span>y te devolvemos una</span> <em>mejor propuesta.</em></h2>
+  <div class="contact"><a class="btn btn-g" href="#cotizar${ctx}" style="justify-self:start">Enviar lista de materiales</a>
+  <span>O escríbenos a</span><b>info@groupRL.com</b><span>+1 (786) 224-4007 · Miami, FL</span></div></div></section>`;
+
+const views = {
+  inicio: () => `
+  <section class="hero"><div class="wrap">
+    <div class="hgrid">
+      <div>
+        <h1>Suministro de materiales para EE. UU., <em>el Caribe y LATAM</em></h1>
+        <p class="lede">Todo lo que necesitas, en un solo lugar. Negociamos con fabricantes locales e internacionales, optimizamos plazos y formas de entrega y mejoramos las propuestas vigentes para tus paradas de planta, ampliaciones y mantenimiento.</p>
+        <div class="hacts"><a class="btn btn-g" href="#cotizar">Enviar lista de materiales</a><a class="btn btn-o" href="#lineas">Ver líneas de producto</a></div>
+        <div class="chips">${Object.entries(LINES).map(([id,L])=>`<a class="chip" href="#${id}"><span class="dot" style="background:${L.color}"></span>${L.name}</a>`).join('')}</div>
+      </div>
+      <figure class="hfig">${imgR('hero-refineria','Vista aérea de una refinería con torres, tanques y racks de cañerías','(max-width:960px) 100vw, 50vw','fetchpriority="high" loading="eager"')}<figcaption>Foto: Tom Fisk · Pexels</figcaption></figure>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>+10<small>años</small></b><span>de soluciones globales de abastecimiento</span></div>
+      <div class="stat"><b>ISO<small>9001</small></b><span>procesos estandarizados en la calidad de los productos</span></div>
+      <div class="stat"><b>3<small>líneas</small></b><span>Fire Safety, Electric y Fluid Control</span></div>
+      <div class="stat"><b>15<small>marcas</small></b><span>y otras a pedido del proyecto</span></div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="lineas"><div class="wrap">
+    <div class="shead"><h2>Distribuimos marcas reconocidas para cada línea de producto</h2><p>Elige la línea de tu proyecto y encuentra las marcas, los productos y las certificaciones que pide tu especificación.</p></div>
+    <div class="lines">${Object.keys(LINES).map(lineCard).join('')}</div>
+  </div></section>
+
+  <section class="sec sec-soft"><div class="wrap split">
+    <div><span class="tag">Fire Safety · Arma tu paquete</span><h2 style="margin-top:10px">Todo el paquete contra incendio en una sola orden de compra</h2>
+      <p class="muted" style="font-size:17px;margin-top:14px">Detectar, controlar, extinguir, espuma y conducir: una sola compra con marcas listadas UL y FM para cada etapa del sistema.</p>
+      <a class="btn btn-g" href="#paquete" style="margin-top:24px">Ver el paquete</a></div>
+    <div class="pk" style="grid-template-columns:repeat(3,minmax(0,1fr))">${PACK.slice(0,3).map((p,i)=>`<div class="pkc">${img('paquete-'+(i+1),p[0])}<b>${p[0]}</b><span class="mk">${p[2]}</span></div>`).join('')}</div>
+  </div></section>
+
+  <section class="sec" id="como"><div class="wrap split">
+    <figure class="photo" style="aspect-ratio:4/3.2">${imgR('puerto','Buque portacontenedores amarrado junto a grúas de muelle en un puerto','(max-width:960px) 100vw, 50vw')}<figcaption>Foto: Tom Fisk · Pexels</figcaption></figure>
+    <div><h2>Especialistas en gestión de compras de productos industriales</h2>
+      <p class="muted" style="font-size:17px;margin-top:14px">Consolidamos en Miami y seguimos cada pedido hasta la obra.</p>
+      <div class="steps" style="grid-template-columns:minmax(0,1fr);margin-top:22px">${STEPS.map(s=>`<div class="step" style="padding:12px 0"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div>
+  </div></section>
+
+  <section class="sec sec-soft" id="marcas-home"><div class="wrap">
+    <div class="shead"><h2>Marcas que comercializamos</h2><p>Si necesitas una marca que no está aquí, la conseguimos con nuestra red de fabricantes.</p></div>
+    ${brandGrid()}
+  </div></section>
+  ${ctaBand()}`,
+
+  marcas: () => `<section class="sec"><div class="wrap">
+    <p class="crumbs"><a href="#inicio">Inicio</a> / Marcas</p>
+    <div class="shead"><h1>Marcas que comercializamos</h1><p>Agrupadas por línea. También comercializamos Emerson, Fisher, Swagelok, Circor, Westlock y otras marcas a pedido del proyecto.</p></div>
+    ${Object.entries(LINES).map(([id,L])=>`<h2 style="font-size:24px;margin:34px 0 14px"><span class="dot" style="background:${L.color};width:12px;height:12px"></span>${L.name}</h2><div class="bcards">${L.brands.map(brandCard).join('')}</div>`).join('')}
+  </div></section>${ctaBand()}`,
+
+  paquete: () => { const L = LINES['fire-safety']; return `
+  <section class="lband" style="background:${L.color}"><div class="wrap"><div>
+    <p class="crumbs"><a href="#inicio">Inicio</a> / <a href="#fire-safety">Fire Safety</a> / Arma tu paquete</p>
+    <h1>Todo el paquete contra incendio en una sola orden de compra</h1>
+    <p>Del detector al acople: elige las etapas que necesita tu proyecto y te cotizamos el conjunto con marcas listadas.</p></div></div></section>
+  <section class="sec"><div class="wrap">
+    <div class="pk">${PACK.map((p,i)=>`<div class="pkc">${img('paquete-'+(i+1),p[0])}<b>${p[0]}</b><span class="muted" style="font-size:14px">${p[1]}</span><span class="mk">${p[2]}</span></div>`).join('')}</div>
+    <div style="margin-top:28px"><a class="btn btn-g" href="#cotizar-paquete">Cotizar el paquete completo</a></div>
+  </div></section>${ctaBand('-paquete')}`; },
+
+  suministro: () => { const L = LINES['fluid-control']; return `
+  <section class="lband" style="background:${L.color}"><div class="wrap"><div>
+    <p class="crumbs"><a href="#inicio">Inicio</a> / <a href="#fluid-control">Fluid Control</a> / Suministro integral</p>
+    <h1>Todo lo demás para tu parada de planta</h1><p>Con nuestra red de fabricantes: tubería, bridas, automatización y vapor en la misma propuesta.</p></div></div></section>
+  <section class="sec"><div class="wrap"><div class="sup">${SUP.map(s=>`<div class="supc"><h3>${s[0]}</h3><ul>${s[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+  <p class="note">Marcas comercializadas: Emerson · Fisher · Swagelok · Circor · Westlock</p></div></section>${ctaBand('-fluid-control')}`; },
+
+  nosotros: () => `
+  <section class="sec"><div class="wrap split">
+    <div><p class="crumbs"><a href="#inicio">Inicio</a> / Cómo trabajamos</p><h1>Especialistas en gestión de compras de productos industriales</h1>
+      <p class="muted" style="font-size:18px;margin-top:16px">Negociamos con fabricantes locales e internacionales, optimizamos plazos y formas de entrega y mejoramos las propuestas vigentes para generar ahorro, en paradas de planta, ampliaciones y mantenimiento.</p></div>
+    <figure class="photo" style="aspect-ratio:16/10">${imgR('almacen','Autoelevador moviendo pallets en un almacén','(max-width:960px) 100vw, 50vw')}<figcaption>Foto: Léster Lau · Pexels</figcaption></figure>
+  </div></section>
+  <section class="sec sec-soft"><div class="wrap"><h2>Cómo trabajamos</h2><div class="steps" style="margin-top:26px">${STEPS.map(s=>`<div class="step"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div></section>
+  <section class="sec"><div class="wrap split">
+    <figure class="photo" style="aspect-ratio:4/3.2">${imgR('puerto','Buque portacontenedores amarrado junto a grúas de muelle en un puerto','(max-width:960px) 100vw, 50vw')}<figcaption>Foto: Tom Fisk · Pexels</figcaption></figure>
+    <div><h2>Oficina y almacén en Miami</h2><p class="muted" style="font-size:17px;margin-top:14px">13250 NW 25th St, Suite 102 · Miami, FL 33182 · EE. UU.</p>
+    <div class="stats" style="border-color:var(--line);margin-top:22px;grid-template-columns:repeat(2,minmax(0,1fr))"><div class="stat"><b>+10<small>años</small></b><span class="muted">de soluciones globales de abastecimiento</span></div><div class="stat"><b>ISO<small>9001</small></b><span class="muted">procesos estandarizados en la calidad</span></div></div></div>
+  </div></section>${ctaBand()}`,
+};
+function brandGrid(){ return `<div class="bgrid">${Object.entries(B).map(([id,b])=>`<a class="bitem" href="#marca-${id}"><span class="dot" style="background:${LINES[b.line].color}"></span>${esc(b.name)}</a>`).join('')}</div>`; }
+
+function lineView(id){ const L = LINES[id]; const fg = L.dark ? 'color:#1B2430' : '';
+  let extra = '';
+  if (id==='fire-safety') extra = `<section class="sec sec-soft"><div class="wrap"><div class="shead"><h2>Arma tu paquete contra incendio</h2><p>Todo el sistema en una sola orden de compra.</p></div><div class="pk">${PACK.map((p,i)=>`<div class="pkc">${img('paquete-'+(i+1),p[0])}<b>${p[0]}</b><span class="mk">${p[2]}</span></div>`).join('')}</div><a class="btn btn-g" href="#paquete" style="margin-top:24px">Ver el paquete</a></div></section>`;
+  if (id==='fluid-control') extra = `<section class="sec sec-soft"><div class="wrap"><div class="shead"><h2>Suministro integral</h2><p>Todo lo demás para tu parada de planta, con nuestra red de fabricantes.</p></div><div class="sup">${SUP.map(s=>`<div class="supc" style="background:#fff"><h3>${s[0]}</h3><ul>${s[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div><p class="note">También: Emerson · Fisher · Swagelok · Circor · Westlock y otras marcas a pedido del proyecto.</p></div></section>`;
+  return `<section class="lband" style="background:${L.color};${fg}"><div class="wrap"><div>
+    <p class="crumbs"><a href="#inicio">Inicio</a> / Líneas / ${L.name}</p><h1>${L.name}</h1><p>${L.desc}</p>
+    <div class="hacts"><a class="btn ${L.dark?'btn-g':'btn-w'}" href="#cotizar-${id}">Cotizar ${L.name}</a></div></div><span class="n" aria-hidden="true">${L.n}</span></div></section>
+  <section class="sec"><div class="wrap"><div class="shead"><h2>Marcas principales</h2><p>Gama referencial: modelos y certificaciones se confirman en la cotización.</p></div><div class="bcards">${L.brands.map(brandCard).join('')}</div></div></section>
+  ${extra}${ctaBand('-'+id)}`; }
+
+function brandView(id){ const b = B[id]; if(!b) return null; const L = LINES[b.line];
+  return `<section><div class="wrap">
+    <div class="bhero">
+      <div><p class="crumbs" style="color:var(--ink2)"><a href="#inicio">Inicio</a> / <a href="#${b.line}">${L.name}</a> / ${esc(b.name)}</p>
+        <span class="chip" style="background:${L.soft};color:var(--ink)"><span class="dot" style="background:${L.color}"></span>${esc(b.cat)}</span>
+        <h1 class="bname" style="margin-top:14px">${esc(b.name)}</h1><p class="orig">${esc(b.orig)}</p>
+        <p style="font-size:19px;margin-top:18px">${esc(b.desc)}</p>
+        <div class="badges">${b.certs.map(c=>`<span class="badge"><i>✓</i>${esc(c)}</span>`).join('')}</div>
+        <div class="lists">${Object.entries(b.lists).map(([h,xs])=>`<div><h4 style="color:${L.color}">${esc(h)}</h4><ul>${xs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
+        <div class="hacts"><a class="btn btn-g" href="#cotizar-marca-${id}">Cotizar ${esc(b.name)}</a><a class="btn btn-o" href="#${b.line}">Otras marcas de ${L.name}</a></div>
+        <p class="note">${esc(b.foot)} · Gama referencial: se confirma en la cotización.</p>
+      </div>
+      <div class="gal" style="${b.gal.length===1?'grid-template-columns:minmax(0,1fr)':''}">${b.gal.map(([n,c])=>`<figure>${img(n,c)}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
+    </div></div></section>${ctaBand('-marca-'+id)}`; }
+
+// --- Formulario ---
+const quoteView = ctx => `<section><div class="wrap qgrid">
+  <div><p class="crumbs" style="color:var(--ink2)"><a href="#inicio">Inicio</a> / Enviar lista de materiales</p>
+    <h1>Con estos datos te respondemos más rápido</h1>
+    <p class="muted" style="font-size:17px;margin-top:14px">Una lista completa evita idas y vueltas y nos permite comparar fabricantes con la misma especificación.</p>
+    <div class="tips">${[['Lista de materiales','Ítem, descripción, diámetro o medida y cantidad.'],['Marca o equivalente','Indica si la marca es obligatoria o aceptas alternativas.'],['Norma y certificación','UL, FM, ATEX/IECEx, NEMA, API, ASTM, según el proyecto.'],['Condiciones del servicio','Fluido, presión, temperatura o clasificación de área.'],['Destino y plazo','Lugar de entrega, fecha requerida e Incoterm preferido.'],['Planos o fichas','Si los tienes, adjúntalos: aceleran la validación técnica.']].map((t,i)=>`<div><i>${i+1}</i><p><b>${t[0]}</b><span>${t[1]}</span></p></div>`).join('')}</div>
+    <p class="muted" style="margin-top:22px;font-size:15px">¿Prefieres el correo? <b style="color:var(--ink)">info@groupRL.com</b> · +1 (786) 224-4007</p></div>
+  <div id="qbox">
+  <form id="qform" novalidate>
+    <div class="ctx" id="ctx" hidden><span>Consulta sobre <b id="ctxn"></b></span><button type="button" id="ctxx">Quitar</button></div>
+    <div class="fg">
+      <div class="f"><label for="q-nombre">Nombre y apellido</label><input type="text" id="q-nombre" autocomplete="name"><p class="err" id="e-nombre"></p></div>
+      <div class="f"><label for="q-empresa">Empresa</label><input type="text" id="q-empresa" autocomplete="organization"><p class="err" id="e-empresa"></p></div>
+      <div class="f"><label for="q-mail">Correo</label><input type="email" id="q-mail" autocomplete="email"><p class="err" id="e-mail"></p></div>
+      <div class="f"><label for="q-tel">Teléfono <span class="op">(opcional)</span></label><input type="tel" id="q-tel" autocomplete="tel"></div>
+      <div class="f"><label for="q-pais">País de entrega</label><input type="text" id="q-pais" autocomplete="country-name"><p class="err" id="e-pais"></p></div>
+      <div class="f"><label for="q-linea">Línea <span class="op">(opcional)</span></label><select id="q-linea"><option value="">Varias o no sé</option>${Object.values(LINES).map(L=>`<option>${L.name}</option>`).join('')}</select></div>
+      <div class="f full"><label for="q-lista">Lista de materiales</label><textarea id="q-lista" placeholder="Pega tu lista o descríbela: ítem, descripción, medida y cantidad."></textarea><p class="err" id="e-lista"></p></div>
+      <fieldset class="f full"><legend>Marca</legend><div class="opts"><label><input type="radio" name="marca" id="q-m1" value="Obligatoria"> La marca es obligatoria</label><label><input type="radio" name="marca" id="q-m2" value="Acepta alternativas" checked> Acepto alternativas equivalentes</label></div></fieldset>
+      <fieldset class="f full"><legend>Normas y certificaciones <span class="op">(opcional)</span></legend><div class="opts">${['UL','FM','ATEX/IECEx','NEMA','API','ASTM'].map((n,i)=>`<label><input type="checkbox" id="q-n${i}" value="${n}"> ${n}</label>`).join('')}</div></fieldset>
+      <div class="f full"><label for="q-serv">Condiciones del servicio <span class="op">(opcional)</span></label><input type="text" id="q-serv" placeholder="Fluido, presión, temperatura o clasificación de área"></div>
+      <div class="f"><label for="q-dest">Lugar de entrega <span class="op">(opcional)</span></label><input type="text" id="q-dest"></div>
+      <div class="f"><label for="q-inc">Incoterm preferido <span class="op">(opcional)</span></label><select id="q-inc"><option value="">Sin preferencia</option>${['EXW','FCA','FOB','CIF','DAP','DDP'].map(x=>`<option>${x}</option>`).join('')}</select></div>
+      <div class="f"><label for="q-fecha">Fecha requerida <span class="op">(opcional)</span></label><input type="date" id="q-fecha"></div>
+      <div class="f full"><span style="font-weight:600;font-size:15px" id="l-adj">Planos, fichas o lista en archivo <span class="op">(opcional, hasta 20 MB)</span></span>
+        <div class="drop" id="drop"><label class="btn btn-o" for="q-adj" style="justify-self:start;color:var(--ink)">Elegir archivos</label><span class="muted" style="font-size:14px">PDF, Excel, Word o imagen. También puedes arrastrarlos aquí.</span>
+        <input type="file" id="q-adj" multiple accept=".pdf,.xls,.xlsx,.csv,.doc,.docx,.png,.jpg,.jpeg,.dwg" aria-labelledby="l-adj" style="position:absolute;width:1px;height:1px;opacity:0"><ul class="files" id="flist"></ul></div><p class="err" id="e-adj"></p></div>
+      <div class="f full"><label class="check" for="q-priv"><input type="checkbox" id="q-priv"> <span>Acepto que Raising Logistics LLC use estos datos para responder mi solicitud, según su política de privacidad.</span></label><p class="err" id="e-priv"></p></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center"><button class="btn btn-g" type="submit">Enviar lista de materiales</button><span class="demo">Prototipo: no se envía ningún dato.</span></div>
+  </form></div></div></section>`;
+
+const HOT = window.claude?.hot; let saved = {}, restore = {};
+HOT?.snapshot?.(() => ({saved}));
+function bindForm(ctx){
+  const f = $('#qform'); if(!f) return;
+  const fields = () => [...f.querySelectorAll('input[type=text],input[type=email],input[type=tel],input[type=date],textarea,select')];
+  fields().forEach(e => { if (restore[e.id] !== undefined) e.value = restore[e.id]; });
+  restore = {};
+  f.addEventListener('input', () => { saved = Object.fromEntries(fields().map(e => [e.id, e.value])); });
+  const ctxBox = $('#ctx');
+  if (ctx){ ctxBox.hidden = false; $('#ctxn').textContent = ctx; }
+  $('#ctxx').onclick = () => { ctxBox.hidden = true; ctx = ''; };
+  let files = [];
+  const drawFiles = () => { $('#flist').innerHTML = files.map((x,i)=>`<li><span>${esc(x.name)} · ${Math.max(1,Math.round(x.size/1024))} KB</span><button type="button" data-i="${i}">Quitar</button></li>`).join(''); };
+  const add = list => { $('#e-adj').textContent=''; for (const x of list){ if (x.size > 20*1024*1024){ $('#e-adj').textContent = `«${x.name}» pesa más de 20 MB.`; continue; } files.push(x);} drawFiles(); };
+  $('#q-adj').onchange = e => { add(e.target.files); e.target.value=''; };
+  $('#flist').onclick = e => { const i = e.target.dataset.i; if (i!==undefined){ files.splice(+i,1); drawFiles(); } };
+  const drop = $('#drop');
+  ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on');}));
+  ['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('on');}));
+  drop.addEventListener('drop', e => add(e.dataTransfer.files));
+  const rules = {nombre:v=>v.trim().length<2&&'Escribe tu nombre.', empresa:v=>v.trim().length<2&&'Escribe tu empresa.',
+    mail:v=>!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())&&'Revisa el correo (ej. nombre@empresa.com).', pais:v=>v.trim().length<2&&'Indica el país de entrega.',
+    lista:v=>(v.trim().length<10&&!files.length)&&'Pega tu lista o adjunta el archivo.'};
+  f.onsubmit = e => { e.preventDefault(); let first=null;
+    for (const [k,fn] of Object.entries(rules)){ const el=$('#q-'+k); const m=fn(el.value)||''; $('#e-'+k).textContent=m; el.setAttribute('aria-invalid', m?'true':'false'); if(m&&!first) first=el; }
+    const p=$('#q-priv'); $('#e-priv').textContent = p.checked?'':'Necesitamos tu aceptación para responderte.'; if(!p.checked&&!first) first=p;
+    if (first){ first.focus(); return; }
+    const norms=[...f.querySelectorAll('[id^=q-n]:checked')].map(x=>x.value).join(', ')||'—';
+    const rows=[['Nombre',$('#q-nombre').value],['Empresa',$('#q-empresa').value],['Correo',$('#q-mail').value],['Consulta sobre',ctx||$('#q-linea').value||'General'],['Marca',f.querySelector('[name=marca]:checked').value],['Normas',norms],['Adjuntos',files.length?files.map(x=>x.name).join(', '):'Sin adjuntos']];
+    $('#qbox').innerHTML = `<div class="done" role="status" tabindex="-1" id="done"><h2 style="font-size:28px">Solicitud de demostración validada. No se enviaron datos.</h2><p>En la web real, la lista llega al equipo comercial con sus adjuntos y el cliente recibe una confirmación por correo.</p><dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl><a class="btn btn-g" href="#cotizar" style="justify-self:start">Cargar otra lista</a></div>`;
+    $('#done').focus(); };
+}
+
+// --- Rutas ---
+function route(){
+  const h = (location.hash||'#inicio').slice(1) || 'inicio';
+  let html, ctx = '';
+  if (h.startsWith('cotizar')){
+    const k = h.replace(/^cotizar-?/,'');
+    if (k.startsWith('marca-')) ctx = B[k.slice(6)]?.name || '';
+    else if (k==='paquete') ctx = 'Paquete contra incendio';
+    else if (LINES[k]) ctx = LINES[k].name;
+    html = quoteView(ctx);
+  } else if (h.startsWith('marca-')) html = brandView(h.slice(6));
+  else if (LINES[h]) html = lineView(h);
+  else if (views[h]) html = views[h]();
+  if (!html){ html = views.inicio(); }
+  app.innerHTML = html;
+  document.querySelectorAll('nav.main a').forEach(a => a.toggleAttribute('aria-current', h===a.dataset.r || (h.startsWith('marca-') && a.dataset.r==='marcas') || (LINES[a.dataset.r] && (B[h.slice(6)]?.line===a.dataset.r))));
+  if (h.startsWith('cotizar')){ bindForm(ctx); if (ctx){ const ln = Object.values(LINES).find(L=>ctx===L.name || (B[h.replace('cotizar-marca-','')]?.line && LINES[B[h.replace('cotizar-marca-','')].line]===L)); if (ln) $('#q-linea').value = ln.name; } }
+  if (h==='lineas'){ app.innerHTML = views.inicio(); document.getElementById('lineas').scrollIntoView(); }
+  else window.scrollTo(0,0);
+  document.getElementById('hdr').classList.remove('open'); $('#mbtn').setAttribute('aria-expanded','false');
+}
+addEventListener('hashchange', () => { saved = {}; route(); });
+$('#mbtn').onclick = () => { const o = document.getElementById('hdr').classList.toggle('open'); $('#mbtn').setAttribute('aria-expanded', String(o)); };
+addEventListener('keydown', e => { if (e.key==='Escape' && document.getElementById('hdr').classList.contains('open')){ document.getElementById('hdr').classList.remove('open'); $('#mbtn').setAttribute('aria-expanded','false'); $('#mbtn').focus(); } });
+if (HOT?.ready) HOT.ready(d => { restore = d?.saved || {}; route(); }); else route();
+}
+</script>
+</body>
+</html>
