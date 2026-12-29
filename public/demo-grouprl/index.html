@@ -56,7 +56,7 @@ nav.main a:hover::after,nav.main a[aria-current]::after{transform:scaleX(1)}
 .mbtn{display:none;width:46px;height:46px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
 .drawer{display:none;border-top:1px solid var(--line);padding:8px 0 16px}
 .drawer a{display:block;padding:12px 0;text-decoration:none;font-weight:600;font-size:18px;border-bottom:1px solid var(--line)}
-.drawer .btn{margin-top:14px;width:100%}
+.drawer .btn{margin-top:14px;width:100%;display:flex;justify-content:center;padding:15px 20px;border-bottom:0;font-size:17px}
 .open .drawer{display:block}
 #wipe{position:fixed;inset:0;z-index:60;pointer-events:none;transform:scaleX(0);background:var(--navy)}
 
@@ -158,8 +158,8 @@ nav.main a:hover::after,nav.main a[aria-current]::after{transform:scaleX(1)}
 #jbox{width:60px;height:40px}
 .jline{stroke:#2E3E51;stroke-width:3;fill:none}
 .jfill{stroke:var(--green-l);stroke-width:3;fill:none}
-.jnode{fill:var(--navy);stroke:#40536B;stroke-width:3;transition:fill .3s,stroke .3s}
-.jnode.on{fill:var(--green-l);stroke:var(--green-l)}
+.jnode{position:absolute;top:calc(70 / 120 * 100%);width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;box-sizing:border-box;background:var(--navy);border:3px solid #40536B;transition:background .3s,border-color .3s}
+.jnode.on{background:var(--green-l);border-color:var(--green-l)}
 .jsteps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .jstep{opacity:.38;transition:opacity .35s,transform .35s var(--ease);transform:translateY(6px)}
 .jstep.on{opacity:1;transform:none}
@@ -646,8 +646,8 @@ const journey = () => `<section class="journey ${motion()?'scroll':''}" id="reco
   <h2 id="jh" style="margin-top:14px;max-width:16em">De la fábrica a tu obra, con un solo interlocutor</h2>
   <div class="jtrack" aria-hidden="true"><svg viewBox="0 0 1000 120" preserveAspectRatio="none">
     <line class="jline" x1="20" y1="70" x2="980" y2="70"/><line class="jfill" id="jfill" x1="20" y1="70" x2="980" y2="70" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
-    ${STEPS.map((s,i)=>`<circle class="jnode" data-i="${i}" cx="${20+i*240}" cy="70" r="9"/>`).join('')}
   </svg>
+  ${STEPS.map((s,i)=>`<span class="jnode" data-i="${i}" style="left:${(20+i*240)/10}%"></span>`).join('')}
   <svg id="jbox" class="jbox" viewBox="0 0 60 40" width="60" height="40" style="position:absolute;top:22px;left:0;transform:translateX(-10px)"><rect x="2" y="6" width="56" height="28" rx="3" fill="#259A47"/><path d="M12 10v20M22 10v20M32 10v20M42 10v20" stroke="#1D7C39" stroke-width="3"/><text x="30" y="25" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="#fff" font-weight="500">RL</text></svg></div>
   <ol class="jsteps" style="list-style:none;margin:0;padding:0">${STEPS.map((s,i)=>`<li class="jstep" data-i="${i}"><span class="k">0${i+1}</span><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ol>
 </div><span class="jcred">Foto: Kelly · Pexels</span></div></section>`;
