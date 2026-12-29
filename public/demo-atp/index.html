@@ -187,6 +187,10 @@ p { margin: 0; }
 @media (max-width: 1100px) { .sf { grid-template-columns: minmax(0, 1fr); } }
 .line::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--lc); z-index: 1; }
 .line-fams { font-size: .8125rem; color: var(--ink-2); font-family: var(--mono); letter-spacing: .01em; }
+.idx-more { justify-self: start; color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
+.line-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.line-acts .linkbtn { background: none; border: 0; padding: 0; min-height: 40px; color: var(--accent); font: 600 .9375rem var(--font); text-decoration: underline; cursor: pointer; }
+.svc-more { margin: 28px 0 0; }
 .idx-foot { grid-column: 1; padding: 24px 4px 0; color: var(--ink-2); }
 .idx-foot a { color: var(--accent); font-weight: 600; }
 
@@ -203,7 +207,7 @@ p { margin: 0; }
 .line-when { font-weight: 600; font-size: 1.0625rem; line-height: 1.35; }
 .line-desc { color: var(--ink-2); font-size: .9375rem; }
 .line[data-selected="true"] { background: var(--paper); box-shadow: inset 0 4px 0 var(--lc, var(--accent)); }
-.line .btn { justify-self: start; }
+.line .btn, .line-acts { justify-self: start; }
 
 /* ---------- Industrias ---------- */
 .industries { background: var(--graphite); color: var(--ivory); position: relative; isolation: isolate; overflow: hidden; }
@@ -402,7 +406,7 @@ p { margin: 0; }
       <div class="mega-intro">
         <span class="eyebrow">Productos</span>
         <p>Familias del catálogo de ATP para conducción y control de fluidos industriales.</p>
-        <a class="btn btn-ghost btn-sm" href="#explorador" data-close-mega>Ir al explorador <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost btn-sm" href="productos/" data-close-mega>Ver todas las familias <span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <ul class="mega-list" id="mega-list"></ul>
     </div>
@@ -482,6 +486,7 @@ p { margin: 0; }
             <p class="idx-lines">15 subfamilias · ATP Critical · ATP Exact</p>
             <ul class="sf"><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Esféricas flotantes y trunnion</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Mariposa concéntrica, doble y triple excéntrica</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Compuerta (esclusa)</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Globo y aguja</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Tapón (plug)</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Retención (disco, clapeta, doble placa, pistón)</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Seguridad y alivio (PSV/PRV)</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Reguladoras autooperadas y de recirculación automática</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Diafragma y pinch</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Guillotina (knife gate)</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Revestidas PFA/PTFE</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Toma de muestra</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Válvulas automatizadas (conjunto armado)</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Válvulas de control modulantes</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Solenoides y válvulas on-off</span><span class="sf-line">Exact</span></li></ul>
             <p class="idx-route">/productos/valvulas · código VAL</p>
+            <a class="idx-more" href="productos/valvulas/">Ver la familia completa <span aria-hidden="true">→</span></a>
             <button class="btn btn-primary btn-sm" data-consult="Válvulas industriales">Consultar por esta familia</button>
           </div>
         </div>
@@ -496,6 +501,7 @@ p { margin: 0; }
             <p class="idx-lines">6 subfamilias · ATP Critical · ATP Exact</p>
             <ul class="sf"><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Actuadores neumáticos y a diafragma</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Actuadores eléctricos</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Actuadores hidráulicos y electrohidráulicos</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Cajas de finales de carrera</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Accesorios neumáticos (filtros reguladores, boosters, lock-up)</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Posicionadores</span><span class="sf-line">Exact</span></li></ul>
             <p class="idx-route">/productos/automatizacion · código ACT</p>
+            <a class="idx-more" href="productos/automatizacion/">Ver la familia completa <span aria-hidden="true">→</span></a>
             <button class="btn btn-primary btn-sm" data-consult="Automatización de válvulas">Consultar por esta familia</button>
           </div>
         </div>
@@ -510,6 +516,7 @@ p { margin: 0; }
             <p class="idx-lines">14 subfamilias · ATP Exact</p>
             <ul class="sf"><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Caudalímetros</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Rotámetros, área variable y turbina</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Transmisores y presostatos</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Manómetros y sellos</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Nivel continuo (radar, ultrasónico, hidrostático)</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Interruptores de nivel</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Temperatura (RTD, termocuplas, termovainas)</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Termómetros y termostatos</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Densímetros</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Analítica de líquidos y gases</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Indicadores y registradores</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Vibración y protección de maquinaria</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Calibradores y comunicadores HART</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Manifolds y válvulas de instrumentación</span><span class="sf-line">Exact</span></li></ul>
             <p class="idx-route">/productos/instrumentacion · código INS</p>
+            <a class="idx-more" href="productos/instrumentacion/">Ver la familia completa <span aria-hidden="true">→</span></a>
             <button class="btn btn-primary btn-sm" data-consult="Instrumentación y medición">Consultar por esta familia</button>
           </div>
         </div>
@@ -524,6 +531,7 @@ p { margin: 0; }
             <p class="idx-lines">10 subfamilias · ATP Critical · ATP Exact</p>
             <ul class="sf"><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Caños y tubos con y sin costura (carbono, aleados, inoxidable, OCTG)</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Tubos para intercambiadores y calderas (U-bends, aletados)</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Bridas</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Accesorios soldables</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Accesorios roscados, cuplas, niples, bujes</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Juntas de brida (espiraladas, RTJ), espárragos y bulonería</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Juntas de expansión</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Filtros Y, canasto y mirillas</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Barras, chapas, placas y cabezales</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Tubing y conectores de doble virola</span><span class="sf-line">Exact</span></li></ul>
             <p class="idx-route">/productos/canerias · código PIP</p>
+            <a class="idx-more" href="productos/canerias/">Ver la familia completa <span aria-hidden="true">→</span></a>
             <button class="btn btn-primary btn-sm" data-consult="Cañerías, bridas y accesorios">Consultar por esta familia</button>
           </div>
         </div>
@@ -538,6 +546,7 @@ p { margin: 0; }
             <p class="idx-lines">4 subfamilias · ATP Critical</p>
             <ul class="sf"><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Trampas de vapor</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Separadores, purgadores de aire y rompedores de vacío</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Bombas de condensado</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Silenciadores</span><span class="sf-line">Critical</span></li></ul>
             <p class="idx-route">/productos/vapor · código VAP</p>
+            <a class="idx-more" href="productos/vapor/">Ver la familia completa <span aria-hidden="true">→</span></a>
             <button class="btn btn-primary btn-sm" data-consult="Sistemas de vapor">Consultar por esta familia</button>
           </div>
         </div>
@@ -552,6 +561,7 @@ p { margin: 0; }
             <p class="idx-lines">3 subfamilias · ATP Critical</p>
             <ul class="sf"><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Intercambiadores de tubos y carcasa</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Intercambiadores de placas</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Aeroenfriadores (air coolers)</span><span class="sf-line">Critical</span></li></ul>
             <p class="idx-route">/productos/intercambiadores · código EQU</p>
+            <a class="idx-more" href="productos/intercambiadores/">Ver la familia completa <span aria-hidden="true">→</span></a>
             <button class="btn btn-primary btn-sm" data-consult="Intercambiadores de calor">Consultar por esta familia</button>
           </div>
         </div>
@@ -566,6 +576,7 @@ p { margin: 0; }
             <p class="idx-lines">2 subfamilias · ATP Critical</p>
             <ul class="sf"><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Centrífugas, doble diafragma y peristálticas</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Dosificadoras</span><span class="sf-line">Critical</span></li></ul>
             <p class="idx-route">/productos/bombas · código BOM</p>
+            <a class="idx-more" href="productos/bombas/">Ver la familia completa <span aria-hidden="true">→</span></a>
             <button class="btn btn-primary btn-sm" data-consult="Bombas">Consultar por esta familia</button>
           </div>
         </div>
@@ -580,6 +591,7 @@ p { margin: 0; }
             <p class="idx-lines">10 subfamilias · ATP Purity</p>
             <ul class="sf"><li><span class="sf-dot" style="background:var(--l-purity)" aria-hidden="true"></span><span>Tubería sanitaria con y sin costura</span><span class="sf-line">Purity</span></li><li><span class="sf-dot" style="background:var(--l-purity)" aria-hidden="true"></span><span>Accesorios para tubería</span><span class="sf-line">Purity</span></li><li><span class="sf-dot" style="background:var(--l-purity)" aria-hidden="true"></span><span>Uniones clamp, roscadas y bridadas</span><span class="sf-line">Purity</span></li><li><span class="sf-dot" style="background:var(--l-purity)" aria-hidden="true"></span><span>Válvulas y componentes (bola, mariposa, diafragma, control)</span><span class="sf-line">Purity</span></li><li><span class="sf-dot" style="background:var(--l-purity)" aria-hidden="true"></span><span>Filtros</span><span class="sf-line">Purity</span></li><li><span class="sf-dot" style="background:var(--l-purity)" aria-hidden="true"></span><span>Tapas, puertas y accesorios para tanques</span><span class="sf-line">Purity</span></li><li><span class="sf-dot" style="background:var(--l-purity)" aria-hidden="true"></span><span>Limpieza de tanques (CIP, bochas)</span><span class="sf-line">Purity</span></li><li><span class="sf-dot" style="background:var(--l-purity)" aria-hidden="true"></span><span>Mirillas y grifos de muestreo</span><span class="sf-line">Purity</span></li><li><span class="sf-dot" style="background:var(--l-purity)" aria-hidden="true"></span><span>Bombas sanitarias</span><span class="sf-line">Purity</span></li><li><span class="sf-dot" style="background:var(--l-purity)" aria-hidden="true"></span><span>Mezcladores y agitadores</span><span class="sf-line">Purity</span></li></ul>
             <p class="idx-route">/productos/sanitarios · código SAN</p>
+            <a class="idx-more" href="productos/sanitarios/">Ver la familia completa <span aria-hidden="true">→</span></a>
             <button class="btn btn-primary btn-sm" data-consult="Sistemas sanitarios">Consultar por esta familia</button>
           </div>
         </div>
@@ -594,6 +606,7 @@ p { margin: 0; }
             <p class="idx-lines">8 subfamilias · ATP Ignis</p>
             <ul class="sf"><li><span class="sf-dot" style="background:var(--l-ignis)" aria-hidden="true"></span><span>Detectores de humo, temperatura, llama y gas</span><span class="sf-line">Ignis</span></li><li><span class="sf-dot" style="background:var(--l-ignis)" aria-hidden="true"></span><span>Centrales de detección y alarma</span><span class="sf-line">Ignis</span></li><li><span class="sf-dot" style="background:var(--l-ignis)" aria-hidden="true"></span><span>Avisadores, sirenas y luces</span><span class="sf-line">Ignis</span></li><li><span class="sf-dot" style="background:var(--l-ignis)" aria-hidden="true"></span><span>Válvulas UL/FM</span><span class="sf-line">Ignis</span></li><li><span class="sf-dot" style="background:var(--l-ignis)" aria-hidden="true"></span><span>Rociadores y accesorios ranurados</span><span class="sf-line">Ignis</span></li><li><span class="sf-dot" style="background:var(--l-ignis)" aria-hidden="true"></span><span>Hidrantes, gabinetes y mangueras</span><span class="sf-line">Ignis</span></li><li><span class="sf-dot" style="background:var(--l-ignis)" aria-hidden="true"></span><span>Agentes limpios, espumas y extinción especial</span><span class="sf-line">Ignis</span></li><li><span class="sf-dot" style="background:var(--l-ignis)" aria-hidden="true"></span><span>Equipos de bombeo contra incendio</span><span class="sf-line">Ignis</span></li></ul>
             <p class="idx-route">/productos/incendio · código INC</p>
+            <a class="idx-more" href="productos/incendio/">Ver la familia completa <span aria-hidden="true">→</span></a>
             <button class="btn btn-primary btn-sm" data-consult="Protección contra incendio">Consultar por esta familia</button>
           </div>
         </div>
@@ -608,6 +621,7 @@ p { margin: 0; }
             <p class="idx-lines">4 subfamilias · ATP Exact</p>
             <ul class="sf"><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>PLC, RTU, HMI</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Fuentes, barreras y relés</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Tableros de comando y cajas de conexionado</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Cables de instrumentación, control y potencia</span><span class="sf-line">Exact</span></li></ul>
             <p class="idx-route">/productos/control-electrico · código ELE</p>
+            <a class="idx-more" href="productos/control-electrico/">Ver la familia completa <span aria-hidden="true">→</span></a>
             <button class="btn btn-primary btn-sm" data-consult="Control eléctrico y tableros">Consultar por esta familia</button>
           </div>
         </div>
@@ -634,7 +648,7 @@ p { margin: 0; }
         <p class="line-when">Servicios críticos y manejo de fluidos corrosivos.</p>
         <p class="line-desc">Conviene explorarla cuando el fluido ataca los materiales habituales o cuando una falla compromete la continuidad del proceso.</p>
         <p class="line-fams">36 subfamilias · Válvulas industriales, Automatización de válvulas, Cañerías, bridas y accesorios, Sistemas de vapor, Intercambiadores de calor, Bombas</p>
-        <button class="btn btn-ghost btn-sm" data-consult="ATP CRITICAL">Consultar ATP CRITICAL</button>
+        <div class="line-acts"><a class="btn btn-ghost btn-sm" href="lineas/critical/">Ver ATP Critical</a><button class="linkbtn" data-consult="ATP CRITICAL">Consultar</button></div>
       </article>
       <article class="line" id="linea-exact" data-line="ATP EXACT" style="--lc: var(--l-exact)">
         <figure class="line-fig"><img src="img/line_exact-600.webp" width="600" height="750" loading="lazy" decoding="async" alt="Manómetro de esfera montado sobre una válvula de aguja de instrumentación."><span class="mat">Medición</span></figure>
@@ -642,7 +656,7 @@ p { margin: 0; }
         <p class="line-when">Medición e instrumentación para monitoreo y control de procesos.</p>
         <p class="line-desc">Conviene explorarla cuando necesitás conocer y registrar lo que pasa en la línea: presión, caudal u otras variables del proceso.</p>
         <p class="line-fams">22 subfamilias · Válvulas industriales, Automatización de válvulas, Instrumentación y medición, Cañerías, bridas y accesorios, Control eléctrico y tableros</p>
-        <button class="btn btn-ghost btn-sm" data-consult="ATP EXACT">Consultar ATP EXACT</button>
+        <div class="line-acts"><a class="btn btn-ghost btn-sm" href="lineas/exact/">Ver ATP Exact</a><button class="linkbtn" data-consult="ATP EXACT">Consultar</button></div>
       </article>
       <article class="line" id="linea-ignis" data-line="ATP IGNIS" style="--lc: var(--l-ignis)">
         <figure class="line-fig"><img src="img/line_ignis-600.webp" width="600" height="750" loading="lazy" decoding="async" alt="Válvula bridada con pintura roja, propia de redes contra incendio."><span class="mat">Incendio</span></figure>
@@ -650,7 +664,7 @@ p { margin: 0; }
         <p class="line-when">Materiales y componentes para redes contra incendio.</p>
         <p class="line-desc">Conviene explorarla cuando estás proyectando, ampliando o manteniendo la red de protección contra incendio de una planta.</p>
         <p class="line-fams">8 subfamilias · Protección contra incendio</p>
-        <button class="btn btn-ghost btn-sm" data-consult="ATP IGNIS">Consultar ATP IGNIS</button>
+        <div class="line-acts"><a class="btn btn-ghost btn-sm" href="lineas/ignis/">Ver ATP Ignis</a><button class="linkbtn" data-consult="ATP IGNIS">Consultar</button></div>
       </article>
       <article class="line" id="linea-purity" data-line="ATP PURITY" style="--lc: var(--l-purity)">
         <figure class="line-fig"><img src="img/line_purity-600.webp" width="600" height="750" loading="lazy" decoding="async" alt="Tubería sanitaria de acero inoxidable con abrazaderas de unión rápida y válvula mariposa."><span class="mat">Sanitario</span></figure>
@@ -658,7 +672,7 @@ p { margin: 0; }
         <p class="line-when">Componentes sanitarios para procesos alimenticios y farmacéuticos.</p>
         <p class="line-desc">Conviene explorarla cuando el producto que circula exige condiciones de higiene y una instalación que se pueda limpiar.</p>
         <p class="line-fams">10 subfamilias · Sistemas sanitarios</p>
-        <button class="btn btn-ghost btn-sm" data-consult="ATP PURITY">Consultar ATP PURITY</button>
+        <div class="line-acts"><a class="btn btn-ghost btn-sm" href="lineas/purity/">Ver ATP Purity</a><button class="linkbtn" data-consult="ATP PURITY">Consultar</button></div>
       </article>
     </div>
   </div>
@@ -684,7 +698,7 @@ p { margin: 0; }
     <div class="ind-grid">
       <p class="ind-cap mono"><b>Fig. 2</b> <span id="ind-cap-text">Planta de proceso con racks de cañerías, tanques y columnas.</span> Render ilustrativo.</p>
       <div class="ind-panel"><ul class="ind-list">
-        <li data-ind="oil"><img class="ind-thumb" src="img/plant-thumb.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><div class="ind-text"><h3>Oil &amp; gas y petroquímica</h3><p>Servicios críticos y fluidos corrosivos.</p><a class="ind-link" href="#linea-critical">Ver ATP CRITICAL</a></div></li>
+        <li data-ind="oil"><img class="ind-thumb" src="img/plant-thumb.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><div class="ind-text"><h3>Oil &amp; gas y petroquímica</h3><p>Servicios críticos y fluidos corrosivos.</p><a class="ind-link" href="industrias/oil-gas/">Ver la industria</a></div></li>
         <li data-ind="mining"><img class="ind-thumb" src="img/ind-mining-thumb.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><div class="ind-text"><h3>Minería</h3><p>Manejo de fluidos corrosivos en procesos y servicios de planta.</p><a class="ind-link" href="#linea-critical">Ver ATP CRITICAL</a></div></li>
         <li data-ind="energy"><img class="ind-thumb" src="img/ind-energy-thumb.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><div class="ind-text"><h3>Generación de energía</h3><p>Medición e instrumentación para monitorear y controlar el proceso.</p><a class="ind-link" href="#linea-exact">Ver ATP EXACT</a></div></li>
         <li data-ind="food"><img class="ind-thumb" src="img/ind-food-thumb.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><div class="ind-text"><h3>Alimentos, bebidas y farma</h3><p>Selección de componentes sanitarios para procesos alimenticios y farmacéuticos.</p><a class="ind-link" href="#linea-purity">Ver ATP PURITY</a></div></li>
@@ -722,6 +736,7 @@ p { margin: 0; }
       </article>
     </div>
 
+    <p class="svc-more"><a class="btn btn-ghost btn-sm" href="servicios/">Ver servicios y cómo trabajamos</a></p>
     <div class="backing" id="nosotros">
       <div class="iso">
         <div class="iso-mark" aria-hidden="true">ISO<br>9001<br>:2015</div>
@@ -1008,6 +1023,16 @@ document.documentElement.lang = 'es-AR';
     ctxName.textContent = name || '';
   }
   interes.addEventListener('change', function () { setContext(interes.value); });
+  /* Llegada desde una página interna: ?interes=… o ?modo=aplicacion */
+  (function () {
+    var q = new URLSearchParams(location.search), it = q.get('interes'), md = q.get('modo');
+    if (md) setMode(md);
+    if (it) {
+      if (![].some.call(interes.options, function (o) { return o.value === it || o.text === it; })) { var o = document.createElement('option'); o.text = it; interes.appendChild(o); }
+      setContext(it);
+    }
+  })();
+
   $('#context-change').addEventListener('click', function () { interes.focus(); });
   $('#context-clear').addEventListener('click', function () { setContext(''); interes.focus(); });
 
