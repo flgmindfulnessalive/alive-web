@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Origen: prototipo del Home de ATP Solutions · ALIVE Digital Boutique Agency · noviembre 2026; v2 dic 2026 con Árbol de productos v1.0 y paleta del Brandbook. Vista previa privada, no indexar. -->
+<!-- Origen: prototipo del Home de ATP Solutions · ALIVE Digital Boutique Agency · noviembre 2026; v2 dic 2026 con Árbol de productos v1.0 y paleta del Brandbook; v3 dic 2026: planta interactiva, explorador en tarjetas, búsqueda, recorrido y formulario por pasos. Vista previa privada, no indexar. -->
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
@@ -375,6 +375,233 @@ p { margin: 0; }
   .hero-actions .btn { flex: 1 1 100%; }
   .iso { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ================= v3 · dinamismo e interacción (ALIVE · dic 2026) ================= */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+html { scroll-padding-top: calc(var(--header-h) + 8px); }
+.site-header { transition: box-shadow .25s, background-color .25s; }
+.site-header.scrolled { box-shadow: 0 6px 24px rgba(21,24,27,.08); }
+kbd { font: 500 .6875rem/1 var(--mono); border: 1px solid var(--rule); border-radius: 4px; padding: 3px 5px; background: #fff; color: var(--ink-2); }
+.search-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 10px 0 12px; border: 1px solid var(--rule); border-radius: 6px; background: #fff; color: var(--ink-2); font: 500 .9375rem var(--font); cursor: pointer; }
+.search-btn:hover { border-color: var(--ink); color: var(--ink); }
+.search-ico { display: none; }
+@media (max-width: 860px) { .search-btn { display: none; } .search-ico { display: inline-flex; } }
+
+/* Apariciones al bajar */
+html.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); }
+html.js .rv.in { opacity: 1; transform: none; }
+html.js .rv.d1 { transition-delay: .06s; } html.js .rv.d2 { transition-delay: .12s; } html.js .rv.d3 { transition-delay: .18s; } html.js .rv.d4 { transition-delay: .24s; }
+
+/* Cifras */
+.stats3 { background: var(--graphite-2); color: var(--ivory); border-top: 1px solid var(--graphite-line); }
+.stats3 .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.st { padding: 26px 20px 26px 0; display: grid; gap: 4px; }
+.st + .st { padding-left: 24px; border-left: 1px solid var(--graphite-line); }
+.st b { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); font-weight: 760; font-stretch: 110%; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.st span { color: var(--ivory-dim); font-size: .9375rem; }
+
+/* Explorador en tarjetas */
+.bigsearch { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; margin: 0 0 28px; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink-2); font: 500 1.0625rem var(--font); cursor: text; text-align: left; transition: box-shadow .2s; }
+.bigsearch:hover { box-shadow: 0 8px 26px rgba(21,24,27,.1); }
+.bigsearch span { flex: 1; }
+.fam-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.famc { position: relative; display: grid; grid-template-rows: auto 150px 1fr auto; gap: 10px; height: 100%; padding: 14px 14px 16px; background: #fff; border: 1px solid var(--rule); border-radius: 8px; color: var(--ink); text-decoration: none; overflow: hidden; transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s; }
+.famc::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--lc); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.famc:hover, .famc:focus-visible { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(21,24,27,.12); border-color: transparent; }
+.famc:hover::before, .famc:focus-visible::before { transform: none; }
+.fc-top { display: flex; justify-content: space-between; font: 500 .75rem var(--mono); color: var(--ink-2); }
+.fc-media { position: relative; border-radius: 5px; overflow: hidden; background: var(--graphite); display: grid; place-items: center; }
+.fc-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.fc-media svg { width: 64%; height: auto; color: var(--ivory); opacity: .9; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.famc:hover .fc-media img, .famc:hover .fc-media svg { transform: scale(1.06); }
+.fc-peek { position: absolute; inset: 0; margin: 0; padding: 12px; list-style: none; background: rgba(21,23,26,.9); color: var(--ivory); font-size: .8125rem; line-height: 1.35; display: grid; align-content: end; gap: 5px; opacity: 0; transform: translateY(10px); transition: opacity .3s, transform .35s cubic-bezier(.2,.7,.2,1); }
+.fc-peek li::before { content: "— "; color: var(--accent-on-dark); }
+.fc-peek li.more { color: var(--accent-on-dark); font-family: var(--mono); font-size: .75rem; }
+.fc-peek li.more::before { content: ""; }
+.famc:hover .fc-peek, .famc:focus-visible .fc-peek { opacity: 1; transform: none; }
+.famc h3 { font-size: 1.0625rem; line-height: 1.2; }
+.fc-meta { display: flex; align-items: center; gap: 8px; font: 500 .75rem var(--mono); color: var(--ink-2); }
+.fc-meta i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.fc-meta .go { margin-left: auto; color: var(--accent); font-family: var(--font); font-size: 1rem; transition: transform .25s; }
+.famc:hover .go { transform: translateX(4px); }
+.exp-foot { margin-top: 24px; color: var(--ink-2); }
+.exp-foot button { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--accent); text-decoration: underline; cursor: pointer; }
+
+/* Planta interactiva */
+.plant3 { background: var(--graphite); color: var(--ivory); overflow: hidden; }
+.plant3 .section-head p { color: var(--ivory-dim); }
+.ind-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.ind-chips button { min-height: 38px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--graphite-line); background: transparent; color: var(--ivory-dim); font: 500 .875rem var(--font); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.ind-chips button:hover { color: var(--ivory); border-color: var(--ivory-dim); }
+.ind-chips button[aria-pressed="true"] { background: var(--ivory); color: var(--graphite); border-color: var(--ivory); }
+.plant-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
+.plant-stage { position: relative; border: 1px solid var(--graphite-line); border-radius: 10px; background:
+  linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px) 0 0 / 24px 24px,
+  linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px) 0 0 / 24px 24px, #181a1e; }
+.plant-stage svg { display: block; width: 100%; height: auto; }
+.pl { fill: none; stroke: #7d838b; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; transition: stroke .35s, opacity .35s; }
+.plf { fill: #23262b; stroke: #7d838b; stroke-width: 2; transition: stroke .35s, fill .35s, opacity .35s; }
+.ptxt { fill: #6d737b; font: 500 11px var(--mono); letter-spacing: .06em; }
+.pipe { fill: none; stroke: #4a4f56; stroke-width: 6; stroke-linecap: round; }
+.flow { fill: none; stroke: #9aa1a9; stroke-width: 2; stroke-dasharray: 3 14; stroke-linecap: round; opacity: .55; }
+.motion .flow { animation: flow 1.4s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -34; } }
+.z { transition: opacity .35s; }
+.plant-stage.focus .z { opacity: .32; }
+.plant-stage.focus .z.on { opacity: 1; }
+.z.on .pl, .z.on .plf { stroke: var(--zc, var(--accent-on-dark)); }
+.z.on .plf { fill: color-mix(in srgb, var(--zc, #3fa9e6) 18%, #23262b); }
+.z.on .pipe { stroke: color-mix(in srgb, var(--zc, #3fa9e6) 55%, #4a4f56); }
+.z.on .flow { stroke: var(--zc, #3fa9e6); opacity: 1; }
+.z.on { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--zc, #3fa9e6) 55%, transparent)); }
+.z.dim { opacity: .22 !important; }
+.hs { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 0; padding: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.hs span { width: 24px; height: 24px; border-radius: 50%; background: var(--ivory); color: var(--graphite); font: 600 .75rem/24px var(--mono); text-align: center; box-shadow: 0 0 0 4px rgba(21,23,26,.65); transition: transform .25s, background .25s, color .25s; }
+.hs::before { content: ""; position: absolute; inset: 2px; border-radius: 50%; border: 2px solid var(--ivory); opacity: 0; }
+.motion .hs::before { animation: ping 2.4s cubic-bezier(.2,.7,.2,1) infinite; }
+@keyframes ping { 0% { transform: scale(.7); opacity: .7; } 70%, 100% { transform: scale(1.6); opacity: 0; } }
+.hs:hover span, .hs[aria-pressed="true"] span { transform: scale(1.15); background: var(--zc, var(--accent-on-dark)); color: var(--graphite); }
+.hs[aria-pressed="true"]::before { border-color: var(--zc, var(--accent-on-dark)); }
+.hs.dim { opacity: .3; }
+.plant-panel { border: 1px solid var(--graphite-line); border-radius: 10px; padding: 22px; background: var(--graphite-2); min-height: 100%; display: grid; align-content: start; gap: 12px; }
+.plant-panel .eyebrow { color: var(--ivory-dim); }
+.plant-panel h3 { font-size: 1.5rem; line-height: 1.15; }
+.plant-panel p { color: var(--ivory-dim); }
+.pp-fams { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; }
+.pp-fams a { display: flex; justify-content: space-between; gap: 10px; padding: 11px 12px; border: 1px solid var(--graphite-line); border-radius: 6px; color: var(--ivory); text-decoration: none; font-weight: 600; transition: border-color .2s, background .2s; }
+.pp-fams a:hover { border-color: var(--zc, var(--accent-on-dark)); background: rgba(255,255,255,.03); }
+.pp-line { display: inline-flex; align-items: center; gap: 8px; font: 500 .75rem var(--mono); color: var(--ivory-dim); }
+.pp-line i { width: 10px; height: 10px; border-radius: 50%; }
+.pp-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.pp-ind { font-size: .875rem; border-top: 1px solid var(--graphite-line); padding-top: 12px; color: var(--ivory-dim); }
+.pp-ind a { color: var(--accent-on-dark); }
+.zone-list { display: none; }
+.plant-note { margin-top: 12px; font: 500 .75rem var(--mono); color: #8a8f96; }
+
+/* Líneas como selector */
+.lsel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-bottom: 1px solid var(--rule); }
+.lsel button { position: relative; display: grid; place-items: center; min-height: 76px; padding: 12px; background: none; border: 0; cursor: pointer; opacity: .55; filter: grayscale(.6); transition: opacity .25s, filter .25s; }
+.lsel button img { height: 32px; width: auto; }
+.lsel button::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 3px; background: var(--lc); transform: scaleX(0); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.lsel button:hover { opacity: .85; filter: none; }
+.lsel button[aria-selected="true"] { opacity: 1; filter: none; }
+.lsel button[aria-selected="true"]::after { transform: none; }
+.lpanel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0; margin-top: 24px; border-radius: 10px; overflow: hidden; background: color-mix(in srgb, var(--lc) 14%, #fff); }
+.lpanel[hidden] { display: none; }
+.lpanel figure { margin: 0; position: relative; min-height: 380px; background: var(--graphite); }
+.lpanel figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lp-body { padding: clamp(22px, 3vw, 44px); display: grid; align-content: center; gap: 14px; }
+.lp-body .lp-logo { height: 46px; width: auto; }
+.lp-when { font-size: clamp(1.25rem, 1rem + .9vw, 1.75rem); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+.lp-desc { color: var(--ink-2); max-width: 58ch; }
+.lp-fams { display: flex; flex-wrap: wrap; gap: 8px; }
+.lp-fams a { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border-radius: 99px; background: #fff; border: 1px solid color-mix(in srgb, var(--lc) 60%, #fff); color: var(--ink); text-decoration: none; font-size: .875rem; font-weight: 600; transition: background .2s; }
+.lp-fams a:hover { background: color-mix(in srgb, var(--lc) 30%, #fff); }
+.lp-fams small { font: 500 .6875rem var(--mono); color: var(--ink-2); }
+.lp-acts { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 4px; }
+
+/* Servicios: recorrido */
+.svj { background: var(--graphite); color: var(--ivory); position: relative; }
+.motion .svj { height: 240vh; }
+.svj-stick { position: sticky; top: var(--header-h); min-height: calc(100vh - var(--header-h)); display: grid; align-content: center; padding-block: 56px; overflow: hidden; isolation: isolate; }
+.svj-bg { position: absolute; inset: -14% 0; z-index: -2; will-change: transform; }
+.svj-bg img { width: 100%; height: 100%; object-fit: cover; opacity: .26; filter: grayscale(.4); }
+.svj-stick::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--graphite) 0%, rgba(21,23,26,.55) 30%, rgba(21,23,26,.6) 70%, var(--graphite) 100%); }
+.svj h2 { max-width: 16ch; font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem); font-weight: 760; letter-spacing: -.025em; line-height: 1.04; }
+.svj-track { position: relative; height: 4px; margin: 48px 0 28px; background: var(--graphite-line); border-radius: 2px; }
+.svj-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent-on-dark); border-radius: 2px; }
+.svj-node { position: absolute; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--graphite); border: 3px solid var(--graphite-line); transition: background .3s, border-color .3s, transform .3s; }
+.svj-node.on { background: var(--accent-on-dark); border-color: var(--accent-on-dark); transform: scale(1.15); }
+.svj-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.svj-steps li { opacity: .35; transform: translateY(8px); transition: opacity .4s, transform .4s cubic-bezier(.2,.7,.2,1); }
+.svj-steps li.on { opacity: 1; transform: none; }
+.svj-steps .k { font: 500 .75rem var(--mono); color: var(--accent-on-dark); }
+.svj-steps b { display: block; font-size: 1.375rem; margin: 6px 0 4px; }
+.svj-steps span:last-child { color: var(--ivory-dim); font-size: .9375rem; }
+.svj-cred { position: absolute; right: var(--gutter-r); bottom: 12px; font: 500 .6875rem var(--mono); color: rgba(242,239,232,.45); }
+.svc3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.svc3 article { padding: 24px; background: #fff; border: 1px solid var(--rule); border-radius: 8px; display: grid; gap: 10px; align-content: start; transition: transform .3s, box-shadow .3s; }
+.svc3 article:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(21,24,27,.08); }
+.svc3 h3 { font-size: 1.25rem; }
+.svc3 p { color: var(--ink-2); }
+.about-strip { margin-top: 28px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 22px 24px; border-radius: 8px; background: var(--graphite); color: var(--ivory); }
+.about-strip .iso-mark { color: var(--ivory); border-color: var(--ivory-dim); }
+.about-strip p { color: var(--ivory-dim); }
+.about-strip b { color: var(--ivory); }
+
+/* Formulario por pasos */
+.steps-bar { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; counter-reset: s; }
+.steps-bar li { display: grid; gap: 6px; font-size: .8125rem; font-weight: 600; color: var(--ink-2); }
+.steps-bar li::before { content: ""; height: 4px; border-radius: 2px; background: var(--rule); transition: background .3s; }
+.steps-bar li.on { color: var(--ink); }
+.steps-bar li.on::before, .steps-bar li.done::before { background: var(--accent); }
+.fstep[hidden] { display: none; }
+.fstep-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 22px; }
+.bom { margin-top: 12px; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; font-size: .875rem; }
+.bom p { padding: 10px 12px; background: var(--paper); margin: 0; }
+.bom .tw { overflow-x: auto; }
+.bom table { border-collapse: collapse; width: 100%; }
+.bom th, .bom td { padding: 7px 10px; border-top: 1px solid var(--rule); text-align: left; white-space: nowrap; }
+.bom th { font: 500 .75rem var(--mono); color: var(--ink-2); }
+.review { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; margin: 0 0 18px; padding: 16px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); font-size: .9375rem; }
+.review dt { font: 500 .75rem/1.9 var(--mono); color: var(--ink-2); text-transform: uppercase; letter-spacing: .06em; }
+.review dd { margin: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 1100px) {
+  .fam-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .plant-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .stats3 .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .st:nth-child(3) { padding-left: 0; border-left: 0; }
+  .st:nth-child(n+3) { border-top: 1px solid var(--graphite-line); }
+  .fam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .famc { grid-template-rows: auto 110px 1fr auto; padding: 10px 10px 12px; }
+  .fc-peek { display: none; }
+  .bigsearch { min-height: 52px; font-size: 1rem; }
+  .bigsearch span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bigsearch kbd { display: none; }
+  .fc-meta { white-space: nowrap; font-size: .6875rem; gap: 5px; }
+  .ind-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)) calc(-1 * var(--gutter-r)); padding-inline: var(--gutter) var(--gutter-r); scrollbar-width: none; }
+  .ind-chips button { flex: none; }
+  .hs { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+  .hs span { width: 20px; height: 20px; font-size: .6875rem; line-height: 20px; }
+  .zone-list { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 4px; scrollbar-width: thin; }
+  .zone-list button { flex: none; min-height: 38px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--graphite-line); background: transparent; color: var(--ivory-dim); font: 500 .8125rem var(--font); }
+  .zone-list button[aria-pressed="true"] { background: var(--ivory); color: var(--graphite); }
+  .lsel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lsel button { min-height: 60px; }
+  .lsel button img { height: 24px; }
+  .lpanel { grid-template-columns: minmax(0, 1fr); }
+  .lpanel figure { min-height: 200px; }
+  .svj-steps { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .svj-steps b { font-size: 1.125rem; margin: 2px 0; }
+  .svc3 { grid-template-columns: minmax(0, 1fr); }
+  .about-strip { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .rv { opacity: 1; transform: none; transition: none; }
+  .famc, .famc::before, .fc-media img, .fc-media svg, .fc-peek, .svj-steps li, .lsel button::after { transition: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+/* Búsqueda (Ctrl/⌘K) */
+.cmdk { width: min(640px, calc(100vw - 24px)); max-height: min(560px, calc(100vh - 80px)); margin: 72px auto auto; padding: 0; border: 0; border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.35); background: #fff; color: var(--ink); overflow: hidden; }
+.cmdk::backdrop { background: rgba(21,23,26,.55); backdrop-filter: blur(3px); }
+.cmdk[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.ck-in { display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--rule); }
+.ck-in input { flex: 1; min-height: 58px; border: 0; outline: 0; font: 500 1.125rem var(--font); background: transparent; color: var(--ink); }
+.ck-list { list-style: none; margin: 0; padding: 6px; overflow-y: auto; }
+.ck-list li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 10px 12px; border-radius: 6px; cursor: pointer; }
+.ck-list li[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 10%, #fff); }
+.ck-list .t { font-weight: 600; }
+.ck-list .s { grid-column: 1; font-size: .8125rem; color: var(--ink-2); }
+.ck-list .k { grid-row: 1 / span 2; grid-column: 2; align-self: center; font: 500 .6875rem var(--mono); color: var(--ink-2); text-transform: uppercase; letter-spacing: .06em; }
+.ck-list mark { background: color-mix(in srgb, var(--accent) 18%, #fff); color: inherit; border-radius: 2px; }
+.ck-empty { padding: 18px 14px; color: var(--ink-2); }
+.ck-foot { display: flex; gap: 14px; padding: 10px 16px; border-top: 1px solid var(--rule); font-size: .75rem; color: var(--ink-2); }
+
 </style>
 </head>
 <body>
@@ -392,11 +619,13 @@ p { margin: 0; }
         <li><a class="nav-link" href="#lineas">Líneas</a></li>
         <li><a class="nav-link" href="#industrias">Industrias</a></li>
         <li><a class="nav-link" href="#servicios">Servicios</a></li>
-        <li><a class="nav-link" href="#nosotros">Nosotros</a></li>
+        <li><a class="nav-link" href="nosotros/">Nosotros</a></li>
       </ul>
+      <button type="button" class="search-btn" data-cmdk aria-label="Buscar productos"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.6"/></svg><span>Buscar</span><kbd class="kbd-k">Ctrl K</kbd></button>
       <a class="btn btn-primary btn-sm header-cta" href="#cotizar" data-quote>Solicitar cotización</a>
     </nav>
     <a class="btn btn-primary btn-sm header-quote" href="#cotizar" data-quote>Cotizar</a>
+    <button type="button" class="icon-btn search-ico" data-cmdk aria-label="Buscar productos"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.6"/></svg></button>
     <button class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="drawer" aria-label="Abrir menú">
       <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.6"/></svg>
     </button>
@@ -408,7 +637,7 @@ p { margin: 0; }
         <p>Familias del catálogo de ATP para conducción y control de fluidos industriales.</p>
         <a class="btn btn-ghost btn-sm" href="productos/" data-close-mega>Ver todas las familias <span class="arrow" aria-hidden="true">→</span></a>
       </div>
-      <ul class="mega-list" id="mega-list"></ul>
+      <ul class="mega-list" id="mega-list"><li><a href="productos/valvulas/"><span class="mega-name">Válvulas industriales</span><span class="arrow" aria-hidden="true">→</span><span class="mega-desc">Esféricas, mariposa, compuerta, globo, retención, seguridad y alivio, revestidas y más, para servicio general y crítico.</span></a></li><li><a href="productos/automatizacion/"><span class="mega-name">Automatización de válvulas</span><span class="arrow" aria-hidden="true">→</span><span class="mega-desc">Actuadores neumáticos, eléctricos e hidráulicos, posicionadores y accesorios para operar válvulas a distancia o dentro de un lazo de control.</span></a></li><li><a href="productos/instrumentacion/"><span class="mega-name">Instrumentación y medición</span><span class="arrow" aria-hidden="true">→</span><span class="mega-desc">Caudal, presión, nivel, temperatura y analítica: los instrumentos para medir, registrar y controlar lo que pasa en la línea.</span></a></li><li><a href="productos/canerias/"><span class="mega-name">Cañerías, bridas y accesorios</span><span class="arrow" aria-hidden="true">→</span><span class="mega-desc">Caños y tubos, bridas, accesorios, juntas, tubing y filtros para armar y mantener las redes de proceso y servicios.</span></a></li><li><a href="productos/vapor/"><span class="mega-name">Sistemas de vapor</span><span class="arrow" aria-hidden="true">→</span><span class="mega-desc">Trampas, separadores, purgadores y bombas de condensado para que el sistema de vapor trabaje con menos pérdidas.</span></a></li><li><a href="productos/intercambiadores/"><span class="mega-name">Intercambiadores de calor</span><span class="arrow" aria-hidden="true">→</span><span class="mega-desc">Intercambiadores de tubos y carcasa, de placas y aeroenfriadores para calentar o enfriar el proceso.</span></a></li><li><a href="productos/bombas/"><span class="mega-name">Bombas</span><span class="arrow" aria-hidden="true">→</span><span class="mega-desc">Bombas centrífugas, de doble diafragma, peristálticas y dosificadoras según el fluido y el caudal.</span></a></li><li><a href="productos/sanitarios/"><span class="mega-name">Sistemas sanitarios</span><span class="arrow" aria-hidden="true">→</span><span class="mega-desc">Tubería, uniones, válvulas, bombas y limpieza CIP para procesos alimenticios y farmacéuticos.</span></a></li><li><a href="productos/incendio/"><span class="mega-name">Protección contra incendio</span><span class="arrow" aria-hidden="true">→</span><span class="mega-desc">Detección, alarma, válvulas UL/FM, rociadores, hidrantes y bombeo para la red contra incendio de la planta.</span></a></li><li><a href="productos/control-electrico/"><span class="mega-name">Control eléctrico y tableros</span><span class="arrow" aria-hidden="true">→</span><span class="mega-desc">PLC, fuentes y barreras, tableros y cables para el control eléctrico de la instalación.</span></a></li></ul>
     </div>
   </div>
 </header>
@@ -426,11 +655,11 @@ p { margin: 0; }
     </div>
     <nav aria-label="Principal (celular)">
       <ul>
-        <li><a href="#explorador">Productos</a><ul class="sub" id="drawer-fams"></ul></li>
+        <li><a href="productos/">Productos</a><ul class="sub" id="drawer-fams"><li><a href="productos/valvulas/">Válvulas industriales</a></li><li><a href="productos/automatizacion/">Automatización de válvulas</a></li><li><a href="productos/instrumentacion/">Instrumentación y medición</a></li><li><a href="productos/canerias/">Cañerías, bridas y accesorios</a></li><li><a href="productos/vapor/">Sistemas de vapor</a></li><li><a href="productos/intercambiadores/">Intercambiadores de calor</a></li><li><a href="productos/bombas/">Bombas</a></li><li><a href="productos/sanitarios/">Sistemas sanitarios</a></li><li><a href="productos/incendio/">Protección contra incendio</a></li><li><a href="productos/control-electrico/">Control eléctrico y tableros</a></li></ul></li>
         <li><a href="#lineas">Líneas</a></li>
         <li><a href="#industrias">Industrias</a></li>
         <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="nosotros/">Nosotros</a></li>
       </ul>
     </nav>
     <div class="drawer-foot"><a class="btn btn-primary" href="#cotizar" data-quote>Solicitar cotización</a></div>
@@ -464,300 +693,93 @@ p { margin: 0; }
   </div>
 </section>
 
+<section class="stats3" aria-label="ATP en cifras"><div class="wrap">
+  <div class="st rv"><b data-count="10">10</b><span>familias de productos</span></div>
+  <div class="st rv d1"><b data-count="76">76</b><span>subfamilias en catálogo</span></div>
+  <div class="st rv d2"><b data-count="4">4</b><span>líneas especializadas</span></div>
+  <div class="st rv d3"><b data-count="4">4</b><span>oficinas en Argentina, EE. UU. y Perú</span></div>
+</div></section>
 <!-- 3 · EXPLORADOR -->
 <section class="section explorer" id="explorador" aria-labelledby="h-explorador">
   <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">Índice de productos</span>
-        <h2 id="h-explorador">¿Qué componente necesitás?</h2>
-      </div>
-      <p>Las diez familias del catálogo de ATP. Elegí una para ver sus subfamilias y la línea a la que pertenece cada una. Si todavía no definiste la pieza, describí el fluido o la aplicación y el equipo técnico te orienta.</p>
+    <div class="section-head rv">
+      <div><span class="eyebrow">Productos</span><h2 id="h-explorador">¿Qué componente necesitás?</h2></div>
+      <p>Diez familias y 76 subfamilias. Elegí una familia o buscá la pieza por su nombre.</p>
     </div>
-
-    <div class="idx" id="idx">
-      <div class="idx-item">
-        <button class="idx-btn" id="fb-val" aria-expanded="false" aria-controls="fp-val" data-family="Válvulas industriales"><span class="n">01</span><span class="t">Válvulas industriales</span><span class="ind" aria-hidden="true">→</span></button>
-        <div class="idx-panel" id="fp-val" role="region" aria-labelledby="fb-val" hidden>
-          <figure class="idx-fig"><img src="img/fam_control-900.webp" srcset="img/fam_control-500.webp 500w, img/fam_control-900.webp 900w" sizes="(max-width: 860px) 100vw, 45vw" width="900" height="675" loading="lazy" decoding="async" alt="Cuerpo de válvula de control tipo globo con bridas y bonete empernado."><figcaption>Cuerpo de válvula globo · imagen ilustrativa</figcaption></figure>
-          <div class="idx-body">
-            <h3>Válvulas industriales</h3>
-            <p>Esféricas, mariposa, compuerta, globo, retención, seguridad y alivio, revestidas y más, para servicio general y crítico. Se seleccionan por fluido, presión, temperatura y norma.</p>
-            <p class="idx-lines">15 subfamilias · ATP Critical · ATP Exact</p>
-            <ul class="sf"><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Esféricas flotantes y trunnion</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Mariposa concéntrica, doble y triple excéntrica</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Compuerta (esclusa)</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Globo y aguja</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Tapón (plug)</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Retención (disco, clapeta, doble placa, pistón)</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Seguridad y alivio (PSV/PRV)</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Reguladoras autooperadas y de recirculación automática</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Diafragma y pinch</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Guillotina (knife gate)</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Revestidas PFA/PTFE</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Toma de muestra</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Válvulas automatizadas (conjunto armado)</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Válvulas de control modulantes</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Solenoides y válvulas on-off</span><span class="sf-line">Exact</span></li></ul>
-            <p class="idx-route">/productos/valvulas · código VAL</p>
-            <a class="idx-more" href="productos/valvulas/">Ver la familia completa <span aria-hidden="true">→</span></a>
-            <button class="btn btn-primary btn-sm" data-consult="Válvulas industriales">Consultar por esta familia</button>
-          </div>
-        </div>
+    <button type="button" class="bigsearch rv" data-cmdk><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.6"/></svg><span>Buscá por nombre: «mariposa», «manómetro», «trampa de vapor»…</span><kbd class="kbd-k">Ctrl K</kbd></button>
+    <ul class="fam-grid"><li class="rv d0"><a class="famc" href="productos/valvulas/" style="--lc:var(--l-critical)"><span class="fc-top"><span>01</span><span>VAL</span></span><span class="fc-media"><img src="img/fam_control-500.webp" width="500" height="375" loading="lazy" decoding="async" alt=""><ul class="fc-peek" aria-hidden="true"><li>Esféricas flotantes y trunnion</li><li>Mariposa concéntrica, doble y triple excéntrica</li><li>Compuerta (esclusa)</li><li>Globo y aguja</li><li class="more">+11 más</li></ul></span><h3>Válvulas industriales</h3><span class="fc-meta">15 subfamilias <i style="background:var(--l-critical)" title="ATP Critical"></i><i style="background:var(--l-exact)" title="ATP Exact"></i><span class="go" aria-hidden="true">→</span></span></a></li><li class="rv d1"><a class="famc" href="productos/automatizacion/" style="--lc:var(--l-critical)"><span class="fc-top"><span>02</span><span>ACT</span></span><span class="fc-media"><img src="img/fam_auto-500.webp" width="500" height="375" loading="lazy" decoding="async" alt=""><ul class="fc-peek" aria-hidden="true"><li>Actuadores neumáticos y a diafragma</li><li>Actuadores eléctricos</li><li>Actuadores hidráulicos y electrohidráulicos</li><li>Cajas de finales de carrera</li><li class="more">+2 más</li></ul></span><h3>Automatización de válvulas</h3><span class="fc-meta">6 subfamilias <i style="background:var(--l-critical)" title="ATP Critical"></i><i style="background:var(--l-exact)" title="ATP Exact"></i><span class="go" aria-hidden="true">→</span></span></a></li><li class="rv d2"><a class="famc" href="productos/instrumentacion/" style="--lc:var(--l-exact)"><span class="fc-top"><span>03</span><span>INS</span></span><span class="fc-media"><img src="img/fam_inst-500.webp" width="500" height="375" loading="lazy" decoding="async" alt=""><ul class="fc-peek" aria-hidden="true"><li>Caudalímetros</li><li>Rotámetros, área variable y turbina</li><li>Transmisores y presostatos</li><li>Manómetros y sellos</li><li class="more">+10 más</li></ul></span><h3>Instrumentación y medición</h3><span class="fc-meta">14 subfamilias <i style="background:var(--l-exact)" title="ATP Exact"></i><span class="go" aria-hidden="true">→</span></span></a></li><li class="rv d3"><a class="famc" href="productos/canerias/" style="--lc:var(--l-critical)"><span class="fc-top"><span>04</span><span>PIP</span></span><span class="fc-media"><img src="img/fam_pipe-500.webp" width="500" height="375" loading="lazy" decoding="async" alt=""><ul class="fc-peek" aria-hidden="true"><li>Caños y tubos con y sin costura (carbono, aleados, inoxidable, OCTG)</li><li>Tubos para intercambiadores y calderas (U-bends, aletados)</li><li>Bridas</li><li>Accesorios soldables</li><li class="more">+6 más</li></ul></span><h3>Cañerías, bridas y accesorios</h3><span class="fc-meta">10 subfamilias <i style="background:var(--l-critical)" title="ATP Critical"></i><i style="background:var(--l-exact)" title="ATP Exact"></i><span class="go" aria-hidden="true">→</span></span></a></li><li class="rv d4"><a class="famc" href="productos/vapor/" style="--lc:var(--l-critical)"><span class="fc-top"><span>05</span><span>VAP</span></span><span class="fc-media"><svg aria-hidden="true" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 30h40M70 30h40M60 30v10"/><circle cx="60" cy="52" r="14"/><path d="M53 52h14M60 45v14"/><path d="M60 66v14M46 80h28"/><path d="M28 18c4-6-4-8 0-14M40 18c4-6-4-8 0-14" opacity=".6"/></svg><ul class="fc-peek" aria-hidden="true"><li>Trampas de vapor</li><li>Separadores, purgadores de aire y rompedores de vacío</li><li>Bombas de condensado</li><li>Silenciadores</li></ul></span><h3>Sistemas de vapor</h3><span class="fc-meta">4 subfamilias <i style="background:var(--l-critical)" title="ATP Critical"></i><span class="go" aria-hidden="true">→</span></span></a></li><li class="rv d0"><a class="famc" href="productos/intercambiadores/" style="--lc:var(--l-critical)"><span class="fc-top"><span>06</span><span>EQU</span></span><span class="fc-media"><svg aria-hidden="true" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="14" y="30" width="92" height="30" rx="15"/><path d="M26 30v30M94 30v30M30 40h60M30 50h60" opacity=".7"/><path d="M36 30V14M84 60v16M4 45h10M106 45h10"/></svg><ul class="fc-peek" aria-hidden="true"><li>Intercambiadores de tubos y carcasa</li><li>Intercambiadores de placas</li><li>Aeroenfriadores (air coolers)</li></ul></span><h3>Intercambiadores de calor</h3><span class="fc-meta">3 subfamilias <i style="background:var(--l-critical)" title="ATP Critical"></i><span class="go" aria-hidden="true">→</span></span></a></li><li class="rv d1"><a class="famc" href="productos/bombas/" style="--lc:var(--l-critical)"><span class="fc-top"><span>07</span><span>BOM</span></span><span class="fc-media"><svg aria-hidden="true" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="54" cy="46" r="22"/><path d="M54 46l14-10M8 46h24M54 24V8h44"/><path d="M32 76h48M40 68v8M70 68v8"/><path d="M76 46h18v-10h12v20H94v-10" opacity=".7"/></svg><ul class="fc-peek" aria-hidden="true"><li>Centrífugas, doble diafragma y peristálticas</li><li>Dosificadoras</li></ul></span><h3>Bombas</h3><span class="fc-meta">2 subfamilias <i style="background:var(--l-critical)" title="ATP Critical"></i><span class="go" aria-hidden="true">→</span></span></a></li><li class="rv d2"><a class="famc" href="productos/sanitarios/" style="--lc:var(--l-purity)"><span class="fc-top"><span>08</span><span>SAN</span></span><span class="fc-media"><img src="img/fam_sani-500.webp" width="500" height="375" loading="lazy" decoding="async" alt=""><ul class="fc-peek" aria-hidden="true"><li>Tubería sanitaria con y sin costura</li><li>Accesorios para tubería</li><li>Uniones clamp, roscadas y bridadas</li><li>Válvulas y componentes (bola, mariposa, diafragma, control)</li><li class="more">+6 más</li></ul></span><h3>Sistemas sanitarios</h3><span class="fc-meta">10 subfamilias <i style="background:var(--l-purity)" title="ATP Purity"></i><span class="go" aria-hidden="true">→</span></span></a></li><li class="rv d3"><a class="famc" href="productos/incendio/" style="--lc:var(--l-ignis)"><span class="fc-top"><span>09</span><span>INC</span></span><span class="fc-media"><img src="img/line_ignis-600.webp" width="600" height="750" loading="lazy" decoding="async" alt=""><ul class="fc-peek" aria-hidden="true"><li>Detectores de humo, temperatura, llama y gas</li><li>Centrales de detección y alarma</li><li>Avisadores, sirenas y luces</li><li>Válvulas UL/FM</li><li class="more">+4 más</li></ul></span><h3>Protección contra incendio</h3><span class="fc-meta">8 subfamilias <i style="background:var(--l-ignis)" title="ATP Ignis"></i><span class="go" aria-hidden="true">→</span></span></a></li><li class="rv d4"><a class="famc" href="productos/control-electrico/" style="--lc:var(--l-exact)"><span class="fc-top"><span>10</span><span>ELE</span></span><span class="fc-media"><svg aria-hidden="true" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="30" y="8" width="60" height="74" rx="4"/><path d="M40 22h40M40 34h40" opacity=".7"/><circle cx="44" cy="52" r="4"/><circle cx="60" cy="52" r="4"/><circle cx="76" cy="52" r="4"/><path d="M56 62l-6 10h10l-6 10"/></svg><ul class="fc-peek" aria-hidden="true"><li>PLC, RTU, HMI</li><li>Fuentes, barreras y relés</li><li>Tableros de comando y cajas de conexionado</li><li>Cables de instrumentación, control y potencia</li></ul></span><h3>Control eléctrico y tableros</h3><span class="fc-meta">4 subfamilias <i style="background:var(--l-exact)" title="ATP Exact"></i><span class="go" aria-hidden="true">→</span></span></a></li></ul>
+    <p class="exp-foot rv">¿No sabés cómo se llama la pieza? <button type="button" data-mode="aplicacion">Contanos la aplicación</button> y el equipo técnico te orienta.</p>
+  </div>
+</section>
+<!-- 5 · PLANTA INTERACTIVA (industrias) -->
+<section class="section plant3 on-dark" id="industrias" aria-labelledby="h-planta">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div><span class="eyebrow" style="color:var(--ivory-dim)">Industrias y aplicaciones</span><h2 id="h-planta">Recorré una planta y encontrá qué va en cada punto</h2></div>
+      <p>Tocá un número para ver qué resuelve cada zona y qué familias de ATP la cubren. Filtrá por industria para ver lo que más se usa en la tuya.</p>
+    </div>
+    <div class="ind-chips rv" role="group" aria-label="Filtrar por industria"><button type="button" data-ind="todas" aria-pressed="true">Toda la planta</button><button type="button" data-ind="oil" aria-pressed="false">Oil &amp; gas y petroquímica</button><button type="button" data-ind="mining" aria-pressed="false">Minería</button><button type="button" data-ind="energy" aria-pressed="false">Generación de energía</button><button type="button" data-ind="food" aria-pressed="false">Alimentos, bebidas y farma</button><button type="button" data-ind="fire" aria-pressed="false">Protección contra incendio</button></div>
+    <div class="plant-grid rv">
+      <div>
+        <div class="plant-stage" id="plant"><svg viewBox="0 0 1200 540" role="img" aria-label="Esquema de una planta de proceso con tanque, bomba, válvulas, instrumentos, intercambiador, columna, línea sanitaria, red contra incendio y tablero eléctrico."><g class="z" data-z="pip" style="--zc:#DDA46F"><path class="pl" d="M396 345v150M606 345v150M816 360v135M386 395h440"/><path class="pl" d="M279 319v22M285 319v22"/><path class="pl" d="M377 319v22M383 319v22"/><path class="pl" d="M517 319v22M523 319v22"/><path class="pl" d="M607 319v22M613 319v22"/><path class="pl" d="M767 319v22M773 319v22"/><path class="pl" d="M962 319v22M968 319v22"/><path class="pl" d="M809 197h22M809 203h22"/><path class="pl" d="M899 397h22M899 403h22"/><text class="ptxt" x="560" y="515">RACK DE CAÑERÍAS</text></g><g class="z" data-z="incendio" style="--zc:#E0866F"><path class="pipe" d="M90 452V40H1150"/><path class="flow" d="M90 452V40H1150"/><path class="pl" d="M190 40v14"/><path class="plf" d="M182 54h16l-8 10z"/><path class="pl" d="M350 40v14"/><path class="plf" d="M342 54h16l-8 10z"/><path class="pl" d="M510 40v14"/><path class="plf" d="M502 54h16l-8 10z"/><path class="pl" d="M670 40v14"/><path class="plf" d="M662 54h16l-8 10z"/><path class="pl" d="M830 40v14"/><path class="plf" d="M822 54h16l-8 10z"/><path class="pl" d="M990 40v14"/><path class="plf" d="M982 54h16l-8 10z"/><path class="pl" d="M1150 40v14"/><path class="plf" d="M1142 54h16l-8 10z"/><rect class="plf" x="70" y="440" width="36" height="52" rx="8"/><path class="pl" d="M64 456h-10M112 456h10M76 440v-8h24v8"/><circle class="plf" cx="130" cy="100" r="11"/><path class="pl" d="M124 100h12M130 94v12" opacity=".8"/><path class="pl" d="M90 100h29" stroke-dasharray="3 4"/><path class="plf" d="M79 369L101 391L101 369L79 391Z" transform="rotate(90 90 380)"/><text class="ptxt" x="30" y="520">RED CONTRA INCENDIO</text></g><g class="z z-proc"><rect class="plf" x="140" y="170" width="120" height="210" rx="16"/><path class="pl" d="M140 205h120" opacity=".5"/><text class="ptxt" x="158" y="300">T-101</text><rect class="plf" x="985" y="140" width="74" height="300" rx="34"/><path class="pl" d="M985 190h74M985 240h74M985 290h74M985 340h74M985 390h74" opacity=".35"/><text class="ptxt" x="992" y="470">C-201</text></g><g class="z" data-z="alivio" style="--zc:#DDA46F"><path class="pipe" d="M200 170V118H250V96"/><path class="flow" d="M200 170V118H250V96"/><path class="plf" d="M189 129L211 151L211 129L189 151Z" transform="rotate(90 200 140)"/><path class="pl" d="M190 152l20-24" opacity=".5"/></g><g class="z" data-z="bombas" style="--zc:#DDA46F"><path class="pipe" d="M260 330H304"/><path class="flow" d="M260 330H304"/><circle class="plf" cx="330" cy="330" r="26"/><path class="pl" d="M330 330l16-12M318 356v14h24v-14M304 370h52"/></g><g class="z" data-z="bloqueo" style="--zc:#DDA46F"><path class="pipe" d="M356 330H780"/><path class="flow" d="M356 330H780"/><path class="plf" d="M408 318L432 342L432 318L408 342Z"/><path class="plf" d="M468 318L492 342L492 318L468 342Z"/><path class="pl" d="M420 318v-14M412 304h16M480 318v-14M472 304h16"/></g><g class="z" data-z="auto" style="--zc:#DDA46F"><path class="plf" d="M548 318L572 342L572 318L548 342Z"/><path class="pl" d="M560 318v-30"/><rect class="plf" x="540" y="262" width="40" height="28" rx="4"/><path class="pl" d="M548 276h24" opacity=".6"/></g><g class="z" data-z="medicion" style="--zc:#6BBBAE"><path class="plf" d="M638 318L662 342L662 318L638 342Z"/><path class="pl" d="M650 318v-26"/><path class="plf" d="M626 292h48a24 20 0 0 0-48 0z"/><path class="pl" d="M718 330v-62"/><circle class="plf" cx="718" cy="250" r="18"/><text class="ptxt" x="707" y="254" style="fill:#aab0b7">PT</text><rect class="plf" x="738" y="318" width="26" height="24" rx="3"/><text class="ptxt" x="740" y="364">FT</text></g><g class="z" data-z="vapor" style="--zc:#DDA46F"><path class="pipe" d="M700 80H1180M820 80V305"/><path class="flow" d="M700 80H1180M820 80V305"/><path class="pipe" d="M950 330H985"/><path class="flow" d="M950 330H985"/><rect class="plf" x="780" y="305" width="170" height="50" rx="25"/><path class="pl" d="M800 318h130M800 330h130M800 342h130" opacity=".45"/><path class="pipe" d="M910 355V430H1000"/><path class="flow" d="M910 355V430H1000"/><circle class="plf" cx="940" cy="430" r="12"/><path class="pl" d="M932 430h16M940 422v16"/><text class="ptxt" x="720" y="70">VAPOR</text><text class="ptxt" x="845" y="300">E-301</text></g><g class="z" data-z="ele" style="--zc:#6BBBAE"><rect class="plf" x="440" y="410" width="90" height="84" rx="4"/><path class="pl" d="M452 426h66M452 440h66" opacity=".6"/><circle class="pl" cx="460" cy="470" r="4"/><circle class="pl" cx="476" cy="470" r="4"/><circle class="pl" cx="492" cy="470" r="4"/><path class="pl" d="M440 430H360V372M530 420H560V294" stroke-dasharray="4 5"/><text class="ptxt" x="446" y="515">TABLERO</text></g><g class="z" data-z="san" style="--zc:#05C3DE"><path class="plf" d="M1094 300h68v110l-34 30-34-30z"/><path class="pl" d="M1128 300v-18M1118 282h20"/><circle class="pl" cx="1128" cy="318" r="7"/><path class="pipe" d="M1128 440V480H1190"/><path class="flow" d="M1128 440V480H1190"/><circle class="pl" cx="1150" cy="480" r="7"/><circle class="pl" cx="1176" cy="480" r="7"/><text class="ptxt" x="1084" y="520">CIP</text></g></svg><button type="button" class="hs" data-z="bloqueo" style="left:37.50%;top:61.11%;--zc:#DDA46F" aria-pressed="false" aria-label="1. Bloqueo y aislamiento"><span aria-hidden="true">1</span></button><button type="button" class="hs" data-z="alivio" style="left:16.67%;top:23.70%;--zc:#DDA46F" aria-pressed="false" aria-label="2. Seguridad y alivio"><span aria-hidden="true">2</span></button><button type="button" class="hs" data-z="auto" style="left:46.67%;top:46.67%;--zc:#DDA46F" aria-pressed="false" aria-label="3. Automatización"><span aria-hidden="true">3</span></button><button type="button" class="hs" data-z="medicion" style="left:59.83%;top:43.70%;--zc:#6BBBAE" aria-pressed="false" aria-label="4. Medición y control"><span aria-hidden="true">4</span></button><button type="button" class="hs" data-z="bombas" style="left:27.50%;top:61.11%;--zc:#DDA46F" aria-pressed="false" aria-label="5. Bombeo"><span aria-hidden="true">5</span></button><button type="button" class="hs" data-z="vapor" style="left:72.08%;top:61.11%;--zc:#DDA46F" aria-pressed="false" aria-label="6. Vapor e intercambio de calor"><span aria-hidden="true">6</span></button><button type="button" class="hs" data-z="pip" style="left:53.33%;top:77.78%;--zc:#DDA46F" aria-pressed="false" aria-label="7. Cañerías y conexiones"><span aria-hidden="true">7</span></button><button type="button" class="hs" data-z="incendio" style="left:7.33%;top:83.70%;--zc:#E0866F" aria-pressed="false" aria-label="8. Red contra incendio"><span aria-hidden="true">8</span></button><button type="button" class="hs" data-z="san" style="left:94.00%;top:73.33%;--zc:#05C3DE" aria-pressed="false" aria-label="9. Línea sanitaria"><span aria-hidden="true">9</span></button><button type="button" class="hs" data-z="ele" style="left:40.42%;top:83.70%;--zc:#6BBBAE" aria-pressed="false" aria-label="10. Control eléctrico"><span aria-hidden="true">10</span></button></div>
+        <div class="zone-list" role="group" aria-label="Zonas de la planta"><button type="button" data-z="bloqueo" aria-pressed="false">1. Bloqueo y aislamiento</button><button type="button" data-z="alivio" aria-pressed="false">2. Seguridad y alivio</button><button type="button" data-z="auto" aria-pressed="false">3. Automatización</button><button type="button" data-z="medicion" aria-pressed="false">4. Medición y control</button><button type="button" data-z="bombas" aria-pressed="false">5. Bombeo</button><button type="button" data-z="vapor" aria-pressed="false">6. Vapor e intercambio de calor</button><button type="button" data-z="pip" aria-pressed="false">7. Cañerías y conexiones</button><button type="button" data-z="incendio" aria-pressed="false">8. Red contra incendio</button><button type="button" data-z="san" aria-pressed="false">9. Línea sanitaria</button><button type="button" data-z="ele" aria-pressed="false">10. Control eléctrico</button></div>
+        <p class="plant-note">Esquema ilustrativo · no representa una instalación real</p>
       </div>
-      <div class="idx-item">
-        <button class="idx-btn" id="fb-act" aria-expanded="false" aria-controls="fp-act" data-family="Automatización de válvulas"><span class="n">02</span><span class="t">Automatización de válvulas</span><span class="ind" aria-hidden="true">→</span></button>
-        <div class="idx-panel" id="fp-act" role="region" aria-labelledby="fb-act" hidden>
-          <figure class="idx-fig"><img src="img/fam_auto-900.webp" srcset="img/fam_auto-500.webp 500w, img/fam_auto-900.webp 900w" sizes="(max-width: 860px) 100vw, 45vw" width="900" height="675" loading="lazy" decoding="async" alt="Válvula con actuador neumático de diafragma montado sobre yugo."><figcaption>Válvula con actuador de diafragma · imagen ilustrativa</figcaption></figure>
-          <div class="idx-body">
-            <h3>Automatización de válvulas</h3>
-            <p>Actuadores neumáticos, eléctricos e hidráulicos, posicionadores y accesorios para operar válvulas a distancia o dentro de un lazo de control.</p>
-            <p class="idx-lines">6 subfamilias · ATP Critical · ATP Exact</p>
-            <ul class="sf"><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Actuadores neumáticos y a diafragma</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Actuadores eléctricos</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Actuadores hidráulicos y electrohidráulicos</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Cajas de finales de carrera</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Accesorios neumáticos (filtros reguladores, boosters, lock-up)</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Posicionadores</span><span class="sf-line">Exact</span></li></ul>
-            <p class="idx-route">/productos/automatizacion · código ACT</p>
-            <a class="idx-more" href="productos/automatizacion/">Ver la familia completa <span aria-hidden="true">→</span></a>
-            <button class="btn btn-primary btn-sm" data-consult="Automatización de válvulas">Consultar por esta familia</button>
-          </div>
-        </div>
-      </div>
-      <div class="idx-item">
-        <button class="idx-btn" id="fb-ins" aria-expanded="false" aria-controls="fp-ins" data-family="Instrumentación y medición"><span class="n">03</span><span class="t">Instrumentación y medición</span><span class="ind" aria-hidden="true">→</span></button>
-        <div class="idx-panel" id="fp-ins" role="region" aria-labelledby="fb-ins" hidden>
-          <figure class="idx-fig"><img src="img/fam_inst-900.webp" srcset="img/fam_inst-500.webp 500w, img/fam_inst-900.webp 900w" sizes="(max-width: 860px) 100vw, 45vw" width="900" height="675" loading="lazy" decoding="async" alt="Válvula de aguja para instrumentación junto a un manómetro de esfera."><figcaption>Válvula de aguja y manómetro · imagen ilustrativa</figcaption></figure>
-          <div class="idx-body">
-            <h3>Instrumentación y medición</h3>
-            <p>Caudal, presión, nivel, temperatura y analítica: los instrumentos para medir, registrar y controlar lo que pasa en la línea.</p>
-            <p class="idx-lines">14 subfamilias · ATP Exact</p>
-            <ul class="sf"><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Caudalímetros</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Rotámetros, área variable y turbina</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Transmisores y presostatos</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Manómetros y sellos</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Nivel continuo (radar, ultrasónico, hidrostático)</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Interruptores de nivel</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Temperatura (RTD, termocuplas, termovainas)</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Termómetros y termostatos</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Densímetros</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Analítica de líquidos y gases</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Indicadores y registradores</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Vibración y protección de maquinaria</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Calibradores y comunicadores HART</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Manifolds y válvulas de instrumentación</span><span class="sf-line">Exact</span></li></ul>
-            <p class="idx-route">/productos/instrumentacion · código INS</p>
-            <a class="idx-more" href="productos/instrumentacion/">Ver la familia completa <span aria-hidden="true">→</span></a>
-            <button class="btn btn-primary btn-sm" data-consult="Instrumentación y medición">Consultar por esta familia</button>
-          </div>
-        </div>
-      </div>
-      <div class="idx-item">
-        <button class="idx-btn" id="fb-pip" aria-expanded="false" aria-controls="fp-pip" data-family="Cañerías, bridas y accesorios"><span class="n">04</span><span class="t">Cañerías, bridas y accesorios</span><span class="ind" aria-hidden="true">→</span></button>
-        <div class="idx-panel" id="fp-pip" role="region" aria-labelledby="fb-pip" hidden>
-          <figure class="idx-fig"><img src="img/fam_pipe-900.webp" srcset="img/fam_pipe-500.webp 500w, img/fam_pipe-900.webp 900w" sizes="(max-width: 860px) 100vw, 45vw" width="900" height="675" loading="lazy" decoding="async" alt="Haz de caños metálicos de distintos diámetros, vistos desde el extremo."><figcaption>Caños de distintos diámetros · imagen ilustrativa</figcaption></figure>
-          <div class="idx-body">
-            <h3>Cañerías, bridas y accesorios</h3>
-            <p>Caños y tubos, bridas, accesorios, juntas, tubing y filtros para armar y mantener las redes de proceso y servicios.</p>
-            <p class="idx-lines">10 subfamilias · ATP Critical · ATP Exact</p>
-            <ul class="sf"><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Caños y tubos con y sin costura (carbono, aleados, inoxidable, OCTG)</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Tubos para intercambiadores y calderas (U-bends, aletados)</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Bridas</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Accesorios soldables</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Accesorios roscados, cuplas, niples, bujes</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Juntas de brida (espiraladas, RTJ), espárragos y bulonería</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Juntas de expansión</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Filtros Y, canasto y mirillas</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Barras, chapas, placas y cabezales</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Tubing y conectores de doble virola</span><span class="sf-line">Exact</span></li></ul>
-            <p class="idx-route">/productos/canerias · código PIP</p>
-            <a class="idx-more" href="productos/canerias/">Ver la familia completa <span aria-hidden="true">→</span></a>
-            <button class="btn btn-primary btn-sm" data-consult="Cañerías, bridas y accesorios">Consultar por esta familia</button>
-          </div>
-        </div>
-      </div>
-      <div class="idx-item">
-        <button class="idx-btn" id="fb-vap" aria-expanded="false" aria-controls="fp-vap" data-family="Sistemas de vapor"><span class="n">05</span><span class="t">Sistemas de vapor</span><span class="ind" aria-hidden="true">→</span></button>
-        <div class="idx-panel no-fig" id="fp-vap" role="region" aria-labelledby="fb-vap" hidden>
-          
-          <div class="idx-body">
-            <h3>Sistemas de vapor</h3>
-            <p>Trampas, separadores, purgadores y bombas de condensado para que el sistema de vapor trabaje con menos pérdidas.</p>
-            <p class="idx-lines">4 subfamilias · ATP Critical</p>
-            <ul class="sf"><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Trampas de vapor</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Separadores, purgadores de aire y rompedores de vacío</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Bombas de condensado</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Silenciadores</span><span class="sf-line">Critical</span></li></ul>
-            <p class="idx-route">/productos/vapor · código VAP</p>
-            <a class="idx-more" href="productos/vapor/">Ver la familia completa <span aria-hidden="true">→</span></a>
-            <button class="btn btn-primary btn-sm" data-consult="Sistemas de vapor">Consultar por esta familia</button>
-          </div>
-        </div>
-      </div>
-      <div class="idx-item">
-        <button class="idx-btn" id="fb-equ" aria-expanded="false" aria-controls="fp-equ" data-family="Intercambiadores de calor"><span class="n">06</span><span class="t">Intercambiadores de calor</span><span class="ind" aria-hidden="true">→</span></button>
-        <div class="idx-panel no-fig" id="fp-equ" role="region" aria-labelledby="fb-equ" hidden>
-          
-          <div class="idx-body">
-            <h3>Intercambiadores de calor</h3>
-            <p>Intercambiadores de tubos y carcasa, de placas y aeroenfriadores para calentar o enfriar el proceso.</p>
-            <p class="idx-lines">3 subfamilias · ATP Critical</p>
-            <ul class="sf"><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Intercambiadores de tubos y carcasa</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Intercambiadores de placas</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Aeroenfriadores (air coolers)</span><span class="sf-line">Critical</span></li></ul>
-            <p class="idx-route">/productos/intercambiadores · código EQU</p>
-            <a class="idx-more" href="productos/intercambiadores/">Ver la familia completa <span aria-hidden="true">→</span></a>
-            <button class="btn btn-primary btn-sm" data-consult="Intercambiadores de calor">Consultar por esta familia</button>
-          </div>
-        </div>
-      </div>
-      <div class="idx-item">
-        <button class="idx-btn" id="fb-bom" aria-expanded="false" aria-controls="fp-bom" data-family="Bombas"><span class="n">07</span><span class="t">Bombas</span><span class="ind" aria-hidden="true">→</span></button>
-        <div class="idx-panel no-fig" id="fp-bom" role="region" aria-labelledby="fb-bom" hidden>
-          
-          <div class="idx-body">
-            <h3>Bombas</h3>
-            <p>Bombas centrífugas, de doble diafragma, peristálticas y dosificadoras según el fluido y el caudal.</p>
-            <p class="idx-lines">2 subfamilias · ATP Critical</p>
-            <ul class="sf"><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Centrífugas, doble diafragma y peristálticas</span><span class="sf-line">Critical</span></li><li><span class="sf-dot" style="background:var(--l-critical)" aria-hidden="true"></span><span>Dosificadoras</span><span class="sf-line">Critical</span></li></ul>
-            <p class="idx-route">/productos/bombas · código BOM</p>
-            <a class="idx-more" href="productos/bombas/">Ver la familia completa <span aria-hidden="true">→</span></a>
-            <button class="btn btn-primary btn-sm" data-consult="Bombas">Consultar por esta familia</button>
-          </div>
-        </div>
-      </div>
-      <div class="idx-item">
-        <button class="idx-btn" id="fb-san" aria-expanded="false" aria-controls="fp-san" data-family="Sistemas sanitarios"><span class="n">08</span><span class="t">Sistemas sanitarios</span><span class="ind" aria-hidden="true">→</span></button>
-        <div class="idx-panel" id="fp-san" role="region" aria-labelledby="fb-san" hidden>
-          <figure class="idx-fig"><img src="img/fam_sani-900.webp" srcset="img/fam_sani-500.webp 500w, img/fam_sani-900.webp 900w" sizes="(max-width: 860px) 100vw, 45vw" width="900" height="675" loading="lazy" decoding="async" alt="Tubería sanitaria de acero inoxidable con abrazadera de unión rápida y válvula mariposa."><figcaption>Tubería sanitaria y válvula mariposa · imagen ilustrativa</figcaption></figure>
-          <div class="idx-body">
-            <h3>Sistemas sanitarios</h3>
-            <p>Tubería, uniones, válvulas, bombas y limpieza CIP para procesos alimenticios y farmacéuticos.</p>
-            <p class="idx-lines">10 subfamilias · ATP Purity</p>
-            <ul class="sf"><li><span class="sf-dot" style="background:var(--l-purity)" aria-hidden="true"></span><span>Tubería sanitaria con y sin costura</span><span class="sf-line">Purity</span></li><li><span class="sf-dot" style="background:var(--l-purity)" aria-hidden="true"></span><span>Accesorios para tubería</span><span class="sf-line">Purity</span></li><li><span class="sf-dot" style="background:var(--l-purity)" aria-hidden="true"></span><span>Uniones clamp, roscadas y bridadas</span><span class="sf-line">Purity</span></li><li><span class="sf-dot" style="background:var(--l-purity)" aria-hidden="true"></span><span>Válvulas y componentes (bola, mariposa, diafragma, control)</span><span class="sf-line">Purity</span></li><li><span class="sf-dot" style="background:var(--l-purity)" aria-hidden="true"></span><span>Filtros</span><span class="sf-line">Purity</span></li><li><span class="sf-dot" style="background:var(--l-purity)" aria-hidden="true"></span><span>Tapas, puertas y accesorios para tanques</span><span class="sf-line">Purity</span></li><li><span class="sf-dot" style="background:var(--l-purity)" aria-hidden="true"></span><span>Limpieza de tanques (CIP, bochas)</span><span class="sf-line">Purity</span></li><li><span class="sf-dot" style="background:var(--l-purity)" aria-hidden="true"></span><span>Mirillas y grifos de muestreo</span><span class="sf-line">Purity</span></li><li><span class="sf-dot" style="background:var(--l-purity)" aria-hidden="true"></span><span>Bombas sanitarias</span><span class="sf-line">Purity</span></li><li><span class="sf-dot" style="background:var(--l-purity)" aria-hidden="true"></span><span>Mezcladores y agitadores</span><span class="sf-line">Purity</span></li></ul>
-            <p class="idx-route">/productos/sanitarios · código SAN</p>
-            <a class="idx-more" href="productos/sanitarios/">Ver la familia completa <span aria-hidden="true">→</span></a>
-            <button class="btn btn-primary btn-sm" data-consult="Sistemas sanitarios">Consultar por esta familia</button>
-          </div>
-        </div>
-      </div>
-      <div class="idx-item">
-        <button class="idx-btn" id="fb-inc" aria-expanded="false" aria-controls="fp-inc" data-family="Protección contra incendio"><span class="n">09</span><span class="t">Protección contra incendio</span><span class="ind" aria-hidden="true">→</span></button>
-        <div class="idx-panel no-fig" id="fp-inc" role="region" aria-labelledby="fb-inc" hidden>
-          
-          <div class="idx-body">
-            <h3>Protección contra incendio</h3>
-            <p>Detección, alarma, válvulas UL/FM, rociadores, hidrantes y bombeo para la red contra incendio de la planta.</p>
-            <p class="idx-lines">8 subfamilias · ATP Ignis</p>
-            <ul class="sf"><li><span class="sf-dot" style="background:var(--l-ignis)" aria-hidden="true"></span><span>Detectores de humo, temperatura, llama y gas</span><span class="sf-line">Ignis</span></li><li><span class="sf-dot" style="background:var(--l-ignis)" aria-hidden="true"></span><span>Centrales de detección y alarma</span><span class="sf-line">Ignis</span></li><li><span class="sf-dot" style="background:var(--l-ignis)" aria-hidden="true"></span><span>Avisadores, sirenas y luces</span><span class="sf-line">Ignis</span></li><li><span class="sf-dot" style="background:var(--l-ignis)" aria-hidden="true"></span><span>Válvulas UL/FM</span><span class="sf-line">Ignis</span></li><li><span class="sf-dot" style="background:var(--l-ignis)" aria-hidden="true"></span><span>Rociadores y accesorios ranurados</span><span class="sf-line">Ignis</span></li><li><span class="sf-dot" style="background:var(--l-ignis)" aria-hidden="true"></span><span>Hidrantes, gabinetes y mangueras</span><span class="sf-line">Ignis</span></li><li><span class="sf-dot" style="background:var(--l-ignis)" aria-hidden="true"></span><span>Agentes limpios, espumas y extinción especial</span><span class="sf-line">Ignis</span></li><li><span class="sf-dot" style="background:var(--l-ignis)" aria-hidden="true"></span><span>Equipos de bombeo contra incendio</span><span class="sf-line">Ignis</span></li></ul>
-            <p class="idx-route">/productos/incendio · código INC</p>
-            <a class="idx-more" href="productos/incendio/">Ver la familia completa <span aria-hidden="true">→</span></a>
-            <button class="btn btn-primary btn-sm" data-consult="Protección contra incendio">Consultar por esta familia</button>
-          </div>
-        </div>
-      </div>
-      <div class="idx-item">
-        <button class="idx-btn" id="fb-ele" aria-expanded="false" aria-controls="fp-ele" data-family="Control eléctrico y tableros"><span class="n">10</span><span class="t">Control eléctrico y tableros</span><span class="ind" aria-hidden="true">→</span></button>
-        <div class="idx-panel no-fig" id="fp-ele" role="region" aria-labelledby="fb-ele" hidden>
-          
-          <div class="idx-body">
-            <h3>Control eléctrico y tableros</h3>
-            <p>PLC, fuentes y barreras, tableros y cables para el control eléctrico de la instalación.</p>
-            <p class="idx-lines">4 subfamilias · ATP Exact</p>
-            <ul class="sf"><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>PLC, RTU, HMI</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Fuentes, barreras y relés</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Tableros de comando y cajas de conexionado</span><span class="sf-line">Exact</span></li><li><span class="sf-dot" style="background:var(--l-exact)" aria-hidden="true"></span><span>Cables de instrumentación, control y potencia</span><span class="sf-line">Exact</span></li></ul>
-            <p class="idx-route">/productos/control-electrico · código ELE</p>
-            <a class="idx-more" href="productos/control-electrico/">Ver la familia completa <span aria-hidden="true">→</span></a>
-            <button class="btn btn-primary btn-sm" data-consult="Control eléctrico y tableros">Consultar por esta familia</button>
-          </div>
-        </div>
-      </div>
-      <p class="idx-foot">¿No sabés cómo se llama la pieza? <a href="#cotizar" data-mode="aplicacion">Contanos la aplicación</a> y lo resolvemos con vos.</p>
+      <aside class="plant-panel" id="plant-panel" aria-live="polite"></aside>
     </div>
   </div>
 </section>
-
 <!-- 4 · LÍNEAS -->
 <section class="section lines" id="lineas" aria-labelledby="h-lineas">
   <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">Cuatro líneas ATP</span>
-        <h2 id="h-lineas">Elegí la línea por la aplicación</h2>
-      </div>
-      <p>Cada línea reúne componentes para un tipo de servicio. Si sabés qué tenés que resolver, empezá por acá.</p>
-    </div>
-    <div class="lines-grid">
-      <article class="line" id="linea-critical" data-line="ATP CRITICAL" style="--lc: var(--l-critical)">
-        <figure class="line-fig"><img src="img/line_critical-600.webp" width="600" height="750" loading="lazy" decoding="async" alt="Cuerpo de válvula oscuro con bridas y cara de asiento revestida en material claro."><span class="mat">Revestimiento</span></figure>
-        <h3 class="line-name"><img class="line-logo" src="img/line-critical.png" width="872" height="210" loading="lazy" decoding="async" alt="ATP Critical"></h3>
-        <p class="line-when">Servicios críticos y manejo de fluidos corrosivos.</p>
-        <p class="line-desc">Conviene explorarla cuando el fluido ataca los materiales habituales o cuando una falla compromete la continuidad del proceso.</p>
-        <p class="line-fams">36 subfamilias · Válvulas industriales, Automatización de válvulas, Cañerías, bridas y accesorios, Sistemas de vapor, Intercambiadores de calor, Bombas</p>
-        <div class="line-acts"><a class="btn btn-ghost btn-sm" href="lineas/critical/">Ver ATP Critical</a><button class="linkbtn" data-consult="ATP CRITICAL">Consultar</button></div>
-      </article>
-      <article class="line" id="linea-exact" data-line="ATP EXACT" style="--lc: var(--l-exact)">
-        <figure class="line-fig"><img src="img/line_exact-600.webp" width="600" height="750" loading="lazy" decoding="async" alt="Manómetro de esfera montado sobre una válvula de aguja de instrumentación."><span class="mat">Medición</span></figure>
-        <h3 class="line-name"><img class="line-logo" src="img/line-exact.png" width="779" height="208" loading="lazy" decoding="async" alt="ATP Exact"></h3>
-        <p class="line-when">Medición e instrumentación para monitoreo y control de procesos.</p>
-        <p class="line-desc">Conviene explorarla cuando necesitás conocer y registrar lo que pasa en la línea: presión, caudal u otras variables del proceso.</p>
-        <p class="line-fams">22 subfamilias · Válvulas industriales, Automatización de válvulas, Instrumentación y medición, Cañerías, bridas y accesorios, Control eléctrico y tableros</p>
-        <div class="line-acts"><a class="btn btn-ghost btn-sm" href="lineas/exact/">Ver ATP Exact</a><button class="linkbtn" data-consult="ATP EXACT">Consultar</button></div>
-      </article>
-      <article class="line" id="linea-ignis" data-line="ATP IGNIS" style="--lc: var(--l-ignis)">
-        <figure class="line-fig"><img src="img/line_ignis-600.webp" width="600" height="750" loading="lazy" decoding="async" alt="Válvula bridada con pintura roja, propia de redes contra incendio."><span class="mat">Incendio</span></figure>
-        <h3 class="line-name"><img class="line-logo" src="img/line-ignis.png" width="742" height="209" loading="lazy" decoding="async" alt="ATP Ignis"></h3>
-        <p class="line-when">Materiales y componentes para redes contra incendio.</p>
-        <p class="line-desc">Conviene explorarla cuando estás proyectando, ampliando o manteniendo la red de protección contra incendio de una planta.</p>
-        <p class="line-fams">8 subfamilias · Protección contra incendio</p>
-        <div class="line-acts"><a class="btn btn-ghost btn-sm" href="lineas/ignis/">Ver ATP Ignis</a><button class="linkbtn" data-consult="ATP IGNIS">Consultar</button></div>
-      </article>
-      <article class="line" id="linea-purity" data-line="ATP PURITY" style="--lc: var(--l-purity)">
-        <figure class="line-fig"><img src="img/line_purity-600.webp" width="600" height="750" loading="lazy" decoding="async" alt="Tubería sanitaria de acero inoxidable con abrazaderas de unión rápida y válvula mariposa."><span class="mat">Sanitario</span></figure>
-        <h3 class="line-name"><img class="line-logo" src="img/line-purity.png" width="798" height="209" loading="lazy" decoding="async" alt="ATP Purity"></h3>
-        <p class="line-when">Componentes sanitarios para procesos alimenticios y farmacéuticos.</p>
-        <p class="line-desc">Conviene explorarla cuando el producto que circula exige condiciones de higiene y una instalación que se pueda limpiar.</p>
-        <p class="line-fams">10 subfamilias · Sistemas sanitarios</p>
-        <div class="line-acts"><a class="btn btn-ghost btn-sm" href="lineas/purity/">Ver ATP Purity</a><button class="linkbtn" data-consult="ATP PURITY">Consultar</button></div>
-      </article>
+    <div class="section-head rv"><div><span class="eyebrow">Cuatro líneas ATP</span><h2 id="h-lineas">Elegí la línea por la aplicación</h2></div>
+      <p>Cada línea reúne componentes para un tipo de servicio. Si sabés qué tenés que resolver, empezá por acá.</p></div>
+    <div class="lsel rv" role="tablist" aria-label="Líneas ATP"><button type="button" role="tab" id="lt-critical" aria-controls="lp-critical" aria-selected="true" tabindex="0" style="--lc:var(--l-critical)"><img src="img/line-critical.png" width="872" height="210" alt="ATP Critical"></button><button type="button" role="tab" id="lt-exact" aria-controls="lp-exact" aria-selected="false" tabindex="-1" style="--lc:var(--l-exact)"><img src="img/line-exact.png" width="779" height="210" alt="ATP Exact"></button><button type="button" role="tab" id="lt-ignis" aria-controls="lp-ignis" aria-selected="false" tabindex="-1" style="--lc:var(--l-ignis)"><img src="img/line-ignis.png" width="742" height="210" alt="ATP Ignis"></button><button type="button" role="tab" id="lt-purity" aria-controls="lp-purity" aria-selected="false" tabindex="-1" style="--lc:var(--l-purity)"><img src="img/line-purity.png" width="798" height="210" alt="ATP Purity"></button></div>
+    <div class="lpanel" role="tabpanel" id="lp-critical" aria-labelledby="lt-critical" style="--lc:var(--l-critical)">
+      <figure><img src="img/line_critical-600.webp" width="600" height="750" loading="lazy" decoding="async" alt=""></figure>
+      <div class="lp-body"><img class="lp-logo" src="img/line-critical.png" width="872" height="210" alt="" loading="lazy"><p class="lp-when">Servicios críticos y manejo de fluidos corrosivos.</p><p class="lp-desc">Conviene explorarla cuando el fluido ataca los materiales habituales o cuando una falla compromete la continuidad del proceso.</p>
+        <p class="mono-meta" style="margin:0">36 subfamilias en 6 familias</p><div class="lp-fams"><a href="productos/valvulas/">Válvulas industriales <small>13</small></a><a href="productos/automatizacion/">Automatización de válvulas <small>5</small></a><a href="productos/canerias/">Cañerías, bridas y accesorios <small>9</small></a><a href="productos/vapor/">Sistemas de vapor <small>4</small></a><a href="productos/intercambiadores/">Intercambiadores de calor <small>3</small></a><a href="productos/bombas/">Bombas <small>2</small></a></div>
+        <div class="lp-acts"><a class="btn btn-primary" href="lineas/critical/">Ver ATP Critical <span class="arrow" aria-hidden="true">→</span></a><button type="button" class="linkbtn" data-consult="ATP CRITICAL">Consultar esta línea</button></div></div>
+    </div><div class="lpanel" role="tabpanel" id="lp-exact" aria-labelledby="lt-exact" style="--lc:var(--l-exact)" hidden>
+      <figure><img src="img/line_exact-600.webp" width="600" height="750" loading="lazy" decoding="async" alt=""></figure>
+      <div class="lp-body"><img class="lp-logo" src="img/line-exact.png" width="779" height="210" alt="" loading="lazy"><p class="lp-when">Medición e instrumentación para monitoreo y control de procesos.</p><p class="lp-desc">Conviene explorarla cuando necesitás conocer y registrar lo que pasa en la línea: presión, caudal u otras variables del proceso.</p>
+        <p class="mono-meta" style="margin:0">22 subfamilias en 5 familias</p><div class="lp-fams"><a href="productos/valvulas/">Válvulas industriales <small>2</small></a><a href="productos/automatizacion/">Automatización de válvulas <small>1</small></a><a href="productos/instrumentacion/">Instrumentación y medición <small>14</small></a><a href="productos/canerias/">Cañerías, bridas y accesorios <small>1</small></a><a href="productos/control-electrico/">Control eléctrico y tableros <small>4</small></a></div>
+        <div class="lp-acts"><a class="btn btn-primary" href="lineas/exact/">Ver ATP Exact <span class="arrow" aria-hidden="true">→</span></a><button type="button" class="linkbtn" data-consult="ATP EXACT">Consultar esta línea</button></div></div>
+    </div><div class="lpanel" role="tabpanel" id="lp-ignis" aria-labelledby="lt-ignis" style="--lc:var(--l-ignis)" hidden>
+      <figure><img src="img/line_ignis-600.webp" width="600" height="750" loading="lazy" decoding="async" alt=""></figure>
+      <div class="lp-body"><img class="lp-logo" src="img/line-ignis.png" width="742" height="210" alt="" loading="lazy"><p class="lp-when">Materiales y componentes para redes contra incendio.</p><p class="lp-desc">Conviene explorarla cuando estás proyectando, ampliando o manteniendo la red de protección contra incendio de una planta.</p>
+        <p class="mono-meta" style="margin:0">8 subfamilias en 1 familia</p><div class="lp-fams"><a href="productos/incendio/">Protección contra incendio <small>8</small></a></div>
+        <div class="lp-acts"><a class="btn btn-primary" href="lineas/ignis/">Ver ATP Ignis <span class="arrow" aria-hidden="true">→</span></a><button type="button" class="linkbtn" data-consult="ATP IGNIS">Consultar esta línea</button></div></div>
+    </div><div class="lpanel" role="tabpanel" id="lp-purity" aria-labelledby="lt-purity" style="--lc:var(--l-purity)" hidden>
+      <figure><img src="img/line_purity-600.webp" width="600" height="750" loading="lazy" decoding="async" alt=""></figure>
+      <div class="lp-body"><img class="lp-logo" src="img/line-purity.png" width="798" height="210" alt="" loading="lazy"><p class="lp-when">Componentes sanitarios para procesos alimenticios y farmacéuticos.</p><p class="lp-desc">Conviene explorarla cuando el producto que circula exige condiciones de higiene y una instalación que se pueda limpiar.</p>
+        <p class="mono-meta" style="margin:0">10 subfamilias en 1 familia</p><div class="lp-fams"><a href="productos/sanitarios/">Sistemas sanitarios <small>10</small></a></div>
+        <div class="lp-acts"><a class="btn btn-primary" href="lineas/purity/">Ver ATP Purity <span class="arrow" aria-hidden="true">→</span></a><button type="button" class="linkbtn" data-consult="ATP PURITY">Consultar esta línea</button></div></div>
     </div>
   </div>
 </section>
-
-<!-- 5 · INDUSTRIAS -->
-<section class="section industries on-dark" id="industrias" aria-labelledby="h-industrias">
-  <div class="ind-bg" aria-hidden="true">
-    <img data-ind-bg="oil" class="on" src="img/plant-1280.webp" srcset="img/plant-800.webp 800w, img/plant-1280.webp 1280w" sizes="100vw" width="1280" height="800" loading="lazy" decoding="async" alt="">
-    <img data-ind-bg="mining" class="" src="img/ind-mining-1280.webp" srcset="img/ind-mining-800.webp 800w, img/ind-mining-1280.webp 1280w" sizes="100vw" width="1280" height="800" loading="lazy" decoding="async" alt="">
-    <img data-ind-bg="energy" class="" src="img/ind-energy-1280.webp" srcset="img/ind-energy-800.webp 800w, img/ind-energy-1280.webp 1280w" sizes="100vw" width="1280" height="800" loading="lazy" decoding="async" alt="">
-    <img data-ind-bg="food" class="" src="img/ind-food-1280.webp" srcset="img/ind-food-800.webp 800w, img/ind-food-1280.webp 1280w" sizes="100vw" width="1280" height="800" loading="lazy" decoding="async" alt="">
-    <img data-ind-bg="fire" class="" src="img/ind-fire-1280.webp" srcset="img/ind-fire-800.webp 800w, img/ind-fire-1280.webp 1280w" sizes="100vw" width="1280" height="800" loading="lazy" decoding="async" alt="">
+<!-- 6 · SERVICIOS -->
+<section class="svj" id="servicios" aria-labelledby="h-servicios">
+  <div class="svj-stick">
+    <div class="svj-bg" aria-hidden="true"><img src="img/plant-1280.webp" srcset="img/plant-800.webp 800w, img/plant-1280.webp 1280w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+    <div class="wrap">
+      <span class="eyebrow" style="color:var(--ivory-dim)">Cómo trabajamos</span>
+      <h2 id="h-servicios" style="margin-top:14px">Del requerimiento a la entrega en planta</h2>
+      <div class="svj-track" aria-hidden="true"><div class="svj-fill" id="svj-fill"></div><i class="svj-node" data-i="0" style="left:0.000%"></i><i class="svj-node" data-i="1" style="left:33.333%"></i><i class="svj-node" data-i="2" style="left:66.667%"></i><i class="svj-node" data-i="3" style="left:100.000%"></i></div>
+      <ol class="svj-steps"><li data-i="0"><span class="k">01</span><b>Requerimiento</b><span>Nos compartís el listado, la especificación o la aplicación.</span></li><li data-i="1"><span class="k">02</span><b>Revisión técnica</b><span>Validamos datos de servicio, normas y materiales.</span></li><li data-i="2"><span class="k">03</span><b>Propuesta</b><span>Cotizamos la solución y, si corresponde, alternativas equivalentes.</span></li><li data-i="3"><span class="k">04</span><b>Abastecimiento</b><span>Coordinamos la provisión y la entrega en planta.</span></li></ol>
+    </div>
   </div>
+</section>
+<section class="section" aria-labelledby="h-svc">
   <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">Industrias y aplicaciones</span>
-        <h2 id="h-industrias">Dónde trabajan nuestros componentes</h2>
-      </div>
-      <p>Paradas de planta, ampliaciones y mantenimiento en industrias de proceso. Estas son algunas necesidades frecuentes y por dónde empezar.</p>
-    </div>
-    <div class="ind-grid">
-      <p class="ind-cap mono"><b>Fig. 2</b> <span id="ind-cap-text">Planta de proceso con racks de cañerías, tanques y columnas.</span> Render ilustrativo.</p>
-      <div class="ind-panel"><ul class="ind-list">
-        <li data-ind="oil"><img class="ind-thumb" src="img/plant-thumb.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><div class="ind-text"><h3>Oil &amp; gas y petroquímica</h3><p>Servicios críticos y fluidos corrosivos.</p><a class="ind-link" href="industrias/oil-gas/">Ver la industria</a></div></li>
-        <li data-ind="mining"><img class="ind-thumb" src="img/ind-mining-thumb.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><div class="ind-text"><h3>Minería</h3><p>Manejo de fluidos corrosivos en procesos y servicios de planta.</p><a class="ind-link" href="#linea-critical">Ver ATP CRITICAL</a></div></li>
-        <li data-ind="energy"><img class="ind-thumb" src="img/ind-energy-thumb.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><div class="ind-text"><h3>Generación de energía</h3><p>Medición e instrumentación para monitorear y controlar el proceso.</p><a class="ind-link" href="#linea-exact">Ver ATP EXACT</a></div></li>
-        <li data-ind="food"><img class="ind-thumb" src="img/ind-food-thumb.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><div class="ind-text"><h3>Alimentos, bebidas y farma</h3><p>Selección de componentes sanitarios para procesos alimenticios y farmacéuticos.</p><a class="ind-link" href="#linea-purity">Ver ATP PURITY</a></div></li>
-        <li data-ind="fire"><img class="ind-thumb" src="img/ind-fire-thumb.webp" width="320" height="200" loading="lazy" decoding="async" alt=""><div class="ind-text"><h3>Protección contra incendio en planta</h3><p>Materiales y componentes para la red contra incendio de cualquier instalación.</p><a class="ind-link" href="#linea-ignis">Ver ATP IGNIS</a></div></li>
-      </ul></div>
-    </div>
+    <div class="section-head rv"><div><span class="eyebrow">Servicios</span><h2 id="h-svc">Acompañamiento técnico, además del producto</h2></div>
+      <p>El mismo equipo que importa y distribuye te ayuda a definir qué necesitás.</p></div>
+    <div class="svc3"><article class="rv d1"><span class="tnum">01</span><h3>Ingeniería de detalle</h3><p>Trabajamos sobre la especificación del proyecto para definir los componentes de conducción y control.</p></article><article class="rv d2"><span class="tnum">02</span><h3>Consultoría en válvulas y automatización</h3><p>Te ayudamos a seleccionar y dimensionar válvulas y actuadores según las condiciones de operación.</p></article><article class="rv d3"><span class="tnum">03</span><h3>Abastecimiento de proyectos</h3><p>Coordinamos la provisión de los componentes de una parada de planta, una ampliación o un plan de mantenimiento.</p></article></div>
+    <div class="about-strip rv"><div class="iso-mark" aria-hidden="true">ISO<br>9001<br>:2015</div>
+      <p><b>Procesos certificados ISO 9001:2015</b> · Oficinas en Buenos Aires, Campana, Miami y Lima.</p>
+      <div class="lp-acts"><a class="btn btn-ghost-dark btn-sm" href="servicios/">Ver servicios</a><a class="btn btn-primary btn-sm" href="nosotros/">Conocé ATP</a></div></div>
   </div>
 </section>
-
-<!-- 6 · SERVICIOS Y RESPALDO -->
-<section class="section" id="servicios" aria-labelledby="h-servicios">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">Servicios</span>
-        <h2 id="h-servicios">Acompañamiento técnico, del requerimiento al abastecimiento</h2>
-      </div>
-      <p>Además de importar y distribuir, ATP acompaña la definición técnica de cada pedido para que lo que llega a planta sea lo que el proceso necesita.</p>
-    </div>
-    <div class="services-list">
-      <article class="svc">
-        <h3>Ingeniería de detalle</h3>
-        <p>Trabajamos sobre la especificación del proyecto para definir los componentes de conducción y control.</p>
-        <dl class="get"><dt>Qué recibís</dt><dd>Una revisión técnica de tu requerimiento y la definición de los componentes que lo resuelven.</dd></dl>
-      </article>
-      <article class="svc">
-        <h3>Consultoría en válvulas y automatización</h3>
-        <p>Te ayudamos a seleccionar y dimensionar válvulas y actuadores según las condiciones de operación.</p>
-        <dl class="get"><dt>Qué recibís</dt><dd>Apoyo para elegir la válvula adecuada para el fluido, la presión, la temperatura y el tipo de maniobra.</dd></dl>
-      </article>
-      <article class="svc">
-        <h3>Abastecimiento de proyectos</h3>
-        <p>Coordinamos la provisión de los componentes de una parada de planta, una ampliación o un plan de mantenimiento.</p>
-        <dl class="get"><dt>Qué recibís</dt><dd>Un interlocutor para cotizar y abastecer el listado de materiales de tu proyecto.</dd></dl>
-      </article>
-    </div>
-
-    <p class="svc-more"><a class="btn btn-ghost btn-sm" href="servicios/">Ver servicios y cómo trabajamos</a></p>
-    <div class="backing" id="nosotros">
-      <div class="iso">
-        <div class="iso-mark" aria-hidden="true">ISO<br>9001<br>:2015</div>
-        <div>
-          <h3>Procesos certificados ISO 9001:2015</h3>
-          <p>El sistema de gestión de calidad de ATP está certificado bajo la norma ISO 9001:2015. La certificación alcanza los procesos de la empresa, no la de cada producto.</p>
-        </div>
-      </div>
-      <div>
-        <h3 class="eyebrow" style="font-weight:400;margin-bottom:14px">Oficinas</h3>
-        <ul class="offices">
-          <li><span class="city">Buenos Aires</span><span class="country">Argentina</span></li>
-          <li><span class="city">Campana</span><span class="country">Argentina</span></li>
-          <li><span class="city">Miami</span><span class="country">Estados Unidos</span></li>
-          <li><span class="city">Lima</span><span class="country">Perú</span></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- 7 · COTIZACIÓN -->
 <section class="section quote on-dark" id="cotizar" aria-labelledby="h-cotizar">
   <div class="wrap quote-grid">
@@ -770,10 +792,11 @@ p { margin: 0; }
         <p><strong>Si todavía no sabés qué pieza es:</strong> contanos el fluido, la aplicación y las condiciones de operación que conozcas.</p>
       </div>
     </div>
-
     <form class="form" id="quote-form" novalidate aria-labelledby="h-cotizar">
       <div id="form-body">
-        <div class="form-grid">
+        <ol class="steps-bar" aria-label="Pasos"><li class="on" data-s="0">1. Tu requerimiento</li><li data-s="1">2. Tus datos</li><li data-s="2">3. Revisar y enviar</li></ol>
+        <p class="sr-only" id="step-status" aria-live="polite"></p>
+        <div class="fstep" data-step="0"><div class="form-grid">
           <fieldset class="mode field full">
             <legend>¿Cómo querés empezar?</legend>
             <div class="mode-opts">
@@ -781,32 +804,10 @@ p { margin: 0; }
               <label><input type="radio" name="modo" id="modo-aplicacion" value="aplicacion"> Tengo una aplicación por resolver</label>
             </div>
           </fieldset>
-
           <div class="context field full" id="context" hidden>
             <span>Consulta sobre <strong id="context-name"></strong></span>
             <button type="button" class="linkbtn" id="context-change">Cambiar</button>
             <button type="button" class="linkbtn" id="context-clear">Quitar</button>
-          </div>
-
-          <div class="field">
-            <label for="f-nombre">Nombre y apellido</label>
-            <input type="text" id="f-nombre" name="nombre" autocomplete="name" required aria-describedby="e-nombre">
-            <p class="err" id="e-nombre" aria-live="polite"></p>
-          </div>
-          <div class="field">
-            <label for="f-empresa">Empresa</label>
-            <input type="text" id="f-empresa" name="empresa" autocomplete="organization" required aria-describedby="e-empresa">
-            <p class="err" id="e-empresa" aria-live="polite"></p>
-          </div>
-          <div class="field">
-            <label for="f-correo">Correo laboral</label>
-            <input type="email" id="f-correo" name="correo" autocomplete="email" inputmode="email" required aria-describedby="e-correo">
-            <p class="err" id="e-correo" aria-live="polite"></p>
-          </div>
-          <div class="field">
-            <label for="f-tel">Teléfono <span class="opt">(opcional)</span></label>
-            <input type="tel" id="f-tel" name="telefono" autocomplete="tel" inputmode="tel" aria-describedby="e-tel">
-            <p class="err" id="e-tel" aria-live="polite"></p>
           </div>
           <div class="field full">
             <label for="f-interes">Familia o línea de interés <span class="opt">(opcional)</span></label>
@@ -843,7 +844,7 @@ p { margin: 0; }
             <div class="file-drop" id="file-drop">
               <div class="file-row" id="file-empty">
                 <label class="btn btn-ghost btn-sm" for="f-adjunto">Elegir archivo</label>
-                <span class="hint" id="h-adjunto">PDF, Excel, Word, CSV o imagen. Hasta 10 MB. También podés arrastrarlo acá.</span>
+                <span class="hint" id="h-adjunto">PDF, Excel, Word, CSV o imagen. Hasta 10 MB. Si es Excel o CSV, te mostramos lo que leímos.</span>
               </div>
               <input type="file" id="f-adjunto" name="adjunto" class="sr-only" accept=".pdf,.xls,.xlsx,.csv,.doc,.docx,.png,.jpg,.jpeg" aria-labelledby="l-adjunto" aria-describedby="h-adjunto e-adjunto">
               <div class="file-row" id="file-full" hidden>
@@ -852,15 +853,38 @@ p { margin: 0; }
               </div>
             </div>
             <p class="err" id="e-adjunto" aria-live="polite"></p>
+            <div id="bom" aria-live="polite"></div>
           </div>
-          <div class="field full">
+        </div><div class="fstep-actions"><button type="button" class="btn btn-primary" data-next>Siguiente: tus datos <span class="arrow" aria-hidden="true">→</span></button></div></div>
+        <div class="fstep" data-step="1" hidden><div class="form-grid">
+          <div class="field">
+            <label for="f-nombre">Nombre y apellido</label>
+            <input type="text" id="f-nombre" name="nombre" autocomplete="name" required aria-describedby="e-nombre">
+            <p class="err" id="e-nombre" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-empresa">Empresa</label>
+            <input type="text" id="f-empresa" name="empresa" autocomplete="organization" required aria-describedby="e-empresa">
+            <p class="err" id="e-empresa" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-correo">Correo laboral</label>
+            <input type="email" id="f-correo" name="correo" autocomplete="email" inputmode="email" required aria-describedby="e-correo">
+            <p class="err" id="e-correo" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-tel">Teléfono <span class="opt">(opcional)</span></label>
+            <input type="tel" id="f-tel" name="telefono" autocomplete="tel" inputmode="tel" aria-describedby="e-tel">
+            <p class="err" id="e-tel" aria-live="polite"></p>
+          </div>
+        </div><div class="fstep-actions"><button type="button" class="btn btn-primary" data-next>Siguiente: revisar <span class="arrow" aria-hidden="true">→</span></button><button type="button" class="btn btn-ghost" data-prev>Volver</button></div></div>
+        <div class="fstep" data-step="2" hidden>
+          <dl class="review" id="review"></dl>
+          <div class="form-grid"><div class="field full">
             <label class="check" for="f-consent"><input type="checkbox" id="f-consent" name="consentimiento" required aria-describedby="e-consent"> <span>Acepto que ATP Solutions use estos datos para responder a mi consulta, conforme a la Ley 25.326 de Protección de Datos Personales.</span></label>
             <p class="err" id="e-consent" aria-live="polite"></p>
-          </div>
-        </div>
-        <div class="form-actions">
-          <button type="submit" class="btn btn-primary" id="submit">Enviar solicitud</button>
-          <span class="demo-note">Prototipo: no se envía ningún dato.</span>
+          </div></div>
+          <div class="fstep-actions"><button type="submit" class="btn btn-primary" id="submit">Enviar solicitud</button><button type="button" class="btn btn-ghost" data-prev>Volver</button><span class="demo-note">Prototipo: no se envía ningún dato.</span></div>
         </div>
       </div>
       <div class="done" id="done" hidden tabindex="-1" role="status">
@@ -892,7 +916,7 @@ p { margin: 0; }
       <div>
         <ul>
           <li><a href="#servicios">Servicios</a></li>
-          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="nosotros/">Nosotros</a></li>
           <li><a href="#cotizar">Solicitar cotización</a></li>
         </ul>
       </div>
@@ -909,191 +933,239 @@ p { margin: 0; }
 </div>
 
 <script>
+/* Origen: interacción de la portada v3 del prototipo ATP · ALIVE · dic 2026 */
 document.documentElement.lang = 'es-AR';
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var root = document.documentElement;
   var mqMobile = window.matchMedia('(max-width: 860px)');
+  var mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var motion = !mqReduce.matches;
+  root.classList.add('js'); if (motion) root.classList.add('motion');
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  /* ---------- Explorador ---------- */
-  var btns = $$('.idx-btn');
-  function select(btn, opts) {
-    opts = opts || {};
-    var wasOpen = btn.getAttribute('aria-expanded') === 'true';
-    btns.forEach(function (b) {
-      b.setAttribute('aria-expanded', 'false');
-      document.getElementById(b.getAttribute('aria-controls')).hidden = true;
-    });
-    if (wasOpen && mqMobile.matches && !opts.force) return; // en celular se puede cerrar
-    btn.setAttribute('aria-expanded', 'true');
-    document.getElementById(btn.getAttribute('aria-controls')).hidden = false;
-  }
-  btns.forEach(function (b) { b.addEventListener('click', function () { select(b); }); });
-  select($('#fb-val'), { force: true }); // familia seleccionada al cargar
-  function selectFamilyByName(name) {
-    var b = btns.filter(function (x) { return x.dataset.family === name; })[0];
-    if (b) select(b, { force: true });
-    return b;
-  }
-
-  /* Menú de productos y menú móvil: se construyen desde el índice */
-  var megaList = $('#mega-list'), drawerFams = $('#drawer-fams');
-  btns.forEach(function (b) {
-    var name = b.dataset.family;
-    var desc = $('#' + b.getAttribute('aria-controls') + ' .idx-body p').textContent.split('. ')[0] + '.';
-    var li = document.createElement('li');
-    li.innerHTML = '<a href="#explorador" data-family-link=""><span class="mega-name"></span><span class="arrow" aria-hidden="true">→</span><span class="mega-desc"></span></a>';
-    li.querySelector('a').dataset.familyLink = name;
-    li.querySelector('.mega-name').textContent = name;
-    li.querySelector('.mega-desc').textContent = desc;
-    megaList.appendChild(li);
-    var li2 = document.createElement('li');
-    li2.innerHTML = '<a href="#explorador"></a>';
-    li2.querySelector('a').textContent = name;
-    li2.querySelector('a').dataset.familyLink = name;
-    drawerFams.appendChild(li2);
-  });
+  /* Cabecera con sombra al bajar */
+  var header = $('.site-header');
+  function onScrollHeader() { header.classList.toggle('scrolled', scrollY > 8); }
+  addEventListener('scroll', onScrollHeader, { passive: true }); onScrollHeader();
 
   /* Mega menú */
   var megaBtn = $('#mega-btn'), mega = $('#mega');
   function openMega() { mega.hidden = false; megaBtn.setAttribute('aria-expanded', 'true'); }
-  function closeMega(returnFocus) { if (mega.hidden) return; mega.hidden = true; megaBtn.setAttribute('aria-expanded', 'false'); if (returnFocus) megaBtn.focus(); }
+  function closeMega(f) { if (mega.hidden) return; mega.hidden = true; megaBtn.setAttribute('aria-expanded', 'false'); if (f) megaBtn.focus(); }
   megaBtn.addEventListener('click', function () { mega.hidden ? openMega() : closeMega(); });
   megaBtn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown') { e.preventDefault(); openMega(); var f = $('a', mega); f && f.focus(); } });
-  document.addEventListener('click', function (e) { if (!mega.hidden && !mega.contains(e.target) && !megaBtn.contains(e.target)) closeMega(); });
+  document.addEventListener('click', function (e) { if (!mega.hidden && !mega.contains(e.target) && !megaBtn.contains(e.target)) closeMega(); if (e.target.closest('[data-close-mega]')) closeMega(); });
   mega.addEventListener('focusout', function (e) { if (e.relatedTarget && !mega.contains(e.relatedTarget) && e.relatedTarget !== megaBtn) closeMega(); });
 
-  /* Drawer móvil */
+  /* Menú móvil */
   var drawer = $('#drawer'), menuBtn = $('#menu-btn');
   function openDrawer() { drawer.hidden = false; menuBtn.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; $('#drawer-close').focus(); }
-  function closeDrawer(returnFocus) { if (drawer.hidden) return; drawer.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; if (returnFocus) menuBtn.focus(); }
+  function closeDrawer(f) { if (drawer.hidden) return; drawer.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; if (f) menuBtn.focus(); }
   menuBtn.addEventListener('click', openDrawer);
   $('#drawer-close').addEventListener('click', function () { closeDrawer(true); });
   drawer.addEventListener('click', function (e) { if (e.target.closest('a')) closeDrawer(false); });
-  drawer.addEventListener('keydown', function (e) { // trampa de foco
+  drawer.addEventListener('keydown', function (e) {
     if (e.key !== 'Tab') return;
-    var f = $$('a, button', drawer); var first = f[0], last = f[f.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    var f = $$('a, button', drawer), a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
   });
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
-    if (!drawer.hidden) closeDrawer(true);
-    else if (!mega.hidden) closeMega(true);
-  });
+  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; if (!drawer.hidden) closeDrawer(true); else if (!mega.hidden) closeMega(true); });
   mqMobile.addEventListener && mqMobile.addEventListener('change', function () { closeDrawer(false); closeMega(false); });
-
-  /* Enlaces a familias desde menús */
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('[data-family-link]');
-    if (a) {
-      e.preventDefault();
-      closeMega(false); closeDrawer(false);
-      var b = selectFamilyByName(a.dataset.familyLink);
-      goTo('explorador', b);
-    }
-    if (e.target.closest('[data-close-mega]')) closeMega(false);
-  });
 
   function goTo(id, focusEl) {
     var el = document.getElementById(id);
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var target = (focusEl && mqMobile.matches) ? focusEl : el;
-    target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    if (focusEl) setTimeout(function () { focusEl.focus({ preventScroll: true }); }, reduce ? 0 : 450);
+    target.scrollIntoView({ behavior: motion ? 'smooth' : 'auto', block: 'start' });
+    if (focusEl) setTimeout(function () { focusEl.focus({ preventScroll: true }); }, motion ? 500 : 0);
     try { history.replaceState(null, '', '#' + id); } catch (err) {}
   }
 
-  /* ---------- Formulario ---------- */
+  /* Apariciones y contadores */
+  var rvs = $$('.rv');
+  function countUp(el) {
+    var to = +el.dataset.count; if (!motion) { el.textContent = to; return; }
+    var t0 = performance.now(), dur = 1100;
+    (function step(t) { var p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); })(t0);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (!e.isIntersecting && e.boundingClientRect.top > 0) return; e.target.classList.add('in'); var c = $('[data-count]', e.target); if (c) countUp(c); io.unobserve(e.target); });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+    rvs.forEach(function (el) { io.observe(el); });
+  } else rvs.forEach(function (el) { el.classList.add('in'); });
+
+  /* Planta interactiva */
+  var ZONES = {"bloqueo": {"n": 1, "t": "Bloqueo y aislamiento", "d": "Abrir, cerrar o aislar un tramo de la línea, también en servicio severo y con fluidos corrosivos.", "f": [["Válvulas industriales", "productos/valvulas/"]], "l": "ATP Critical", "lu": "lineas/critical/", "c": "#DDA46F"}, "alivio": {"n": 2, "t": "Seguridad y alivio", "d": "Proteger tanques, equipos y cañerías de una sobrepresión con válvulas de seguridad y alivio.", "f": [["Válvulas industriales", "productos/valvulas/"]], "l": "ATP Critical", "lu": "lineas/critical/", "c": "#DDA46F"}, "auto": {"n": 3, "t": "Automatización", "d": "Operar válvulas a distancia o dentro de un lazo de control, con actuadores y posicionadores.", "f": [["Automatización de válvulas", "productos/automatizacion/"]], "l": "ATP Critical", "lu": "lineas/critical/", "c": "#DDA46F"}, "medicion": {"n": 4, "t": "Medición y control", "d": "Conocer presión, caudal, nivel o temperatura y regular el proceso con válvulas de control.", "f": [["Instrumentación y medición", "productos/instrumentacion/"], ["Válvulas industriales", "productos/valvulas/"]], "l": "ATP Exact", "lu": "lineas/exact/", "c": "#6BBBAE"}, "bombas": {"n": 5, "t": "Bombeo", "d": "Mover el fluido con el caudal y la presión que pide el proceso.", "f": [["Bombas", "productos/bombas/"]], "l": "ATP Critical", "lu": "lineas/critical/", "c": "#DDA46F"}, "vapor": {"n": 6, "t": "Vapor e intercambio de calor", "d": "Calentar o enfriar el proceso y recuperar el condensado sin pérdidas.", "f": [["Sistemas de vapor", "productos/vapor/"], ["Intercambiadores de calor", "productos/intercambiadores/"]], "l": "ATP Critical", "lu": "lineas/critical/", "c": "#DDA46F"}, "pip": {"n": 7, "t": "Cañerías y conexiones", "d": "Caños, bridas, juntas, espárragos y accesorios que unen toda la instalación.", "f": [["Cañerías, bridas y accesorios", "productos/canerias/"]], "l": "ATP Critical", "lu": "lineas/critical/", "c": "#DDA46F"}, "incendio": {"n": 8, "t": "Red contra incendio", "d": "Detectar, dar la alarma y combatir el fuego: rociadores, hidrantes, válvulas y bombeo.", "f": [["Protección contra incendio", "productos/incendio/"]], "l": "ATP Ignis", "lu": "lineas/ignis/", "c": "#E0866F"}, "san": {"n": 9, "t": "Línea sanitaria", "d": "Conducir producto alimenticio o farmacéutico con higiene y limpieza en sitio (CIP).", "f": [["Sistemas sanitarios", "productos/sanitarios/"]], "l": "ATP Purity", "lu": "lineas/purity/", "c": "#05C3DE"}, "ele": {"n": 10, "t": "Control eléctrico", "d": "Tableros, PLC, fuentes y cables que comandan bombas y válvulas.", "f": [["Control eléctrico y tableros", "productos/control-electrico/"]], "l": "ATP Exact", "lu": "lineas/exact/", "c": "#6BBBAE"}}, INDS = {"todas": {"n": "Toda la planta", "z": null, "u": null}, "oil": {"n": "Oil & gas y petroquímica", "z": ["bloqueo", "alivio", "auto", "medicion", "vapor", "pip", "incendio"], "u": "industrias/oil-gas/"}, "mining": {"n": "Minería", "z": ["bloqueo", "bombas", "pip", "medicion", "auto"], "u": null}, "energy": {"n": "Generación de energía", "z": ["vapor", "medicion", "alivio", "ele", "bombas"], "u": null}, "food": {"n": "Alimentos, bebidas y farma", "z": ["san", "bombas", "vapor", "medicion"], "u": null}, "fire": {"n": "Protección contra incendio", "z": ["incendio", "bombas", "bloqueo"], "u": null}};
+  var stage = $('#plant'), panel = $('#plant-panel'), curInd = 'todas', curZ = null;
+  function zoneOk(k) { var I = INDS[curInd]; return !I.z || I.z.indexOf(k) >= 0; }
+  function showZone(k, fromUser) {
+    var Z = ZONES[k]; curZ = k;
+    stage.classList.add('focus');
+    $$('.z[data-z]', stage).forEach(function (g) { g.classList.toggle('on', g.dataset.z === k); });
+    $$('[data-z]').forEach(function (b) { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(b.dataset.z === k)); });
+    var I = INDS[curInd];
+    panel.style.setProperty('--zc', Z.c);
+    panel.innerHTML = '<span class="eyebrow">Zona ' + Z.n + ' de 10</span><h3>' + esc(Z.t) + '</h3><p>' + esc(Z.d) + '</p>' +
+      '<ul class="pp-fams">' + Z.f.map(function (f) { return '<li><a href="' + f[1] + '">' + esc(f[0]) + '<span aria-hidden="true">→</span></a></li>'; }).join('') + '</ul>' +
+      '<a class="pp-line" href="' + Z.lu + '"><i style="background:' + Z.c + '"></i>' + esc(Z.l) + '</a>' +
+      '<div class="pp-acts"><button type="button" class="btn btn-primary btn-sm" data-consult="' + esc(Z.t) + '">Cotizar para esta aplicación</button></div>' +
+      (I.z ? '<p class="pp-ind">Industria: <b>' + esc(I.n) + '</b>' + (I.u ? ' · <a href="' + I.u + '">Ver la página de la industria</a>' : '') + '</p>' : '');
+    if (fromUser && motion && panel.animate) panel.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  }
+  function setInd(k) {
+    curInd = k; var I = INDS[k];
+    $$('.ind-chips button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.ind === k)); });
+    $$('.z[data-z]', stage).forEach(function (g) { g.classList.toggle('dim', !zoneOk(g.dataset.z)); });
+    $$('.hs').forEach(function (b) { b.classList.toggle('dim', !zoneOk(b.dataset.z)); });
+    showZone(I.z ? I.z[0] : (curZ || 'bloqueo'), true);
+  }
+  if (stage) {
+    document.addEventListener('click', function (e) { var b = e.target.closest('.hs, .zone-list button'); if (b) showZone(b.dataset.z, true); var c = e.target.closest('.ind-chips button'); if (c) setInd(c.dataset.ind); });
+    $$('.hs').forEach(function (b) { b.addEventListener('pointerenter', function () { if (matchMedia('(hover: hover)').matches) showZone(b.dataset.z, false); }); });
+    showZone('bloqueo', false);
+    /* Recorrido automático suave hasta que la persona interactúa */
+    if (motion && 'IntersectionObserver' in window) {
+      var tour = null, order = Object.keys(ZONES), touched = false;
+      ['pointerdown', 'keydown'].forEach(function (t) { $('#industrias').addEventListener(t, function () { touched = true; clearInterval(tour); }, { once: true }); });
+      new IntersectionObserver(function (es) {
+        clearInterval(tour);
+        if (es[0].isIntersecting && !touched) tour = setInterval(function () { var list = order.filter(zoneOk); var i = (list.indexOf(curZ) + 1) % list.length; showZone(list[i], true); }, 3200);
+      }, { threshold: .4 }).observe(stage);
+    }
+  }
+
+  /* Líneas: pestañas */
+  var tabs = $$('.lsel [role="tab"]');
+  function selTab(t, focus) {
+    tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; var p = document.getElementById(x.getAttribute('aria-controls')); p.hidden = !on;
+      if (on && motion && p.animate) p.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' }); });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selTab(t); });
+    t.addEventListener('keydown', function (e) {
+      var k = { ArrowRight: 1, ArrowLeft: -1, Home: 'h', End: 'e' }[e.key]; if (k === undefined) return; e.preventDefault();
+      var n = k === 'h' ? 0 : k === 'e' ? tabs.length - 1 : (i + k + tabs.length) % tabs.length; selTab(tabs[n], true);
+    });
+  });
+
+  /* Servicios: recorrido con el scroll y foto en parallax */
+  var svj = $('#servicios');
+  if (svj) {
+    var fill = $('#svj-fill'), bg = $('.svj-bg', svj), sNodes = $$('.svj-node', svj), sSteps = $$('.svj-steps li', svj);
+    var setP = function (p) { fill.style.width = (p * 100) + '%'; var a = Math.min(3, Math.floor(p * 4 + .1));
+      sNodes.forEach(function (n) { n.classList.toggle('on', +n.dataset.i <= a); }); sSteps.forEach(function (n) { n.classList.toggle('on', +n.dataset.i <= a); }); };
+    if (!motion) setP(1);
+    else {
+      var onS = function () { var r = svj.getBoundingClientRect(), span = r.height - innerHeight; var q = -r.top / span;
+        setP(Math.max(0, Math.min(1, q))); bg.style.transform = 'translate3d(0,' + ((0.5 - Math.max(-1, Math.min(2, q))) * 10) + '%,0) scale(1.06)'; };
+      addEventListener('scroll', onS, { passive: true }); addEventListener('resize', onS); onS();
+    }
+  }
+
+  /* ---------- Formulario por pasos ---------- */
   var form = $('#quote-form'), interes = $('#f-interes'), ctx = $('#context'), ctxName = $('#context-name');
-  var detalle = $('#f-detalle'), hintDet = $('#h-detalle');
+  var hintDet = $('#h-detalle'), step = 0, stepsEl = $$('.fstep', form), bar = $$('.steps-bar li', form);
   var hints = {
     listado: 'Pegá el listado o describilo con tus palabras: cantidades, medidas, materiales o normas que conozcas.',
     aplicacion: 'Contanos qué fluido conducís, para qué proceso y en qué condiciones (presión, temperatura, caudal), aunque no sepas el nombre de la pieza.'
   };
-  function setMode(m) {
-    var r = document.getElementById('modo-' + m); if (r) r.checked = true;
-    hintDet.textContent = hints[m];
-  }
+  function setMode(m) { var r = document.getElementById('modo-' + m); if (r) r.checked = true; hintDet.textContent = hints[m]; }
   $$('input[name="modo"]').forEach(function (r) { r.addEventListener('change', function () { setMode(r.value); }); });
-
   function setContext(name) {
-    interes.value = name || '';
-    ctx.hidden = !name;
-    ctxName.textContent = name || '';
+    if (name && ![].some.call(interes.options, function (o) { return o.value === name || o.text === name; })) { var o = document.createElement('option'); o.text = name; interes.appendChild(o); }
+    interes.value = name || ''; ctx.hidden = !name; ctxName.textContent = name || '';
   }
   interes.addEventListener('change', function () { setContext(interes.value); });
-  /* Llegada desde una página interna: ?interes=… o ?modo=aplicacion */
-  (function () {
-    var q = new URLSearchParams(location.search), it = q.get('interes'), md = q.get('modo');
-    if (md) setMode(md);
-    if (it) {
-      if (![].some.call(interes.options, function (o) { return o.value === it || o.text === it; })) { var o = document.createElement('option'); o.text = it; interes.appendChild(o); }
-      setContext(it);
-    }
-  })();
-
   $('#context-change').addEventListener('click', function () { interes.focus(); });
   $('#context-clear').addEventListener('click', function () { setContext(''); interes.focus(); });
+  (function () { var q = new URLSearchParams(location.search), it = q.get('interes'), md = q.get('modo'); if (md) setMode(md); if (it) setContext(it); })();
 
+  function showStep(n, focus) {
+    step = n;
+    stepsEl.forEach(function (s, i) { s.hidden = i !== n; });
+    bar.forEach(function (b, i) { b.classList.toggle('on', i === n); b.classList.toggle('done', i < n); if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    $('#step-status').textContent = 'Paso ' + (n + 1) + ' de 3: ' + bar[n].textContent.replace(/^\d\.\s*/, '');
+    if (n === 2) review();
+    if (motion && stepsEl[n].animate) stepsEl[n].animate([{ opacity: 0, transform: 'translateX(14px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    if (focus) { var f = $('input:not([type=hidden]):not(.sr-only), select, textarea, button', stepsEl[n]); f && f.focus(); }
+  }
   document.addEventListener('click', function (e) {
-    var c = e.target.closest('[data-consult]');
-    var q = e.target.closest('[data-quote]');
-    var m = e.target.closest('[data-mode]');
-    if (c) {
-      e.preventDefault();
-      setContext(c.dataset.consult);
-      $$('.line').forEach(function (l) { l.dataset.selected = String(l.dataset.line === c.dataset.consult); });
-      goTo('cotizar', $('#f-nombre'));
-    } else if (q || m) {
-      e.preventDefault();
-      closeDrawer(false); closeMega(false);
-      if (m) setMode(m.dataset.mode);
-      goTo('cotizar', $('#f-nombre'));
-    }
+    var c = e.target.closest('[data-consult]'), q = e.target.closest('[data-quote]'), m = e.target.closest('[data-mode]');
+    if (c) { e.preventDefault(); setContext(c.dataset.consult); showStep(0); goTo('cotizar', $('#f-detalle')); }
+    else if (q || m) { e.preventDefault(); closeDrawer(false); closeMega(false); if (m) setMode(m.dataset.mode); showStep(0); goTo('cotizar', $('#f-detalle')); }
   });
 
-  /* Adjunto */
-  var file = $('#f-adjunto'), drop = $('#file-drop'), MAX = 10 * 1024 * 1024;
+  /* Adjunto con vista previa de Excel o CSV */
+  var file = $('#f-adjunto'), drop = $('#file-drop'), MAX = 10 * 1024 * 1024, dropped = null, bomRows = 0;
   var okExt = /\.(pdf|xlsx?|csv|docx?|png|jpe?g)$/i;
+  function curFile() { return file.files[0] || dropped; }
   function showFile(f) {
-    var err = $('#e-adjunto');
-    err.textContent = '';
+    var err = $('#e-adjunto'); err.textContent = ''; $('#bom').innerHTML = ''; bomRows = 0;
     if (!f) { $('#file-empty').hidden = false; $('#file-full').hidden = true; return; }
-    if (!okExt.test(f.name)) { err.textContent = 'Ese formato no se puede adjuntar. Usá PDF, Excel, Word, CSV o una imagen.'; file.value = ''; return showFile(null); }
-    if (f.size > MAX) { err.textContent = 'El archivo pesa más de 10 MB. Reducilo o compartí el detalle en el campo de texto.'; file.value = ''; return showFile(null); }
+    if (!okExt.test(f.name)) { err.textContent = 'Ese formato no se puede adjuntar. Usá PDF, Excel, Word, CSV o una imagen.'; file.value = ''; dropped = null; return showFile(null); }
+    if (f.size > MAX) { err.textContent = 'El archivo pesa más de 10 MB. Reducilo o compartí el detalle en el campo de texto.'; file.value = ''; dropped = null; return showFile(null); }
     var kb = f.size / 1024;
     $('#file-name').textContent = f.name + ' · ' + (kb > 1024 ? (kb / 1024).toFixed(1) + ' MB' : Math.max(1, Math.round(kb)) + ' KB');
     $('#file-empty').hidden = true; $('#file-full').hidden = false;
+    preview(f);
+    var d = $('#f-detalle'); if (d.getAttribute('aria-invalid') === 'true') check('f-detalle');
   }
-  var dropped = null;
+  async function readXLSX(buf) {
+    var dv = new DataView(buf), u8 = new Uint8Array(buf), e = -1, i;
+    for (i = u8.length - 22; i >= Math.max(0, u8.length - 66000); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+    if (e < 0) throw new Error('zip');
+    var n = dv.getUint16(e + 10, true), p = dv.getUint32(e + 16, true), files = {};
+    for (var k = 0; k < n; k++) { var m = dv.getUint16(p + 10, true), cs = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+      files[new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nl))] = { m: m, cs: cs, off: off }; p += 46 + nl + xl + cl; }
+    async function get(name) { var f = files[name]; if (!f) return null; var ln = dv.getUint16(f.off + 26, true), lx = dv.getUint16(f.off + 28, true), data = u8.subarray(f.off + 30 + ln + lx, f.off + 30 + ln + lx + f.cs);
+      if (f.m === 0) return new TextDecoder().decode(data);
+      return await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text(); }
+    var P = new DOMParser(), ss = [], sst = await get('xl/sharedStrings.xml');
+    if (sst) P.parseFromString(sst, 'application/xml').querySelectorAll('si').forEach(function (si) { ss.push([].map.call(si.querySelectorAll('t'), function (t) { return t.textContent; }).join('')); });
+    var sheet = Object.keys(files).filter(function (f) { return /^xl\/worksheets\/sheet\d+\.xml$/.test(f); }).sort()[0];
+    var doc = P.parseFromString(await get(sheet), 'application/xml'), rows = [];
+    doc.querySelectorAll('row').forEach(function (r) { var row = [];
+      r.querySelectorAll('c').forEach(function (c) { var ref = c.getAttribute('r') || '', col = ref.replace(/\d+/g, '').split('').reduce(function (a, ch) { return a * 26 + ch.charCodeAt(0) - 64; }, 0) - 1, t = c.getAttribute('t'), v = c.querySelector('v');
+        var val = t === 's' ? ss[+(v && v.textContent)] : t === 'inlineStr' ? (c.querySelector('t') || {}).textContent : v ? v.textContent : ''; row[col >= 0 ? col : row.length] = val == null ? '' : val; });
+      if (row.some(function (x) { return String(x || '').trim(); })) rows.push(Array.from(row, function (x) { return x == null ? '' : x; })); });
+    return rows;
+  }
+  function readCSV(t) { var lines = t.split(/\r?\n/).filter(function (l) { return l.trim(); }); var sep = (lines[0].match(/;/g) || []).length > (lines[0].match(/,/g) || []).length ? ';' : ',';
+    return lines.map(function (l) { var out = [], cur = '', q = false; for (var ch of l) { if (ch === '"') { q = !q; continue; } if (ch === sep && !q) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out; }); }
+  async function preview(x) {
+    var ext = x.name.toLowerCase().split('.').pop(); if (['xlsx', 'csv'].indexOf(ext) < 0 || !window.DecompressionStream && ext === 'xlsx') return;
+    try {
+      var rows = ext === 'csv' ? readCSV(await x.text()) : await readXLSX(await x.arrayBuffer()); if (!rows.length) return;
+      var head = rows[0], body = rows.slice(1), nc = Math.min(6, Math.max.apply(null, rows.slice(0, 8).map(function (r) { return r.length; }))); bomRows = body.length;
+      var cols = function (r, tag) { var o = ''; for (var i = 0; i < nc; i++) o += '<' + tag + '>' + esc(r[i] == null ? '' : r[i]) + '</' + tag + '>'; return o; };
+      $('#bom').innerHTML = '<div class="bom"><p><b>Leímos ' + body.length + ' ' + (body.length === 1 ? 'ítem' : 'ítems') + '</b> de «' + esc(x.name) + '». Así lo recibe el equipo:</p><div class="tw"><table><thead><tr>' + cols(head, 'th') + '</tr></thead><tbody>' +
+        body.slice(0, 5).map(function (r) { return '<tr>' + cols(r, 'td') + '</tr>'; }).join('') + '</tbody></table></div>' + (body.length > 5 ? '<p>… y ' + (body.length - 5) + ' ítems más.</p>' : '') + '</div>';
+    } catch (err) { $('#bom').innerHTML = '<p class="hint">No pudimos previsualizar «' + esc(x.name) + '», pero se adjunta igual.</p>'; }
+  }
   file.addEventListener('change', function () { dropped = null; showFile(file.files[0]); });
   $('#file-remove').addEventListener('click', function () { file.value = ''; dropped = null; showFile(null); $('label[for="f-adjunto"]').focus(); });
   ['dragenter', 'dragover'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('drag'); }); });
   ['dragleave', 'drop'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove('drag'); }); });
-  drop.addEventListener('drop', function (e) {
-    var f = e.dataTransfer && e.dataTransfer.files[0]; if (!f) return;
-    try { var dt = new DataTransfer(); dt.items.add(f); file.files = dt.files; dropped = null; } catch (err) { dropped = f; }
-    showFile(f);
-  });
+  drop.addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files[0]; if (!f) return; try { var dt = new DataTransfer(); dt.items.add(f); file.files = dt.files; dropped = null; } catch (err) { dropped = f; } showFile(f); });
   $('label[for="f-adjunto"]').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); } });
   $('label[for="f-adjunto"]').tabIndex = 0;
 
-  /* Validación */
   var rules = {
+    'f-detalle': function (v) { return (v.trim().length < 10 && !curFile()) ? 'Contanos qué necesitás en pocas palabras (mínimo 10 caracteres) o adjuntá tu listado.' : ''; },
     'f-nombre': function (v) { return v.trim().length < 2 ? 'Escribí tu nombre y apellido.' : ''; },
     'f-empresa': function (v) { return v.trim().length < 2 ? 'Escribí el nombre de tu empresa.' : ''; },
     'f-correo': function (v) { return !v.trim() ? 'Escribí tu correo para que podamos responderte.' : (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? 'Revisá el correo: falta la @ o el dominio (por ejemplo, nombre@empresa.com.ar).' : ''); },
     'f-tel': function (v) { return v.trim() && !/^[+()\d\s-]{6,20}$/.test(v.trim()) ? 'Usá solo números, espacios, guiones o el signo +.' : ''; },
-    'f-detalle': function (v) { return v.trim().length < 10 ? 'Contanos qué necesitás, aunque sea en pocas palabras (mínimo 10 caracteres).' : ''; },
     'f-consent': function (v, el) { return !el.checked ? 'Para enviar la solicitud necesitamos tu consentimiento.' : ''; }
   };
+  var byStep = [['f-detalle'], ['f-nombre', 'f-empresa', 'f-correo', 'f-tel'], ['f-consent']];
   function check(id) {
-    var el = document.getElementById(id), msg = rules[id](el.value, el);
-    var err = document.getElementById('e-' + id.replace('f-', ''));
-    err.textContent = msg;
-    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
-    return !msg;
+    var el = document.getElementById(id), msg = rules[id](el.value, el), err = document.getElementById('e-' + id.replace('f-', ''));
+    err.textContent = msg; el.setAttribute('aria-invalid', msg ? 'true' : 'false'); return !msg;
   }
   Object.keys(rules).forEach(function (id) {
     var el = document.getElementById(id);
@@ -1101,84 +1173,62 @@ document.documentElement.lang = 'es-AR';
     el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true') check(id); });
     el.addEventListener('change', function () { if (el.type === 'checkbox') check(id); });
   });
-
+  function validStep(n) { var bad = null; byStep[n].forEach(function (id) { if (!check(id) && !bad) bad = document.getElementById(id); }); if (bad) bad.focus(); return !bad; }
+  form.addEventListener('click', function (e) {
+    if (e.target.closest('[data-next]')) { if (validStep(step)) { showStep(step + 1, true); goTo('cotizar'); } }
+    if (e.target.closest('[data-prev]')) { showStep(step - 1, true); }
+  });
+  function summary() {
+    var f = curFile(), det = $('#f-detalle').value.trim();
+    return [['Punto de partida', $('#modo-aplicacion').checked ? 'Aplicación por resolver' : 'Listado o especificación'], ['Interés', interes.value || 'Sin definir'],
+      ['Detalle', det ? (det.length > 160 ? det.slice(0, 160) + '…' : det) : '—'], ['Adjunto', f ? f.name + (bomRows ? ' · ' + bomRows + ' ítems leídos' : '') : 'Sin adjunto'],
+      ['Nombre', $('#f-nombre').value.trim()], ['Empresa', $('#f-empresa').value.trim()], ['Correo', $('#f-correo').value.trim()], ['Teléfono', $('#f-tel').value.trim() || '—']];
+  }
+  function fillDl(dl, rows) { dl.innerHTML = ''; rows.forEach(function (r) { var dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = r[0]; dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd); }); }
+  function review() { fillDl($('#review'), summary()); }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var firstBad = null;
-    Object.keys(rules).forEach(function (id) { if (!check(id) && !firstBad) firstBad = document.getElementById(id); });
-    if (firstBad) { firstBad.focus(); return; }
-    var f = file.files[0] || dropped;
-    var rows = [
-      ['Nombre', $('#f-nombre').value.trim()],
-      ['Empresa', $('#f-empresa').value.trim()],
-      ['Correo', $('#f-correo').value.trim()],
-      ['Interés', interes.value || 'Sin definir'],
-      ['Punto de partida', $('#modo-aplicacion').checked ? 'Aplicación por resolver' : 'Listado o especificación'],
-      ['Adjunto', f ? f.name : 'Sin adjunto']
-    ];
-    var dl = $('#done-summary'); dl.innerHTML = '';
-    rows.forEach(function (r) { var dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = r[0]; dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd); });
+    if (step !== 2) { if (validStep(step)) showStep(step + 1, true); return; }
+    if (!validStep(2)) return;
+    fillDl($('#done-summary'), summary());
     $('#form-body').hidden = true; $('#done').hidden = false; $('#done').focus();
   });
   $('#again').addEventListener('click', function () {
     form.reset(); setContext(''); setMode('listado'); dropped = null; showFile(null);
     Object.keys(rules).forEach(function (id) { document.getElementById(id).removeAttribute('aria-invalid'); document.getElementById('e-' + id.replace('f-', '')).textContent = ''; });
-    $('#done').hidden = true; $('#form-body').hidden = false; $('#f-nombre').focus();
+    $('#done').hidden = true; $('#form-body').hidden = false; showStep(0, true);
   });
 
-  /* Video del héroe: versión vertical en celular y horizontal en escritorio; sin movimiento reducido ni ahorro de datos; después de la carga */
+  /* Video del héroe */
   var hv = $('#hero-video'), tg = $('#video-toggle'), userPaused = false;
   var PLAY = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg><span>Reproducir video</span>';
   var PAUSE = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1h2v8H2zM6 1h2v8H6z" fill="currentColor"/></svg><span>Pausar video</span>';
-  function canVideo() {
-    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData);
-  }
+  function canVideo() { return motion && !(navigator.connection && navigator.connection.saveData); }
   function startVideo() {
-    if (!canVideo() || hv.dataset.on) return;
-    hv.dataset.on = '1';
+    if (!canVideo() || hv.dataset.on) return; hv.dataset.on = '1';
     var src = document.createElement('source'); src.src = mqMobile.matches ? 'img/hero-video-m.mp4' : 'img/hero-video-720.mp4'; src.type = 'video/mp4';
-    hv.appendChild(src); hv.load();
-    tg.hidden = false;
-    var pr = hv.play();
-    if (pr && pr.catch) pr.catch(function () { userPaused = true; tg.innerHTML = PLAY; tg.setAttribute('aria-pressed', 'true'); });
+    hv.appendChild(src); hv.load(); tg.hidden = false;
+    var pr = hv.play(); if (pr && pr.catch) pr.catch(function () { userPaused = true; tg.innerHTML = PLAY; tg.setAttribute('aria-pressed', 'true'); });
   }
   tg.addEventListener('click', function () {
     if (hv.paused) { userPaused = false; hv.play(); tg.innerHTML = PAUSE; tg.setAttribute('aria-pressed', 'false'); }
     else { userPaused = true; hv.pause(); tg.innerHTML = PLAY; tg.setAttribute('aria-pressed', 'true'); }
   });
-  if (document.readyState === 'complete') setTimeout(startVideo, 400);
-  else window.addEventListener('load', function () { setTimeout(startVideo, 400); });
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) {
-      if (!hv.dataset.on) return;
-      if (es[0].isIntersecting) { if (!userPaused) { var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {}); } }
-      else hv.pause();
-    }).observe(hv);
-  }
+  if (document.readyState === 'complete') setTimeout(startVideo, 400); else addEventListener('load', function () { setTimeout(startVideo, 400); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (!hv.dataset.on) return; if (es[0].isIntersecting) { if (!userPaused) { var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {}); } } else hv.pause(); }).observe(hv);
 
-  /* Industrias: cada sector cambia la fotografía de fondo (decorativa) */
-  var indCaps = {"oil": "Planta de proceso con racks de cañerías, tanques y columnas.", "mining": "Cañerías de conducción sobre soportes en un yacimiento.", "energy": "Central con torres de enfriamiento y racks de cañerías.", "food": "Sala de proceso con tanques de acero inoxidable y cañerías sanitarias.", "fire": "Colector de red contra incendio con válvulas de bloqueo."};
-  var indItems = $$('.ind-list li'), indBgs = $$('[data-ind-bg]');
-  function setInd(k) {
-    indItems.forEach(function (li) { li.classList.toggle('on', li.dataset.ind === k); });
-    indBgs.forEach(function (im) { im.classList.toggle('on', im.dataset.indBg === k); });
-    $('#ind-cap-text').textContent = indCaps[k];
-  }
-  indItems.forEach(function (li) {
-    ['pointerenter', 'focusin', 'click'].forEach(function (t) { li.addEventListener(t, function () { setInd(li.dataset.ind); }); });
-  });
-  setInd('oil');
-
-  /* Barra de cotización en celular: aparece después del hero y se oculta en el formulario */
-  var bar = $('#mobile-cta'), heroEl = $('.hero'), quoteEl = $('#cotizar');
+  /* Barra de cotización en celular */
+  var mbar = $('#mobile-cta'), heroEl = $('.hero'), quoteEl = $('#cotizar');
   if ('IntersectionObserver' in window) {
     var heroVis = true, quoteVis = false;
-    function upd() { var show = !heroVis && !quoteVis; bar.classList.toggle('show', show); bar.setAttribute('aria-hidden', String(!show)); $('a', bar).tabIndex = show ? 0 : -1; }
+    var upd = function () { var show = !heroVis && !quoteVis; mbar.classList.toggle('show', show); mbar.setAttribute('aria-hidden', String(!show)); $('a', mbar).tabIndex = show ? 0 : -1; };
     new IntersectionObserver(function (es) { heroVis = es[0].isIntersecting; upd(); }).observe(heroEl);
     new IntersectionObserver(function (es) { quoteVis = es[0].isIntersecting; upd(); }).observe(quoteEl);
   }
 })();
+
 </script>
+<script src="js/search.js" defer></script>
 
 </body>
 </html>
