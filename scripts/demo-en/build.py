@@ -7,6 +7,15 @@ from rules import rules, fam
 PUB = sys.argv[1]
 SKIP = re.compile(r"[A-Z0-9&;\-/ ·.]+|ATP \w+|S&(amp;)?W[\w ]*|Monarch \d+|Ctrl K|noindex, nofollow|API \d+|[\w ]*Valves")
 EXTRA = {
+ '1 línea escrita': '1 line written',
+ 'Agregar a la lista': 'Add to list',
+ 'Agregar más marcas': 'Add more brands',
+ 'Tu lista de cotización': 'Your quote list',
+ 'Tu lista de cotización:': 'Your quote list:',
+ 'Tu lista de cotización: 1 ítem': 'Your quote list: 1 item',
+ 'Ver lista': 'View list',
+ 'se agregó a tu lista.': 'was added to your list.',
+ '✓ En tu lista · Quitar': '✓ In your list · Remove',
  'Qué incluir en tu lista': 'What to include in your list',
  '4 pasos': '4 steps',
  'ATP Critical: servicios críticos y manejo de fluidos corrosivos | ATP Solutions': 'ATP Critical: critical service and corrosive fluid handling | ATP Solutions',

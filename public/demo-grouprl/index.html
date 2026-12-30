@@ -272,7 +272,26 @@ fieldset.sub legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
 .opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-weight:500;cursor:pointer;transition:border-color .2s,background .2s}
 .opts label:has(input:checked){border-color:var(--green);background:#EEF8F1}
 .opts input{width:18px;height:18px;accent-color:var(--green)}
-.ctx{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;background:#E3F3E7;border-left:3px solid var(--green);border-radius:6px;font-size:15px}
+.ctx{display:grid;gap:8px;padding:12px 14px;background:#E3F3E7;border-left:3px solid var(--green);border-radius:6px;font-size:15px}
+.ctx[hidden]{display:none}
+.ctx .qlh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;font-weight:600;margin:0}
+.ctx .qlh a{color:var(--green-d);font-weight:600;font-size:14px}
+.ctx ul{list-style:none;margin:0;padding:0;display:grid}
+.ctx li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0;border-top:1px solid rgba(31,138,62,.18)}
+.ctx li:first-child{border-top:0}
+.qlbtn{position:relative;display:inline-grid;place-items:center;width:42px;height:42px;flex-shrink:0;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);text-decoration:none}
+.qlbtn[hidden]{display:none}
+.qlbtn:hover{border-color:var(--ink2)}
+.qlbtn:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.qln{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--green);color:#fff;font:700 12px/20px var(--font);text-align:center}
+.qlbtn.bump .qln{animation:qbump .4s}
+@keyframes qbump{50%{transform:scale(1.35)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.qtoast{position:fixed;left:50%;bottom:20px;z-index:60;transform:translate(-50%,20px);opacity:0;visibility:hidden;display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 32px);padding:12px 16px;border-radius:10px;background:var(--navy);color:#fff;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .25s,transform .25s,visibility .25s}
+.qtoast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.qtoast a{color:#7FD99A;font-weight:600;white-space:nowrap}
+@media(max-width:380px){.hrow{gap:8px!important}.logo img{height:32px!important}.hdr-r{gap:4px!important}.kbtn,.qlbtn,.mbtn{width:40px!important;height:40px!important}#hdr .hdr-r .lang-sw{min-width:40px!important;min-height:40px!important}}
+@media(prefers-reduced-motion:reduce){.qtoast{transition:none}.qlbtn.bump .qln{animation:none}}
 .ctx button{background:none;border:0;color:var(--green-d);font:600 15px var(--font);text-decoration:underline;cursor:pointer;min-height:32px}
 .drop{position:relative;border:1.5px dashed #9AA4AE;border-radius:10px;background:#fff;padding:16px;display:grid;gap:8px;transition:border-color .2s,background .2s}
 .drop.on{border-color:var(--green);background:#F1FAF3}
@@ -340,6 +359,7 @@ footer a:hover{text-decoration:underline}
   nav.main,.hcta,.kbtn .kl,.kbtn kbd{display:none}
   .kbtn{width:46px;height:46px;min-height:0;padding:0;justify-content:center;gap:0;color:var(--ink);flex-shrink:0}
   .mbtn,#hdr .hdr-r .lang-sw{flex-shrink:0}
+  .qlbtn{width:46px;height:46px}
   #hdr .hdr-r .lang-sw{min-width:46px;min-height:46px;border-radius:8px}.mbtn{display:grid;place-items:center}.hdr-r{margin-left:auto}
   .hgrid,.split,.bhero,.qgrid,.cta .wrap,.shead{grid-template-columns:minmax(0,1fr)}
   .hgrid{padding-block:36px 10px;gap:20px}
@@ -438,6 +458,7 @@ footer a:hover{text-decoration:underline}
       <div class="hdr-r" style="display:flex;gap:8px;align-items:center">
         <a class="lang-sw" href="en/" hreflang="en" lang="en" aria-label="English version" onclick="this.href=this.getAttribute('href').split('#')[0]+location.hash">EN</a>
         <button class="kbtn" id="kopen" type="button" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg><span class="kl">Buscar</span> <kbd id="khint">Ctrl K</kbd></button>
+        <a class="qlbtn" id="qlbtn" href="#cotizar" hidden><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="qln" id="qln" aria-hidden="true">0</span><span class="sr" id="qll">Tu lista de cotización</span></a>
         <a class="btn btn-g hcta" href="#cotizar">Enviar lista de materiales</a>
         <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="drawer" aria-label="Abrir menú">
           <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.8"/></svg>
@@ -719,7 +740,7 @@ function initPack(){
   opts.forEach(o => o.onclick = () => { o.setAttribute('aria-pressed', String(o.getAttribute('aria-pressed')!=='true')); draw(); });
   $('#pkgo').onclick = () => { const sel = opts.filter(o=>o.getAttribute('aria-pressed')==='true').map(o=>+o.dataset.i);
     sessionStorage.setItem('rl-prefill', 'Paquete contra incendio:\n' + sel.map(i=>`- ${PACK[i][0]}: ${PACK[i][1]} (${PACK[i][2]})`).join('\n') + '\n\nCantidades y especificación: ');
-    location.hash = '#cotizar-paquete'; };
+    qlAdd('p', false); location.hash = '#cotizar-paquete'; };
   draw();
 }
 
@@ -861,7 +882,7 @@ function brandView(id){ const b = B[id]; if(!b) return null; const L = LINES[b.l
         <div class="badges">${b.certs.map(c=>`<span class="badge"><i>✓</i>${esc(c)}</span>`).join('')}</div>
         <div class="tabs"><div class="tablist" role="tablist" aria-label="Productos de ${esc(b.name)}">${tabs.map(([h],i)=>`<button role="tab" id="tab-${i}" aria-controls="tp-${i}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${esc(h)}</button>`).join('')}</div>
           ${tabs.map(([h,xs],i)=>`<div class="tabpanel" role="tabpanel" id="tp-${i}" aria-labelledby="tab-${i}" ${i?'hidden':''}><ul>${xs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>
-        <div class="hacts"><a class="btn btn-g" href="#cotizar-marca-${id}">Cotizar ${esc(b.name)} ${ar}</a><a class="btn btn-o" href="#${b.line}">Otras marcas de ${L.name}</a></div>
+        <div class="hacts"><a class="btn btn-g" href="#cotizar-marca-${id}">Cotizar ${esc(b.name)} ${ar}</a><button type="button" class="btn btn-o qadd" data-k="m:${id}" aria-pressed="false">Agregar a la lista</button><a class="btn btn-o" href="#${b.line}">Otras marcas de ${L.name}</a></div>
         <p class="note">${esc(b.foot)} · Gama referencial: se confirma en la cotización.</p>
       </div>
       <div class="gal" style="${b.gal.length===1?'grid-template-columns:minmax(0,1fr)':''}">${b.gal.map(([n,c])=>`<figure class="rv">${img(n,c)}<figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
@@ -886,7 +907,7 @@ const quoteView = ctx => `<section><div class="wrap qgrid">
   <ol class="prog" id="prog">${STEPN.map((s,i)=>`<li data-i="${i}"><span>${s}</span></li>`).join('')}</ol>
   <form id="qform" novalidate>
     <fieldset class="step" data-s="0"><legend tabindex="-1">¿Qué necesitas?</legend>
-      <div class="ctx" id="ctx" hidden><span>Consulta sobre <b id="ctxn"></b></span><button type="button" id="ctxx">Quitar</button></div>
+      <div class="ctx" id="ctx" hidden><p class="qlh"><span id="ctxh">Tu lista de cotización</span><a href="#marcas">Agregar más marcas</a></p><ul id="ctxl"></ul></div>
       <div class="f"><label for="q-lista">Lista de materiales</label><textarea id="q-lista" placeholder="Pega tu lista o descríbela: ítem, descripción, medida y cantidad."></textarea><p class="err" id="e-lista"></p></div>
       <div class="f"><span class="lbl" id="l-adj">O sube tu lista en Excel, CSV o PDF <span class="op">(hasta 20 MB)</span></span>
         <div class="drop" id="drop"><label class="btn btn-o" for="q-adj" style="justify-self:start;color:var(--ink)">Elegir archivos</label><span class="muted" style="font-size:14px">También puedes arrastrarlos aquí. Si es Excel o CSV, te mostramos al instante lo que leímos.</span>
@@ -940,6 +961,26 @@ async function readXLSX(buf){
 function readCSV(t){ const lines = t.split(/\r?\n/).filter(l=>l.trim()); const sep = (lines[0].match(/;/g)||[]).length > (lines[0].match(/,/g)||[]).length ? ';' : ',';
   return lines.map(l => { const out=[]; let cur='', q=false; for (const ch of l){ if (ch==='"'){ q=!q; continue; } if (ch===sep && !q){ out.push(cur); cur=''; } else cur+=ch; } out.push(cur); return out; }); }
 
+/* ---------- Lista de cotización (se guarda en este navegador; sin cookies ni seguimiento) ---------- */
+const QK = 'rl-lista';
+const qlGet = () => { try { return JSON.parse(localStorage.getItem(QK)) || []; } catch(e){ return []; } };
+const qlSet = l => { try { localStorage.setItem(QK, JSON.stringify(l)); } catch(e){} qlDraw(); };
+const qlName = k => k==='p' ? 'Paquete contra incendio' : k.startsWith('m:') ? (B[k.slice(2)]?.name||'') : k.startsWith('l:') ? (LINES[k.slice(2)]?.name||'') : '';
+const qlKey = h => { const k = h.replace(/^cotizar-?/,''); return k.startsWith('marca-') && B[k.slice(6)] ? 'm:'+k.slice(6) : k==='paquete' ? 'p' : LINES[k] ? 'l:'+k : ''; };
+let qtT;
+function qlToast(msg){ const t = $('#qtoast'); t.innerHTML = msg; t.classList.add('on'); clearTimeout(qtT); qtT = setTimeout(()=>t.classList.remove('on'), 4500); }
+function qlDraw(){ const l = qlGet().filter(qlName), n = l.length, b = $('#qlbtn');
+  b.hidden = !n; $('#qln').textContent = n; $('#qll').textContent = n===1 ? 'Tu lista de cotización: 1 ítem' : `Tu lista de cotización: ${n} ítems`;
+  $$('.qadd').forEach(x => { const on = l.includes(x.dataset.k); x.setAttribute('aria-pressed', on); x.textContent = on ? '✓ En tu lista · Quitar' : 'Agregar a la lista'; });
+  const ul = $('#ctxl'); if (ul){ $('#ctx').hidden = !n; $('#ctxh').textContent = n===1 ? 'Tu lista de cotización: 1 ítem' : `Tu lista de cotización: ${n} ítems`;
+    ul.innerHTML = l.map(k=>`<li><b>${esc(qlName(k))}</b><button type="button" data-k="${k}">Quitar</button></li>`).join(''); } }
+function qlAdd(k, toast=true){ const l = qlGet(); if (l.includes(k)) return; l.push(k); qlSet(l); const b=$('#qlbtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+  if (toast) qlToast(`<span>${esc(qlName(k))} se agregó a tu lista.</span><a href="#cotizar">Ver lista</a>`); }
+function qlRemove(k){ qlSet(qlGet().filter(x=>x!==k)); }
+document.addEventListener('click', e => { const a = e.target.closest('.qadd'); if (a){ const k = a.dataset.k; qlGet().includes(k) ? qlRemove(k) : qlAdd(k); return; }
+  const r = e.target.closest('#ctxl button'); if (r){ const li = r.closest('li'); const nx = li.nextElementSibling || li.previousElementSibling; const nk = nx && nx.querySelector('button').dataset.k; qlRemove(r.dataset.k); (nk ? $(`#ctxl button[data-k="${nk}"]`) : $('#q-lista'))?.focus(); } });
+addEventListener('storage', e => { if (e.key===QK) qlDraw(); });
+
 const HOT = window.claude?.hot; let saved = {}, restore = {};
 HOT?.snapshot?.(() => ({saved}));
 function bindForm(ctx){
@@ -951,8 +992,7 @@ function bindForm(ctx){
   if (restore._step) step = restore._step; restore = {};
   const save = () => { saved = Object.fromEntries(fields().map(e => [e.id, e.value])); saved._step = step; };
   f.addEventListener('input', save);
-  if (ctx){ $('#ctx').hidden = false; $('#ctxn').textContent = ctx; }
-  $('#ctxx').onclick = () => { $('#ctx').hidden = true; ctx = ''; };
+  qlDraw();
   const drawFiles = () => { $('#flist').innerHTML = files.map((x,i)=>`<li><span>${esc(x.name)} · ${Math.max(1,Math.round(x.size/1024))} KB</span><button type="button" data-i="${i}">Quitar</button></li>`).join(''); if (!files.length){ $('#bom').innerHTML=''; bomRows=0; } };
   const preview = async x => { const ext = x.name.toLowerCase().split('.').pop(); if (!['xlsx','csv'].includes(ext)) return;
     try { const rows = ext==='csv' ? readCSV(await x.text()) : await readXLSX(await x.arrayBuffer()); if (!rows.length) return;
@@ -975,7 +1015,7 @@ function bindForm(ctx){
     if (s===2){ const p=$('#q-priv'); $('#e-priv').textContent = p.checked?'':'Necesitamos tu aceptación para responderte.'; if(!p.checked&&!first) first=p; }
     if (first){ first.focus(); return false; } return true; };
   const review = () => { const norms=[...f.querySelectorAll('[id^=q-n]:checked')].map(x=>x.value).join(', ')||'—'; const lista = $('#q-lista').value.trim();
-    const rows=[['Consulta sobre',ctx||$('#q-linea').value||'General'],['Materiales', (lista? lista.split('\n').length+' líneas escritas':'') + (lista&&files.length?' · ':'') + (files.length? files.length+' archivo(s)'+(bomRows?` · ${bomRows} ítems leídos`:''):'')],['Marca',f.querySelector('[name=marca]:checked').value],['Normas',norms],['Entrega',[$('#q-pais').value,$('#q-inc').value,$('#q-fecha').value].filter(Boolean).join(' · ')],['Contacto',`${$('#q-nombre').value} · ${$('#q-empresa').value}`],['Correo',$('#q-mail').value]];
+    const rows=[['Consulta sobre',qlGet().map(qlName).filter(Boolean).join(', ')||$('#q-linea').value||'General'],['Materiales', (lista? (n=>n===1?'1 línea escrita':n+' líneas escritas')(lista.split('\n').length):'') + (lista&&files.length?' · ':'') + (files.length? files.length+' archivo(s)'+(bomRows?` · ${bomRows} ítems leídos`:''):'')],['Marca',f.querySelector('[name=marca]:checked').parentElement.textContent.trim()],['Normas',norms],['Entrega',[$('#q-pais').value,$('#q-inc').value,$('#q-fecha').value].filter(Boolean).join(' · ')],['Contacto',`${$('#q-nombre').value} · ${$('#q-empresa').value}`],['Correo',$('#q-mail').value]];
     $('#rev').innerHTML = rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join(''); };
   const show = (s, focus=true) => { step = s; save();
     $$('.step').forEach(x => { const on = +x.dataset.s===s; x.hidden = !on; if (on && motion()){ x.classList.remove('enter'); void x.offsetWidth; x.classList.add('enter'); } });
@@ -986,7 +1026,7 @@ function bindForm(ctx){
   $('#qback').onclick = () => show(step-1);
   f.onsubmit = e => { e.preventDefault(); if (step<3){ if (check(step)) show(step+1); return; }
     $('#qbox').innerHTML = `<div class="done" role="status" tabindex="-1" id="done"><h2 style="font-size:28px">Solicitud de demostración validada. No se enviaron datos.</h2><p>En la web real, la lista llega al equipo comercial con sus adjuntos, el cliente recibe una confirmación por correo y la oportunidad queda registrada para darle seguimiento.</p><dl class="rev">${$('#rev').innerHTML}</dl><a class="btn btn-g" href="#cotizar" style="justify-self:start">Cargar otra lista</a></div>`;
-    saved = {}; $('#done').focus(); };
+    saved = {}; qlSet([]); $('#done').focus(); };
   show(step, false);
 }
 
@@ -1027,10 +1067,11 @@ addEventListener('scroll', () => $('#hdr').classList.toggle('sc', scrollY > 8), 
 /* ---------- Rutas ---------- */
 function routeColor(h){ if (LINES[h]) return LINES[h].color; if (h.startsWith('marca-') && B[h.slice(6)]) return LINES[B[h.slice(6)].line].color; if (h==='paquete') return LINES['fire-safety'].color; if (h==='suministro') return LINES['fluid-control'].color; return 'var(--navy)'; }
 function render(h){
-  cleanups.forEach(f=>f()); cleanups = []; cancelAnimationFrame(mapRAF);
+  cleanups.forEach(f=>f()); cleanups = []; cancelAnimationFrame(mapRAF); $('#qtoast')?.classList.remove('on');
   let html, ctx = '';
   if (h.startsWith('cotizar')){ const k = h.replace(/^cotizar-?/,'');
     if (k.startsWith('marca-')) ctx = B[k.slice(6)]?.name || ''; else if (k==='paquete') ctx = 'Paquete contra incendio'; else if (LINES[k]) ctx = LINES[k].name;
+    const qk = qlKey(h); if (qk) qlAdd(qk, false);
     html = quoteView(ctx);
   } else if (h.startsWith('marca-')) html = brandView(h.slice(6));
   else if (LINES[h]) html = lineView(h);
@@ -1040,7 +1081,7 @@ function render(h){
   app.innerHTML = html;
   $$('nav.main a').forEach(a => a.toggleAttribute('aria-current', h===a.dataset.r || (h.startsWith('marca-') && B[h.slice(6)]?.line===a.dataset.r)));
   if (h.startsWith('cotizar')){ bindForm(ctx); const bl = B[h.replace('cotizar-marca-','')]; const ln = ctx && (Object.values(LINES).find(L=>L.name===ctx) || (bl && LINES[bl.line]) || (ctx==='Paquete contra incendio' && LINES['fire-safety'])); if (ln) $('#q-linea').value = ln.name; }
-  initMap(); initJourney(); initPack(); initTabs(); initReveal(); initCounters();
+  initMap(); initJourney(); initPack(); initTabs(); initReveal(); initCounters(); qlDraw();
   if (h==='lineas') document.getElementById('lineas').scrollIntoView(); else scrollTo(0,0);
   $('#hdr').classList.remove('open'); $('#mbtn').setAttribute('aria-expanded','false');
 }
@@ -1062,5 +1103,6 @@ RM.addEventListener?.('change', () => { document.documentElement.classList.toggl
 if (HOT?.ready) HOT.ready(d => { restore = d?.saved || {}; route(); }); else route();
 }
 </script>
+<div class="qtoast" id="qtoast" role="status" aria-live="polite"></div>
 </body>
 </html>
