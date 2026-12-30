@@ -219,7 +219,7 @@ p { margin: 0; }
 .svc h3 { font-size: var(--step-2); }
 .svc .get { margin-top: 6px; }
 .svc .get dt { font-family: var(--mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
-.svc .get dd { margin: 6px 0 0; }
+.get dd { margin: 6px 0 0; }
 .svc p { color: var(--ink-2); }
 
 .backing { margin-top: 72px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; padding-top: 40px; border-top: 1px solid var(--rule); }
@@ -364,7 +364,10 @@ kbd { font: 500 .6875rem/1 var(--mono); border: 1px solid var(--rule); border-ra
 .search-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 10px 0 12px; border: 1px solid var(--rule); border-radius: 6px; background: #fff; color: var(--ink-2); font: 500 .9375rem var(--font); cursor: pointer; }
 .search-btn:hover { border-color: var(--ink); color: var(--ink); }
 .search-ico { display: none; }
-@media (max-width: 860px) { .search-btn { display: none; } .search-ico { display: inline-flex; } }
+@media (max-width: 860px) { .search-btn { display: none; } .search-ico { display: inline-grid; place-items: center; }
+.header-quote { white-space: nowrap; }
+.header-row .brand { flex-shrink: 0; }
+@media (max-width: 380px) { .header-row > .header-quote { display: none; } } }
 
 /* Apariciones al bajar */
 html.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); }
