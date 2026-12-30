@@ -602,6 +602,15 @@ html.js .rv.d1 { transition-delay: .06s; } html.js .rv.d2 { transition-delay: .1
 .ck-empty { padding: 18px 14px; color: var(--ink-2); }
 .ck-foot { display: flex; gap: 14px; padding: 10px 16px; border-top: 1px solid var(--rule); font-size: .75rem; color: var(--ink-2); }
 
+
+
+
+
+
+/* Botón de idioma (demo bilingüe) */
+.site-header .lang-sw,.drawer .lang-sw,#hdr .lang-sw,.lang-sw{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:0 .6rem;border:1px solid currentColor;border-radius:6px;font-weight:600;font-size:.85rem;letter-spacing:.04em;text-decoration:none;color:inherit}
+.site-header .lang-sw:hover,.lang-sw:hover{background:rgba(127,127,127,.12)}
+.lang-sw:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -621,6 +630,7 @@ html.js .rv.d1 { transition-delay: .06s; } html.js .rv.d2 { transition-delay: .1
         <li><a class="nav-link" href="#servicios">Servicios</a></li>
         <li><a class="nav-link" href="nosotros/">Nosotros</a></li>
       </ul>
+      <a class="lang-sw" href="/demo-atp/en/" hreflang="en" lang="en" aria-label="English version">EN</a>
       <button type="button" class="search-btn" data-cmdk aria-label="Buscar productos"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.6"/></svg><span>Buscar</span><kbd class="kbd-k">Ctrl K</kbd></button>
       <a class="btn btn-primary btn-sm header-cta" href="#cotizar" data-quote>Solicitar cotización</a>
     </nav>
@@ -647,6 +657,7 @@ html.js .rv.d1 { transition-delay: .06s; } html.js .rv.d2 { transition-delay: .1
     <div class="drawer-head">
       <span class="brand"><img class="logo" src="img/atp-logo.png" width="342" height="120" alt=""></span>
       <div class="drawer-actions">
+        <a class="lang-sw" href="/demo-atp/en/" hreflang="en" lang="en" aria-label="English version">EN</a>
         <a class="btn btn-primary btn-sm header-quote" href="#cotizar" data-quote>Cotizar</a>
         <button class="icon-btn" id="drawer-close" aria-label="Cerrar menú">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.6"/></svg>

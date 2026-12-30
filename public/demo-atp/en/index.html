@@ -1,0 +1,1254 @@
+<!doctype html>
+<!-- Origen: prototipo del Home de ATP Solutions · ALIVE Digital Boutique Agency · noviembre 2026; v2 dic 2026 con Árbol de productos v1.0 y paleta del Brandbook; v3 dic 2026: planta interactiva, explorador en tarjetas, búsqueda, recorrido y formulario por pasos. Vista previa privada, no indexar. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<title>ATP Solutions · Home</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Supplier of valves, instrumentation and fluid conveyance components in Argentina. Contact ATP Solutions and request a quote for your project.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="ATP Solutions">
+<meta property="og:title" content="Industrial valves and fluid control | ATP Solutions">
+<meta property="og:description" content="Valves, instrumentation and fluid conveyance components. Request a quote for your project.">
+<meta property="og:image" content="https://alivedigital.agency/demo-atp/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../img/hero-1200.webp" imagesrcset="../img/hero-700.webp 700w, ../img/hero-1200.webp 1200w" imagesizes="45vw" media="(min-width: 861px)"><link rel="preload" as="image" href="../img/hero-m-800.webp" media="(max-width: 860px)" fetchpriority="high">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ATP Solutions S.R.L.","url":"https://atpsolutions.com.ar/"}</script>
+<style>
+@font-face { font-family: "Archivo"; src: url(../fonts/archivo-latin-wdth-normal.woff2) format("woff2-variations"), url(../fonts/archivo-latin-wdth-normal.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url(../fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url(../fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+[hidden] { display: none !important; }
+/* Retícula: apertura asimétrica 1/3 texto + 2/3 pieza sobre grafito; corte a superficie clara con índice de catálogo. */
+:root {
+  color-scheme: light;
+  --graphite: #15171a;
+  --graphite-2: #1d2024;
+  --graphite-line: #33373d;
+  --ivory: #f2efe8;
+  --ivory-dim: #b9b6ae;
+  --paper: #f3f4f2;
+  --paper-2: #e9ebe8;
+  --ink: #15181b;
+  --ink-2: #4a5056;
+  --rule: #cfd3d4;
+  --brand: #0076A8;           /* azul primario del Brandbook (Pantone 7690 C) */
+  --accent: #0076A8;          /* azul primario del Brandbook; texto blanco AA (5.2:1) */
+  --l-critical: #DDA46F; --l-exact: #6BBBAE; --l-purity: #05C3DE; --l-ignis: #C4705A; /* Brandbook; Ignis no figura: color provisorio */
+  --accent-ink: #ffffff;
+  --accent-on-dark: #3fa9e6;
+  --danger: #b3261e;
+  --ok: #1d6b3a;
+  --focus: #0076A8;
+  --font: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --step--1: .8125rem; --step-0: 1rem; --step-1: 1.1875rem; --step-2: 1.5rem; --step-3: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
+  --step-4: clamp(2.25rem, 1.3rem + 3.4vw, 4.25rem);
+  --gutter: max(clamp(18px, 4vw, 56px), env(safe-area-inset-left, 0px));
+  --gutter-r: max(clamp(18px, 4vw, 56px), env(safe-area-inset-right, 0px));
+  --max: 1320px;
+  --header-h: 72px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: var(--step-0); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--paper); }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+h1, h2, h3 { text-wrap: balance; margin: 0; font-weight: 700; letter-spacing: -.015em; line-height: 1.08; }
+p { margin: 0; }
+.wrap { max-width: var(--max); margin-inline: auto; padding-left: var(--gutter); padding-right: var(--gutter-r); }
+.mono { font-family: var(--mono); font-size: var(--step--1); letter-spacing: .02em; }
+.eyebrow { font-family: var(--mono); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+.on-dark :focus-visible { outline-color: var(--accent-on-dark); }
+.skip { position: absolute; left: 16px; top: -100px; z-index: 100; background: var(--ivory); color: var(--ink); padding: 10px 14px; font-weight: 600; }
+.skip:focus { top: calc(env(safe-area-inset-top, 0px) + 8px); }
+
+/* Botones */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 48px; padding: 0 1.25rem; font: 600 1rem/1 var(--font); text-decoration: none; border: 1.5px solid transparent; border-radius: 3px; cursor: pointer; transition: background-color .15s, color .15s, border-color .15s; }
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover { background: #005aa3; }
+.btn-ghost-dark { color: var(--ivory); border-color: #6b6f75; background: transparent; }
+.btn-ghost-dark:hover { border-color: var(--ivory); }
+.btn-ghost { color: var(--ink); border-color: var(--ink); background: transparent; }
+.btn-ghost:hover { background: var(--ink); color: var(--paper); }
+.btn-sm { min-height: 40px; padding: 0 1rem; font-size: .9375rem; }
+.arrow { font-family: var(--mono); font-weight: 500; }
+
+/* ---------- Encabezado ---------- */
+.site-header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(243,244,242,.97); color: var(--ink); border-bottom: 1px solid var(--rule); }
+@supports (backdrop-filter: blur(8px)) { .site-header { background: rgba(243,244,242,.9); backdrop-filter: blur(10px); } }
+.header-row { display: flex; align-items: center; gap: 24px; height: var(--header-h); }
+.brand { display: inline-flex; align-items: center; text-decoration: none; line-height: 1; }
+.logo { height: 48px; width: auto; }
+.nav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.nav > ul { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+.nav-link { display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; color: var(--ink); text-decoration: none; font: 500 .9375rem/1 var(--font); background: none; border: 0; cursor: pointer; border-radius: 3px; }
+.nav-link:hover, .nav-link[aria-expanded="true"] { background: var(--paper-2); }
+.chev { width: 10px; height: 10px; transition: transform .2s; }
+.nav-link[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.header-cta { margin-left: 12px; }
+.icon-btn.menu-btn { display: none; }
+
+.mega { position: absolute; left: 0; right: 0; top: 100%; background: var(--paper); color: var(--ink); border-bottom: 1px solid var(--rule); box-shadow: 0 24px 48px -24px rgba(0,0,0,.35); }
+.mega-grid { display: grid; grid-template-columns: 1fr 2.2fr; gap: 40px; padding-block: 32px 36px; }
+.mega-intro p { color: var(--ink-2); margin-top: 10px; max-width: 32ch; }
+.mega-intro .btn { margin-top: 20px; }
+.mega-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+.mega-list a { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 14px 0; border-top: 1px solid var(--rule); text-decoration: none; }
+.mega-list a:hover .mega-name { color: var(--accent); }
+.mega-name { font-weight: 600; }
+.mega-desc { grid-column: 1 / -1; color: var(--ink-2); font-size: .875rem; line-height: 1.4; }
+
+/* Menú móvil */
+.drawer { position: fixed; inset: 0; z-index: 70; background: var(--paper); color: var(--ink); display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); overflow-y: auto; }
+.drawer-head { flex: none; display: flex; align-items: center; gap: 24px; height: var(--header-h); position: sticky; top: 0; z-index: 1; background: var(--paper); }
+.drawer-actions { display: flex; align-items: center; gap: 24px; margin-left: auto; }
+.drawer nav ul { list-style: none; margin: 0; padding: 0; }
+.drawer nav > ul > li { border-bottom: 1px solid var(--rule); }
+.drawer nav a { display: block; padding: 16px 0; color: var(--ink); text-decoration: none; font-size: 1.375rem; font-weight: 600; }
+.drawer .sub a { font-size: 1rem; font-weight: 400; padding: 10px 0 10px 16px; color: var(--ink-2); }
+.drawer .sub { padding-bottom: 12px; }
+.drawer-foot { margin-top: auto; padding-block: 24px; }
+.drawer-foot .btn { width: 100%; }
+.icon-btn { width: 44px; height: 44px; display: inline-grid; place-items: center; background: transparent; border: 1px solid var(--rule); border-radius: 3px; color: var(--ink); cursor: pointer; }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; background: var(--graphite); color: var(--ivory); overflow: hidden; isolation: isolate; }
+.hero-bg { position: absolute; inset: 0; z-index: -1; }
+.hero-bg video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+.video-toggle { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 8px 12px; min-height: 36px; background: rgba(21,23,26,.5); color: var(--ivory); border: 1px solid rgba(242,239,232,.3); border-radius: 3px; font: 500 .8125rem/1 var(--mono); cursor: pointer; }
+.video-toggle:hover { border-color: var(--ivory); }
+.video-toggle svg { width: 10px; height: 10px; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
+  radial-gradient(42% 60% at 70% 52%, rgba(46,52,60,.55) 0%, rgba(46,52,60,0) 72%),
+  linear-gradient(90deg, rgba(21,23,26,.97) 0%, rgba(21,23,26,.9) 34%, rgba(21,23,26,.5) 62%, rgba(21,23,26,.62) 100%),
+  linear-gradient(180deg, rgba(21,23,26,.35) 0%, rgba(21,23,26,0) 30%, rgba(21,23,26,0) 70%, rgba(21,23,26,.85) 100%); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; min-height: clamp(560px, 78vh, 820px); }
+.hero-copy { padding-block: 72px 80px; position: relative; z-index: 2; }
+.hero-kicker { color: var(--ivory-dim); margin-bottom: 28px; display: flex; gap: 12px; align-items: center; }
+.hero-kicker::before { content: ""; width: 28px; height: 1px; background: var(--accent-on-dark); }
+.hero h1 { font-size: var(--step-4); font-weight: 760; font-stretch: 104%; letter-spacing: -.025em; line-height: 1.02; max-width: 13ch; }
+.hero-lede { margin-top: 24px; font-size: var(--step-1); line-height: 1.5; color: #d8d4cb; max-width: 40ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.hero-sign { margin-top: 48px; color: var(--ivory-dim); display: flex; gap: 20px; flex-wrap: wrap; }
+.hero-figure { position: relative; margin: 0; align-self: stretch; }
+.hero-figure picture { position: absolute; top: 3%; bottom: -4%; left: 0; right: calc(-1 * max(0px, (100vw - var(--max)) / 2)); }
+.hero-figure img { width: 100%; height: 100%; object-fit: contain; object-position: 38% 100%; animation: rise 1.1s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px) scale(1.015); } to { opacity: 1; transform: none; } }
+.hero-cap { position: absolute; right: 0; top: 20px; text-align: right; color: var(--ivory-dim); max-width: 36ch; line-height: 1.45; z-index: 2; }
+.hero-cap b { color: var(--ivory); font-weight: 500; }
+
+/* ---------- Secciones genéricas ---------- */
+.section { padding-block: clamp(64px, 9vw, 120px); }
+.section-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 48px; align-items: end; margin-bottom: 48px; }
+.section-head h2 { font-size: var(--step-3); }
+.section-head p { color: var(--ink-2); max-width: 58ch; }
+.section-head .eyebrow { margin-bottom: 14px; display: block; }
+
+/* ---------- Explorador ---------- */
+.explorer { background: var(--paper); }
+.idx { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: 56px; border-top: 1.5px solid var(--ink); }
+.idx-item { display: contents; }
+.idx-btn { grid-column: 1; display: grid; grid-template-columns: 3.2rem 1fr auto; align-items: baseline; gap: 12px; width: 100%; padding: 20px 4px; background: none; border: 0; border-bottom: 1px solid var(--rule); text-align: left; cursor: pointer; color: var(--ink); font: inherit; }
+.idx-btn .n { font-family: var(--mono); font-size: .8125rem; color: var(--ink-2); }
+.idx-btn .t { font-size: clamp(1.125rem, 1rem + .6vw, 1.5rem); font-weight: 650; letter-spacing: -.01em; line-height: 1.2; }
+.idx-btn .ind { font-family: var(--mono); font-size: .875rem; color: var(--ink-2); transition: transform .2s, color .2s; }
+.idx-btn:hover .t { color: var(--accent); }
+.idx-btn[aria-expanded="true"] { background: linear-gradient(90deg, var(--paper-2), rgba(233,235,232,0)); }
+.idx-btn[aria-expanded="true"] .t { color: var(--accent); }
+.idx-btn[aria-expanded="true"] .ind { color: var(--accent); transform: translateX(4px); }
+.idx-panel { grid-column: 2; grid-row: 1 / span 11; align-self: start; position: sticky; top: calc(var(--header-h) + 24px); }
+.idx-panel[hidden] { display: none !important; }
+.idx-fig { margin: 0; background: var(--graphite); overflow: hidden; }
+.idx-fig img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.idx-fig figcaption { padding: 0 16px 14px; color: var(--ivory-dim); font-family: var(--mono); font-size: .75rem; letter-spacing: .02em; }
+.idx-body { padding: 24px 0 0; display: grid; gap: 14px; }
+.idx-body h3 { font-size: var(--step-2); }
+.idx-body p { color: var(--ink-2); max-width: 56ch; }
+.idx-route { color: var(--ink-2); font-family: var(--mono); font-size: .75rem; overflow-wrap: anywhere; }
+.idx-body .btn { justify-self: start; margin-top: 6px; }
+.idx-panel.no-fig .idx-body { padding-top: 0; }
+.idx-lines { font-family: var(--mono); font-size: .75rem; letter-spacing: .02em; }
+.sf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 20px; border-top: 1px solid var(--rule); }
+.sf li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: .875rem; line-height: 1.35; }
+.sf-dot { width: 10px; height: 10px; border-radius: 50%; align-self: center; }
+.sf-line { font-family: var(--mono); font-size: .6875rem; color: var(--ink-2); text-transform: uppercase; letter-spacing: .06em; }
+@media (max-width: 1100px) { .sf { grid-template-columns: minmax(0, 1fr); } }
+.line::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--lc); z-index: 1; }
+.line-fams { font-size: .8125rem; color: var(--ink-2); font-family: var(--mono); letter-spacing: .01em; }
+.idx-more { justify-self: start; color: var(--accent); font-weight: 600; text-decoration: none; border-bottom: 1px solid currentColor; }
+.line-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.line-acts .linkbtn { background: none; border: 0; padding: 0; min-height: 40px; color: var(--accent); font: 600 .9375rem var(--font); text-decoration: underline; cursor: pointer; }
+.svc-more { margin: 28px 0 0; }
+.idx-foot { grid-column: 1; padding: 24px 4px 0; color: var(--ink-2); }
+.idx-foot a { color: var(--accent); font-weight: 600; }
+
+/* ---------- Líneas ---------- */
+.lines { background: var(--paper-2); border-top: 1px solid var(--rule); }
+.lines-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1.5px solid var(--ink); }
+.line { display: grid; grid-template-rows: auto auto auto 1fr auto auto; gap: 14px; padding: 24px 20px 28px; border-right: 1px solid var(--rule); position: relative; }
+.line:last-child { border-right: 0; }
+.line-fig { margin: -24px -20px 8px; aspect-ratio: 4 / 5; overflow: hidden; background: var(--graphite); position: relative; }
+.line-fig img { width: 100%; height: 100%; object-fit: cover; }
+.line-fig .mat { position: absolute; left: 14px; bottom: 12px; font-family: var(--mono); font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ivory); padding: 4px 8px; border: 1px solid rgba(242,239,232,.3); background: rgba(21,23,26,.5); backdrop-filter: blur(6px); }
+.line-name { margin: 4px 0 2px; line-height: 0; }
+.line-logo { height: 46px; width: auto; max-width: 100%; }
+.line-when { font-weight: 600; font-size: 1.0625rem; line-height: 1.35; }
+.line-desc { color: var(--ink-2); font-size: .9375rem; }
+.line[data-selected="true"] { background: var(--paper); box-shadow: inset 0 4px 0 var(--lc, var(--accent)); }
+.line .btn, .line-acts { justify-self: start; }
+
+/* ---------- Industrias ---------- */
+.industries { background: var(--graphite); color: var(--ivory); position: relative; isolation: isolate; overflow: hidden; }
+.ind-bg { position: absolute; inset: 0; z-index: -2; margin: 0; }
+.ind-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; opacity: 0; transition: opacity .6s ease; }
+.ind-bg img.on { opacity: 1; }
+.industries::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
+  linear-gradient(180deg, rgba(21,23,26,.94) 0%, rgba(21,23,26,.6) 32%, rgba(21,23,26,.3) 62%, rgba(21,23,26,.88) 100%),
+  linear-gradient(90deg, rgba(21,23,26,.2) 0%, rgba(21,23,26,0) 50%, rgba(21,23,26,.45) 100%); }
+.ind-panel { background: rgba(21,23,26,.86); border: 1px solid rgba(242,239,232,.16); border-radius: 4px; padding: 6px 24px; }
+@supports (backdrop-filter: blur(12px)) { .ind-panel { background: rgba(24,27,31,.58); backdrop-filter: blur(16px) saturate(1.15); } }
+.ind-cap { align-self: end; color: var(--ivory-dim); max-width: 34ch; }
+.industries .eyebrow, .industries .section-head p { color: var(--ivory-dim); }
+.ind-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: stretch; min-height: 420px; }
+.ind-list { list-style: none; margin: 0; padding: 0; }
+.ind-list li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: start; padding: 16px 0; cursor: pointer; }
+.ind-thumb { width: 96px; height: 64px; object-fit: cover; border-radius: 2px; opacity: .72; outline: 1px solid rgba(242,239,232,.18); outline-offset: -1px; transition: opacity .2s; }
+.ind-list li.on .ind-thumb { opacity: 1; outline: 2px solid var(--accent-on-dark); }
+.ind-text { display: grid; gap: 4px; min-width: 0; }
+.ind-cap b { color: var(--ivory); font-weight: 500; }
+.ind-list li + li { border-top: 1px solid rgba(242,239,232,.14); }
+.ind-list h3 { font-size: 1.125rem; font-weight: 650; }
+.ind-list p { color: #dcd8cf; font-size: .9375rem; }
+.ind-list a { color: var(--accent-on-dark); text-underline-offset: 3px; font-weight: 500; }
+.ind-link { justify-self: start; white-space: nowrap; margin-top: 4px; }
+
+/* ---------- Servicios ---------- */
+.services-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1.5px solid var(--ink); }
+.svc { padding: 28px 28px 32px 0; display: grid; gap: 12px; align-content: start; }
+.svc + .svc { padding-left: 28px; border-left: 1px solid var(--rule); }
+.svc h3 { font-size: var(--step-2); }
+.svc .get { margin-top: 6px; }
+.svc .get dt { font-family: var(--mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.svc .get dd { margin: 6px 0 0; }
+.svc p { color: var(--ink-2); }
+
+.backing { margin-top: 72px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; padding-top: 40px; border-top: 1px solid var(--rule); }
+.iso { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
+.iso-mark { width: 84px; height: 84px; border: 1.5px solid var(--ink); border-radius: 50%; display: grid; place-items: center; text-align: center; font-family: var(--mono); font-size: .6875rem; line-height: 1.2; letter-spacing: .04em; }
+.iso h3 { font-size: 1.25rem; margin-bottom: 8px; }
+.iso p { color: var(--ink-2); }
+.offices { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.offices li { padding: 16px 16px 0 0; display: grid; gap: 4px; }
+.offices li + li { padding-left: 16px; border-left: 1px solid var(--rule); }
+.offices .city { font-weight: 650; font-size: 1.125rem; }
+.offices .country { color: var(--ink-2); }
+
+/* ---------- Cotización ---------- */
+.quote { background: var(--graphite); color: var(--ivory); }
+.quote-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+.quote h2 { font-size: var(--step-3); }
+.quote-intro p { color: #d8d4cb; margin-top: 18px; max-width: 42ch; font-size: var(--step-1); }
+.quote-help { margin-top: 32px; display: grid; gap: 14px; color: var(--ivory-dim); border-top: 1px solid var(--graphite-line); padding-top: 24px; }
+.quote-help strong { color: var(--ivory); font-weight: 600; }
+.form { background: var(--paper); color: var(--ink); padding: clamp(20px, 3vw, 36px); border-radius: 4px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 18px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field.full { grid-column: 1 / -1; }
+.field label, .field legend { font-weight: 600; font-size: .9375rem; }
+.opt { font-weight: 400; color: var(--ink-2); }
+.field input[type="text"], .field input[type="email"], .field input[type="tel"], .field select, .field textarea { width: 100%; min-height: 48px; padding: 10px 12px; font: 400 1rem/1.4 var(--font); color: var(--ink); background: #fff; border: 1.5px solid #8b9296; border-radius: 3px; }
+.field textarea { min-height: 140px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--ink); }
+.field [aria-invalid="true"] { border-color: var(--danger); }
+.hint { color: var(--ink-2); font-size: .875rem; }
+.err { color: var(--danger); font-size: .875rem; font-weight: 600; display: flex; gap: 6px; }
+.err::before { content: "!"; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--danger); color: #fff; font-size: .75rem; flex: none; margin-top: 1px; }
+.err:empty { display: none; }
+.mode { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+.mode-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mode-opts label { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1.5px solid var(--rule); border-radius: 3px; cursor: pointer; font-weight: 500; background: #fff; }
+.mode-opts input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+.mode-opts label:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.context { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 14px; background: #e3ecf9; border-left: 3px solid var(--accent); font-size: .9375rem; }
+.context strong { font-weight: 650; }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; min-height: 32px; }
+.file-drop { display: grid; gap: 10px; padding: 16px; border: 1.5px dashed #8b9296; border-radius: 3px; background: #fff; }
+.file-drop.drag { border-color: var(--accent); background: #eef4fd; }
+.file-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.file-chip { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: var(--paper-2); border-radius: 3px; min-width: 0; }
+.file-chip .fname { font-family: var(--mono); font-size: .8125rem; overflow-wrap: anywhere; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: .9375rem; }
+.check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); flex: none; }
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 8px; }
+.demo-note { color: var(--ink-2); font-size: .8125rem; font-family: var(--mono); }
+.done { display: grid; gap: 16px; padding: 8px 0; }
+.done h3 { font-size: var(--step-2); display: flex; gap: 12px; align-items: center; }
+.done h3::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--ok); flex: none; }
+.done dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 0; font-size: .9375rem; }
+.done dt { color: var(--ink-2); }
+.done dd { margin: 0; overflow-wrap: anywhere; }
+
+/* ---------- Pie ---------- */
+.site-footer { background: #0f1113; color: var(--ivory-dim); padding-block: 48px 32px; font-size: .9375rem; }
+.foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+.site-footer a { color: var(--ivory); text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.foot-logo { height: 52px; width: auto; }
+.foot-sign { font-family: var(--mono); letter-spacing: .08em; margin-top: 12px; color: var(--ivory); }
+.foot-legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--graphite-line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: .8125rem; }
+
+/* Barra fija de cotización en celular */
+.mobile-cta { display: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+  .nav > ul, .header-cta { display: none; }
+  .icon-btn.menu-btn { display: inline-grid; }
+  .header-quote { display: inline-flex; margin-left: auto; }
+  .lines-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .line:nth-child(2) { border-right: 0; }
+  .line:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+  .offices { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
+  .offices li:nth-child(3) { padding-left: 0; border-left: 0; }
+}
+@media (min-width: 1081px) { .header-quote { display: none; } }
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .hero-copy { padding-block: 40px 8px; }
+  .hero h1 { max-width: 16ch; }
+  .hero-figure { margin-inline: calc(-1 * var(--gutter)) calc(-1 * var(--gutter-r)); }
+  .hero-figure picture { position: relative; display: block; inset: auto; height: min(112vw, 500px); }
+  .hero-figure img { object-position: 50% 40%; }
+  .hero::after { background: linear-gradient(180deg, rgba(21,23,26,.9) 0%, rgba(21,23,26,.78) 45%, rgba(21,23,26,.45) 75%, rgba(21,23,26,.9) 100%); }
+  .ind-grid { min-height: 0; gap: 20px; }
+  .ind-cap { order: 2; }
+  .ind-panel { padding: 4px 18px; }
+  .industries::after { background: linear-gradient(180deg, rgba(21,23,26,.92) 0%, rgba(21,23,26,.55) 40%, rgba(21,23,26,.75) 100%); }
+  .hero-cap { position: static; max-width: none; text-align: left; padding: 4px var(--gutter-r) 24px var(--gutter); }
+  .hero-sign { margin-top: 28px; }
+  .section-head, .ind-grid, .backing, .quote-grid { grid-template-columns: minmax(0, 1fr); }
+  .section-head { margin-bottom: 32px; }
+  .services-list { grid-template-columns: minmax(0, 1fr); }
+  .svc, .svc + .svc { padding: 24px 0; border-left: 0; }
+  .svc + .svc { border-top: 1px solid var(--rule); }
+  /* Explorador en acordeón */
+  .idx { grid-template-columns: minmax(0, 1fr); }
+  .idx-btn, .idx-panel, .idx-foot { grid-column: 1; }
+  .idx-panel { grid-row: auto; position: static; padding: 4px 0 28px; border-bottom: 1px solid var(--rule); }
+  .idx-fig img { aspect-ratio: 16 / 10; }
+  .idx-btn .ind { transform: rotate(90deg); }
+  .idx-btn[aria-expanded="true"] .ind { transform: rotate(-90deg); }
+  .idx-btn[aria-expanded="true"] { border-bottom-color: transparent; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .foot-grid > :first-child { grid-column: 1 / -1; }
+  .mobile-cta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; gap: 10px; padding: 10px var(--gutter-r) calc(10px + env(safe-area-inset-bottom, 0px)) var(--gutter); background: rgba(21,23,26,.97); border-top: 1px solid var(--graphite-line); transform: translateY(110%); transition: transform .25s; }
+  .mobile-cta.show { transform: none; }
+  .mobile-cta .btn { flex: 1; }
+  .site-footer { padding-bottom: 96px; }
+}
+@media (max-width: 560px) {
+  .header-row, .drawer-head, .drawer-actions { gap: 10px; }
+  .ind-list li { grid-template-columns: 72px minmax(0, 1fr); gap: 14px; }
+  .ind-thumb { width: 72px; height: 54px; }
+  .header-quote { padding: 0 .85rem; }
+  .hero-sign .dot { display: none; }
+  .logo { height: 38px; }
+  .hero-sign { gap: 6px 20px; }
+  .lines-grid { grid-template-columns: minmax(0, 1fr); }
+  .line { border-right: 0; border-bottom: 1px solid var(--rule); grid-template-columns: minmax(0, 1fr); }
+  .line-fig { aspect-ratio: 16 / 10; }
+  .form-grid, .mode-opts { grid-template-columns: minmax(0, 1fr); }
+  .offices { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hero-actions .btn { flex: 1 1 100%; }
+  .iso { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ================= v3 · dinamismo e interacción (ALIVE · dic 2026) ================= */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+html { scroll-padding-top: calc(var(--header-h) + 8px); }
+.site-header { transition: box-shadow .25s, background-color .25s; }
+.site-header.scrolled { box-shadow: 0 6px 24px rgba(21,24,27,.08); }
+kbd { font: 500 .6875rem/1 var(--mono); border: 1px solid var(--rule); border-radius: 4px; padding: 3px 5px; background: #fff; color: var(--ink-2); }
+.search-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 10px 0 12px; border: 1px solid var(--rule); border-radius: 6px; background: #fff; color: var(--ink-2); font: 500 .9375rem var(--font); cursor: pointer; }
+.search-btn:hover { border-color: var(--ink); color: var(--ink); }
+.search-ico { display: none; }
+@media (max-width: 860px) { .search-btn { display: none; } .search-ico { display: inline-flex; } }
+
+/* Apariciones al bajar */
+html.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); }
+html.js .rv.in { opacity: 1; transform: none; }
+html.js .rv.d1 { transition-delay: .06s; } html.js .rv.d2 { transition-delay: .12s; } html.js .rv.d3 { transition-delay: .18s; } html.js .rv.d4 { transition-delay: .24s; }
+
+/* Cifras */
+.stats3 { background: var(--graphite-2); color: var(--ivory); border-top: 1px solid var(--graphite-line); }
+.stats3 .wrap { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.st { padding: 26px 20px 26px 0; display: grid; gap: 4px; }
+.st + .st { padding-left: 24px; border-left: 1px solid var(--graphite-line); }
+.st b { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); font-weight: 760; font-stretch: 110%; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.st span { color: var(--ivory-dim); font-size: .9375rem; }
+
+/* Explorador en tarjetas */
+.bigsearch { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; margin: 0 0 28px; padding: 0 16px; border: 1.5px solid var(--ink); border-radius: 8px; background: #fff; color: var(--ink-2); font: 500 1.0625rem var(--font); cursor: text; text-align: left; transition: box-shadow .2s; }
+.bigsearch:hover { box-shadow: 0 8px 26px rgba(21,24,27,.1); }
+.bigsearch span { flex: 1; }
+.fam-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.famc { position: relative; display: grid; grid-template-rows: auto 150px 1fr auto; gap: 10px; height: 100%; padding: 14px 14px 16px; background: #fff; border: 1px solid var(--rule); border-radius: 8px; color: var(--ink); text-decoration: none; overflow: hidden; transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s, border-color .3s; }
+.famc::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--lc); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.famc:hover, .famc:focus-visible { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(21,24,27,.12); border-color: transparent; }
+.famc:hover::before, .famc:focus-visible::before { transform: none; }
+.fc-top { display: flex; justify-content: space-between; font: 500 .75rem var(--mono); color: var(--ink-2); }
+.fc-media { position: relative; border-radius: 5px; overflow: hidden; background: var(--graphite); display: grid; place-items: center; }
+.fc-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.fc-media svg { width: 64%; height: auto; color: var(--ivory); opacity: .9; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.famc:hover .fc-media img, .famc:hover .fc-media svg { transform: scale(1.06); }
+.fc-peek { position: absolute; inset: 0; margin: 0; padding: 12px; list-style: none; background: rgba(21,23,26,.9); color: var(--ivory); font-size: .8125rem; line-height: 1.35; display: grid; align-content: end; gap: 5px; opacity: 0; transform: translateY(10px); transition: opacity .3s, transform .35s cubic-bezier(.2,.7,.2,1); }
+.fc-peek li::before { content: "— "; color: var(--accent-on-dark); }
+.fc-peek li.more { color: var(--accent-on-dark); font-family: var(--mono); font-size: .75rem; }
+.fc-peek li.more::before { content: ""; }
+.famc:hover .fc-peek, .famc:focus-visible .fc-peek { opacity: 1; transform: none; }
+.famc h3 { font-size: 1.0625rem; line-height: 1.2; }
+.fc-meta { display: flex; align-items: center; gap: 8px; font: 500 .75rem var(--mono); color: var(--ink-2); }
+.fc-meta i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.fc-meta .go { margin-left: auto; color: var(--accent); font-family: var(--font); font-size: 1rem; transition: transform .25s; }
+.famc:hover .go { transform: translateX(4px); }
+.exp-foot { margin-top: 24px; color: var(--ink-2); }
+.exp-foot button { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--accent); text-decoration: underline; cursor: pointer; }
+
+/* Planta interactiva */
+.plant3 { background: var(--graphite); color: var(--ivory); overflow: hidden; }
+.plant3 .section-head p { color: var(--ivory-dim); }
+.ind-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.ind-chips button { min-height: 38px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--graphite-line); background: transparent; color: var(--ivory-dim); font: 500 .875rem var(--font); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.ind-chips button:hover { color: var(--ivory); border-color: var(--ivory-dim); }
+.ind-chips button[aria-pressed="true"] { background: var(--ivory); color: var(--graphite); border-color: var(--ivory); }
+.plant-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
+.plant-stage { position: relative; border: 1px solid var(--graphite-line); border-radius: 10px; background:
+  linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px) 0 0 / 24px 24px,
+  linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px) 0 0 / 24px 24px, #181a1e; }
+.plant-stage svg { display: block; width: 100%; height: auto; }
+.pl { fill: none; stroke: #7d838b; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; transition: stroke .35s, opacity .35s; }
+.plf { fill: #23262b; stroke: #7d838b; stroke-width: 2; transition: stroke .35s, fill .35s, opacity .35s; }
+.ptxt { fill: #6d737b; font: 500 11px var(--mono); letter-spacing: .06em; }
+.pipe { fill: none; stroke: #4a4f56; stroke-width: 6; stroke-linecap: round; }
+.flow { fill: none; stroke: #9aa1a9; stroke-width: 2; stroke-dasharray: 3 14; stroke-linecap: round; opacity: .55; }
+.motion .flow { animation: flow 1.4s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -34; } }
+.z { transition: opacity .35s; }
+.plant-stage.focus .z { opacity: .32; }
+.plant-stage.focus .z.on { opacity: 1; }
+.z.on .pl, .z.on .plf { stroke: var(--zc, var(--accent-on-dark)); }
+.z.on .plf { fill: color-mix(in srgb, var(--zc, #3fa9e6) 18%, #23262b); }
+.z.on .pipe { stroke: color-mix(in srgb, var(--zc, #3fa9e6) 55%, #4a4f56); }
+.z.on .flow { stroke: var(--zc, #3fa9e6); opacity: 1; }
+.z.on { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--zc, #3fa9e6) 55%, transparent)); }
+.z.dim { opacity: .22 !important; }
+.hs { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; border: 0; padding: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.hs span { width: 24px; height: 24px; border-radius: 50%; background: var(--ivory); color: var(--graphite); font: 600 .75rem/24px var(--mono); text-align: center; box-shadow: 0 0 0 4px rgba(21,23,26,.65); transition: transform .25s, background .25s, color .25s; }
+.hs::before { content: ""; position: absolute; inset: 2px; border-radius: 50%; border: 2px solid var(--ivory); opacity: 0; }
+.motion .hs::before { animation: ping 2.4s cubic-bezier(.2,.7,.2,1) infinite; }
+@keyframes ping { 0% { transform: scale(.7); opacity: .7; } 70%, 100% { transform: scale(1.6); opacity: 0; } }
+.hs:hover span, .hs[aria-pressed="true"] span { transform: scale(1.15); background: var(--zc, var(--accent-on-dark)); color: var(--graphite); }
+.hs[aria-pressed="true"]::before { border-color: var(--zc, var(--accent-on-dark)); }
+.hs.dim { opacity: .3; }
+.plant-panel { border: 1px solid var(--graphite-line); border-radius: 10px; padding: 22px; background: var(--graphite-2); min-height: 100%; display: grid; align-content: start; gap: 12px; }
+.plant-panel .eyebrow { color: var(--ivory-dim); }
+.plant-panel h3 { font-size: 1.5rem; line-height: 1.15; }
+.plant-panel p { color: var(--ivory-dim); }
+.pp-fams { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; }
+.pp-fams a { display: flex; justify-content: space-between; gap: 10px; padding: 11px 12px; border: 1px solid var(--graphite-line); border-radius: 6px; color: var(--ivory); text-decoration: none; font-weight: 600; transition: border-color .2s, background .2s; }
+.pp-fams a:hover { border-color: var(--zc, var(--accent-on-dark)); background: rgba(255,255,255,.03); }
+.pp-line { display: inline-flex; align-items: center; gap: 8px; font: 500 .75rem var(--mono); color: var(--ivory-dim); }
+.pp-line i { width: 10px; height: 10px; border-radius: 50%; }
+.pp-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.pp-ind { font-size: .875rem; border-top: 1px solid var(--graphite-line); padding-top: 12px; color: var(--ivory-dim); }
+.pp-ind a { color: var(--accent-on-dark); }
+.zone-list { display: none; }
+.plant-note { margin-top: 12px; font: 500 .75rem var(--mono); color: #8a8f96; }
+
+/* Líneas como selector */
+.lsel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-bottom: 1px solid var(--rule); }
+.lsel button { position: relative; display: grid; place-items: center; min-height: 76px; padding: 12px; background: none; border: 0; cursor: pointer; opacity: .55; filter: grayscale(.6); transition: opacity .25s, filter .25s; }
+.lsel button img { height: 32px; width: auto; }
+.lsel button::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 3px; background: var(--lc); transform: scaleX(0); transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.lsel button:hover { opacity: .85; filter: none; }
+.lsel button[aria-selected="true"] { opacity: 1; filter: none; }
+.lsel button[aria-selected="true"]::after { transform: none; }
+.lpanel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0; margin-top: 24px; border-radius: 10px; overflow: hidden; background: color-mix(in srgb, var(--lc) 14%, #fff); }
+.lpanel[hidden] { display: none; }
+.lpanel figure { margin: 0; position: relative; min-height: 380px; background: var(--graphite); }
+.lpanel figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lp-body { padding: clamp(22px, 3vw, 44px); display: grid; align-content: center; gap: 14px; }
+.lp-body .lp-logo { height: 46px; width: auto; }
+.lp-when { font-size: clamp(1.25rem, 1rem + .9vw, 1.75rem); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
+.lp-desc { color: var(--ink-2); max-width: 58ch; }
+.lp-fams { display: flex; flex-wrap: wrap; gap: 8px; }
+.lp-fams a { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border-radius: 99px; background: #fff; border: 1px solid color-mix(in srgb, var(--lc) 60%, #fff); color: var(--ink); text-decoration: none; font-size: .875rem; font-weight: 600; transition: background .2s; }
+.lp-fams a:hover { background: color-mix(in srgb, var(--lc) 30%, #fff); }
+.lp-fams small { font: 500 .6875rem var(--mono); color: var(--ink-2); }
+.lp-acts { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 4px; }
+
+/* Servicios: recorrido */
+.svj { background: var(--graphite); color: var(--ivory); position: relative; }
+.motion .svj { height: 240vh; }
+.svj-stick { position: sticky; top: var(--header-h); min-height: calc(100vh - var(--header-h)); display: grid; align-content: center; padding-block: 56px; overflow: hidden; isolation: isolate; }
+.svj-bg { position: absolute; inset: -14% 0; z-index: -2; will-change: transform; }
+.svj-bg img { width: 100%; height: 100%; object-fit: cover; opacity: .26; filter: grayscale(.4); }
+.svj-stick::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--graphite) 0%, rgba(21,23,26,.55) 30%, rgba(21,23,26,.6) 70%, var(--graphite) 100%); }
+.svj h2 { max-width: 16ch; font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem); font-weight: 760; letter-spacing: -.025em; line-height: 1.04; }
+.svj-track { position: relative; height: 4px; margin: 48px 0 28px; background: var(--graphite-line); border-radius: 2px; }
+.svj-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent-on-dark); border-radius: 2px; }
+.svj-node { position: absolute; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--graphite); border: 3px solid var(--graphite-line); transition: background .3s, border-color .3s, transform .3s; }
+.svj-node.on { background: var(--accent-on-dark); border-color: var(--accent-on-dark); transform: scale(1.15); }
+.svj-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.svj-steps li { opacity: .35; transform: translateY(8px); transition: opacity .4s, transform .4s cubic-bezier(.2,.7,.2,1); }
+.svj-steps li.on { opacity: 1; transform: none; }
+.svj-steps .k { font: 500 .75rem var(--mono); color: var(--accent-on-dark); }
+.svj-steps b { display: block; font-size: 1.375rem; margin: 6px 0 4px; }
+.svj-steps span:last-child { color: var(--ivory-dim); font-size: .9375rem; }
+.svj-cred { position: absolute; right: var(--gutter-r); bottom: 12px; font: 500 .6875rem var(--mono); color: rgba(242,239,232,.45); }
+.svc3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.svc3 article { padding: 24px; background: #fff; border: 1px solid var(--rule); border-radius: 8px; display: grid; gap: 10px; align-content: start; transition: transform .3s, box-shadow .3s; }
+.svc3 article:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(21,24,27,.08); }
+.svc3 h3 { font-size: 1.25rem; }
+.svc3 p { color: var(--ink-2); }
+.about-strip { margin-top: 28px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 22px 24px; border-radius: 8px; background: var(--graphite); color: var(--ivory); }
+.about-strip .iso-mark { color: var(--ivory); border-color: var(--ivory-dim); }
+.about-strip p { color: var(--ivory-dim); }
+.about-strip b { color: var(--ivory); }
+
+/* Formulario por pasos */
+.steps-bar { list-style: none; margin: 0 0 22px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; counter-reset: s; }
+.steps-bar li { display: grid; gap: 6px; font-size: .8125rem; font-weight: 600; color: var(--ink-2); }
+.steps-bar li::before { content: ""; height: 4px; border-radius: 2px; background: var(--rule); transition: background .3s; }
+.steps-bar li.on { color: var(--ink); }
+.steps-bar li.on::before, .steps-bar li.done::before { background: var(--accent); }
+.fstep[hidden] { display: none; }
+.fstep-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 22px; }
+.bom { margin-top: 12px; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; font-size: .875rem; }
+.bom p { padding: 10px 12px; background: var(--paper); margin: 0; }
+.bom .tw { overflow-x: auto; }
+.bom table { border-collapse: collapse; width: 100%; }
+.bom th, .bom td { padding: 7px 10px; border-top: 1px solid var(--rule); text-align: left; white-space: nowrap; }
+.bom th { font: 500 .75rem var(--mono); color: var(--ink-2); }
+.review { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 18px; margin: 0 0 18px; padding: 16px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); font-size: .9375rem; }
+.review dt { font: 500 .75rem/1.9 var(--mono); color: var(--ink-2); text-transform: uppercase; letter-spacing: .06em; }
+.review dd { margin: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 1100px) {
+  .fam-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .plant-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  .stats3 .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .st:nth-child(3) { padding-left: 0; border-left: 0; }
+  .st:nth-child(n+3) { border-top: 1px solid var(--graphite-line); }
+  .fam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .famc { grid-template-rows: auto 110px 1fr auto; padding: 10px 10px 12px; }
+  .fc-peek { display: none; }
+  .bigsearch { min-height: 52px; font-size: 1rem; }
+  .bigsearch span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bigsearch kbd { display: none; }
+  .fc-meta { white-space: nowrap; font-size: .6875rem; gap: 5px; }
+  .ind-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--gutter)) calc(-1 * var(--gutter-r)); padding-inline: var(--gutter) var(--gutter-r); scrollbar-width: none; }
+  .ind-chips button { flex: none; }
+  .hs { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+  .hs span { width: 20px; height: 20px; font-size: .6875rem; line-height: 20px; }
+  .zone-list { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 4px; scrollbar-width: thin; }
+  .zone-list button { flex: none; min-height: 38px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--graphite-line); background: transparent; color: var(--ivory-dim); font: 500 .8125rem var(--font); }
+  .zone-list button[aria-pressed="true"] { background: var(--ivory); color: var(--graphite); }
+  .lsel { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lsel button { min-height: 60px; }
+  .lsel button img { height: 24px; }
+  .lpanel { grid-template-columns: minmax(0, 1fr); }
+  .lpanel figure { min-height: 200px; }
+  .svj-steps { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .svj-steps b { font-size: 1.125rem; margin: 2px 0; }
+  .svc3 { grid-template-columns: minmax(0, 1fr); }
+  .about-strip { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .rv { opacity: 1; transform: none; transition: none; }
+  .famc, .famc::before, .fc-media img, .fc-media svg, .fc-peek, .svj-steps li, .lsel button::after { transition: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+/* Búsqueda (Ctrl/⌘K) */
+.cmdk { width: min(640px, calc(100vw - 24px)); max-height: min(560px, calc(100vh - 80px)); margin: 72px auto auto; padding: 0; border: 0; border-radius: 12px; box-shadow: 0 30px 80px rgba(0,0,0,.35); background: #fff; color: var(--ink); overflow: hidden; }
+.cmdk::backdrop { background: rgba(21,23,26,.55); backdrop-filter: blur(3px); }
+.cmdk[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.ck-in { display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--rule); }
+.ck-in input { flex: 1; min-height: 58px; border: 0; outline: 0; font: 500 1.125rem var(--font); background: transparent; color: var(--ink); }
+.ck-list { list-style: none; margin: 0; padding: 6px; overflow-y: auto; }
+.ck-list li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 10px 12px; border-radius: 6px; cursor: pointer; }
+.ck-list li[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 10%, #fff); }
+.ck-list .t { font-weight: 600; }
+.ck-list .s { grid-column: 1; font-size: .8125rem; color: var(--ink-2); }
+.ck-list .k { grid-row: 1 / span 2; grid-column: 2; align-self: center; font: 500 .6875rem var(--mono); color: var(--ink-2); text-transform: uppercase; letter-spacing: .06em; }
+.ck-list mark { background: color-mix(in srgb, var(--accent) 18%, #fff); color: inherit; border-radius: 2px; }
+.ck-empty { padding: 18px 14px; color: var(--ink-2); }
+.ck-foot { display: flex; gap: 14px; padding: 10px 16px; border-top: 1px solid var(--rule); font-size: .75rem; color: var(--ink-2); }
+
+
+
+
+
+
+/* Botón de idioma (demo bilingüe) */
+.site-header .lang-sw,.drawer .lang-sw,#hdr .lang-sw,.lang-sw{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:0 .6rem;border:1px solid currentColor;border-radius:6px;font-weight:600;font-size:.85rem;letter-spacing:.04em;text-decoration:none;color:inherit}
+.site-header .lang-sw:hover,.lang-sw:hover{background:rgba(127,127,127,.12)}
+.lang-sw:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#contenido">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-row">
+    <a class="brand" href="./" aria-label="ATP Solutions, home">
+      <img class="logo" src="../img/atp-logo.png" width="342" height="120" alt="ATP Solutions">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><button class="nav-link" id="mega-btn" aria-expanded="false" aria-controls="mega">Products <svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button></li>
+        <li><a class="nav-link" href="#lineas">Lines</a></li>
+        <li><a class="nav-link" href="#industrias">Industries</a></li>
+        <li><a class="nav-link" href="#servicios">Services</a></li>
+        <li><a class="nav-link" href="nosotros/">About us</a></li>
+      </ul>
+      <a class="lang-sw" href="/demo-atp/" hreflang="es" lang="es" aria-label="Versión en castellano">ES</a>
+      <button type="button" class="search-btn" data-cmdk aria-label="Search products"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.6"/></svg><span>Search</span><kbd class="kbd-k">Ctrl K</kbd></button>
+      <a class="btn btn-primary btn-sm header-cta" href="#cotizar" data-quote>Request a quote</a>
+    </nav>
+    <a class="btn btn-primary btn-sm header-quote" href="#cotizar" data-quote>Get a quote</a>
+    <button type="button" class="icon-btn search-ico" data-cmdk aria-label="Search products"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <button class="icon-btn menu-btn" id="menu-btn" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
+      <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.6"/></svg>
+    </button>
+  </div>
+  <div class="mega" id="mega" hidden>
+    <div class="wrap mega-grid">
+      <div class="mega-intro">
+        <span class="eyebrow">Products</span>
+        <p>ATP catalog families for industrial fluid conveyance and control.</p>
+        <a class="btn btn-ghost btn-sm" href="productos/" data-close-mega>See all families <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <ul class="mega-list" id="mega-list"><li><a href="productos/valvulas/"><span class="mega-name">Industrial valves</span><span class="arrow" aria-hidden="true">→</span><span class="mega-desc">Ball, butterfly, gate, globe, check, safety and relief, lined and more, for general and critical service.</span></a></li><li><a href="productos/automatizacion/"><span class="mega-name">Valve automation</span><span class="arrow" aria-hidden="true">→</span><span class="mega-desc">Pneumatic, electric and hydraulic actuators, positioners and accessories to operate valves remotely or within a control loop.</span></a></li><li><a href="productos/instrumentacion/"><span class="mega-name">Instrumentation & measurement</span><span class="arrow" aria-hidden="true">→</span><span class="mega-desc">Flow, pressure, level, temperature and analytics: the instruments to measure, record and control what happens in the line.</span></a></li><li><a href="productos/canerias/"><span class="mega-name">Piping, flanges & fittings</span><span class="arrow" aria-hidden="true">→</span><span class="mega-desc">Pipes and tubes, flanges, fittings, gaskets, tubing and strainers to build and maintain process and utility networks.</span></a></li><li><a href="productos/vapor/"><span class="mega-name">Steam systems</span><span class="arrow" aria-hidden="true">→</span><span class="mega-desc">Steam traps, separators, vents and condensate pumps so the steam system runs with fewer losses.</span></a></li><li><a href="productos/intercambiadores/"><span class="mega-name">Heat exchangers</span><span class="arrow" aria-hidden="true">→</span><span class="mega-desc">Shell-and-tube and plate heat exchangers and air coolers to heat or cool the process.</span></a></li><li><a href="productos/bombas/"><span class="mega-name">Pumps</span><span class="arrow" aria-hidden="true">→</span><span class="mega-desc">Centrifugal, double-diaphragm, peristaltic and metering pumps, chosen by fluid and flow rate.</span></a></li><li><a href="productos/sanitarios/"><span class="mega-name">Sanitary & hygienic systems</span><span class="arrow" aria-hidden="true">→</span><span class="mega-desc">Tubing, unions, valves, pumps and CIP cleaning for food and pharmaceutical processes.</span></a></li><li><a href="productos/incendio/"><span class="mega-name">Fire protection</span><span class="arrow" aria-hidden="true">→</span><span class="mega-desc">Detection, alarm, UL/FM valves, sprinklers, hydrants and pumping for the plant's fire protection network.</span></a></li><li><a href="productos/control-electrico/"><span class="mega-name">Electrical control & panels</span><span class="arrow" aria-hidden="true">→</span><span class="mega-desc">PLCs, power supplies and barriers, panels and cables for the plant's electrical control.</span></a></li></ul>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="wrap" style="display:flex;flex-direction:column;min-height:100%;width:100%">
+    <div class="drawer-head">
+      <span class="brand"><img class="logo" src="../img/atp-logo.png" width="342" height="120" alt=""></span>
+      <div class="drawer-actions">
+        <a class="lang-sw" href="/demo-atp/" hreflang="es" lang="es" aria-label="Versión en castellano">ES</a>
+        <a class="btn btn-primary btn-sm header-quote" href="#cotizar" data-quote>Get a quote</a>
+        <button class="icon-btn" id="drawer-close" aria-label="Close menu">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.6"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav aria-label="Main (mobile)">
+      <ul>
+        <li><a href="productos/">Products</a><ul class="sub" id="drawer-fams"><li><a href="productos/valvulas/">Industrial valves</a></li><li><a href="productos/automatizacion/">Valve automation</a></li><li><a href="productos/instrumentacion/">Instrumentation & measurement</a></li><li><a href="productos/canerias/">Piping, flanges & fittings</a></li><li><a href="productos/vapor/">Steam systems</a></li><li><a href="productos/intercambiadores/">Heat exchangers</a></li><li><a href="productos/bombas/">Pumps</a></li><li><a href="productos/sanitarios/">Sanitary & hygienic systems</a></li><li><a href="productos/incendio/">Fire protection</a></li><li><a href="productos/control-electrico/">Electrical control & panels</a></li></ul></li>
+        <li><a href="#lineas">Lines</a></li>
+        <li><a href="#industrias">Industries</a></li>
+        <li><a href="#servicios">Services</a></li>
+        <li><a href="nosotros/">About us</a></li>
+      </ul>
+    </nav>
+    <div class="drawer-foot"><a class="btn btn-primary" href="#cotizar" data-quote>Request a quote</a></div>
+  </div>
+</div>
+
+<main id="contenido">
+
+<!-- 2 · HERO -->
+<section class="hero on-dark" aria-labelledby="h1">
+  <div class="hero-bg"><video id="hero-video" muted loop playsinline preload="none" poster="../img/hero-poster.webp" width="1280" height="720" aria-hidden="true" tabindex="-1"></video></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="hero-kicker mono">Import and distribution · Argentina</p>
+      <h1 id="h1">Valves, instrumentation and industrial fluid control</h1>
+      <p class="hero-lede">We import and distribute components for plant turnarounds, expansions and maintenance. Our team supports you in technical selection and supply for your project.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#cotizar" data-quote>Request a quote</a>
+        <a class="btn btn-ghost-dark" href="#explorador">Explore products <span class="arrow" aria-hidden="true">↓</span></a>
+      </div>
+      <p class="hero-sign mono"><span>Everything Flows Well</span><span class="dot" aria-hidden="true">·</span><span>Buenos Aires · Campana · Miami · Lima</span></p>
+      <button type="button" class="video-toggle" id="video-toggle" aria-pressed="false" hidden><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1h2v8H2zM6 1h2v8H6z" fill="currentColor"/></svg><span>Pause video</span></button>
+    </div>
+    <figure class="hero-figure">
+      <picture>
+        <source media="(max-width: 860px)" srcset="../img/hero-m-800.webp" width="800" height="900">
+        <img src="../img/hero-1200.webp" srcset="../img/hero-700.webp 700w, ../img/hero-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 45vw" width="1200" height="1600" alt="Globe control valve with pneumatic diaphragm actuator, three-quarter view: cast steel body, bolted flanges, bonnet, yoke and stem with travel indicator." fetchpriority="high" decoding="async">
+      </picture>
+      <figcaption class="hero-cap mono"><b>Fig. 1</b> Control valve with diaphragm actuator. Illustrative render.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="stats3" aria-label="ATP in numbers"><div class="wrap">
+  <div class="st rv"><b data-count="10">10</b><span>product families</span></div>
+  <div class="st rv d1"><b data-count="76">76</b><span>subfamilies in the catalog</span></div>
+  <div class="st rv d2"><b data-count="4">4</b><span>specialized lines</span></div>
+  <div class="st rv d3"><b data-count="4">4</b><span>offices in Argentina, the US and Peru</span></div>
+</div></section>
+<!-- 3 · EXPLORADOR -->
+<section class="section explorer" id="explorador" aria-labelledby="h-explorador">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div><span class="eyebrow">Products</span><h2 id="h-explorador">What component do you need?</h2></div>
+      <p>Ten families and 76 subfamilies. Choose a family or search for the part by name.</p>
+    </div>
+    <button type="button" class="bigsearch rv" data-cmdk><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l4 4" stroke="currentColor" stroke-width="1.6"/></svg><span>Search by name: “butterfly”, “pressure gauge”, “steam trap”…</span><kbd class="kbd-k">Ctrl K</kbd></button>
+    <ul class="fam-grid"><li class="rv d0"><a class="famc" href="productos/valvulas/" style="--lc:var(--l-critical)"><span class="fc-top"><span>01</span><span>VAL</span></span><span class="fc-media"><img src="../img/fam_control-500.webp" width="500" height="375" loading="lazy" decoding="async" alt=""><ul class="fc-peek" aria-hidden="true"><li>Floating and trunnion ball valves</li><li>Concentric, double and triple offset butterfly</li><li>Gate</li><li>Globe and needle</li><li class="more">+11 more</li></ul></span><h3>Industrial valves</h3><span class="fc-meta">15 subfamilies <i style="background:var(--l-critical)" title="ATP Critical"></i><i style="background:var(--l-exact)" title="ATP Exact"></i><span class="go" aria-hidden="true">→</span></span></a></li><li class="rv d1"><a class="famc" href="productos/automatizacion/" style="--lc:var(--l-critical)"><span class="fc-top"><span>02</span><span>ACT</span></span><span class="fc-media"><img src="../img/fam_auto-500.webp" width="500" height="375" loading="lazy" decoding="async" alt=""><ul class="fc-peek" aria-hidden="true"><li>Pneumatic and diaphragm actuators</li><li>Electric actuators</li><li>Hydraulic and electro-hydraulic actuators</li><li>Limit switch boxes</li><li class="more">+2 more</li></ul></span><h3>Valve automation</h3><span class="fc-meta">6 subfamilies <i style="background:var(--l-critical)" title="ATP Critical"></i><i style="background:var(--l-exact)" title="ATP Exact"></i><span class="go" aria-hidden="true">→</span></span></a></li><li class="rv d2"><a class="famc" href="productos/instrumentacion/" style="--lc:var(--l-exact)"><span class="fc-top"><span>03</span><span>INS</span></span><span class="fc-media"><img src="../img/fam_inst-500.webp" width="500" height="375" loading="lazy" decoding="async" alt=""><ul class="fc-peek" aria-hidden="true"><li>Flow meters</li><li>Rotameters, variable area and turbine</li><li>Transmitters and pressure switches</li><li>Pressure gauges and seals</li><li class="more">+10 more</li></ul></span><h3>Instrumentation & measurement</h3><span class="fc-meta">14 subfamilies <i style="background:var(--l-exact)" title="ATP Exact"></i><span class="go" aria-hidden="true">→</span></span></a></li><li class="rv d3"><a class="famc" href="productos/canerias/" style="--lc:var(--l-critical)"><span class="fc-top"><span>04</span><span>PIP</span></span><span class="fc-media"><img src="../img/fam_pipe-500.webp" width="500" height="375" loading="lazy" decoding="async" alt=""><ul class="fc-peek" aria-hidden="true"><li>Seamless and welded pipes and tubes (carbon, alloy, stainless, OCTG)</li><li>Heat exchanger and boiler tubes (U-bends, finned)</li><li>Flanges</li><li>Butt-weld fittings</li><li class="more">+6 more</li></ul></span><h3>Piping, flanges & fittings</h3><span class="fc-meta">10 subfamilies <i style="background:var(--l-critical)" title="ATP Critical"></i><i style="background:var(--l-exact)" title="ATP Exact"></i><span class="go" aria-hidden="true">→</span></span></a></li><li class="rv d4"><a class="famc" href="productos/vapor/" style="--lc:var(--l-critical)"><span class="fc-top"><span>05</span><span>VAP</span></span><span class="fc-media"><svg aria-hidden="true" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 30h40M70 30h40M60 30v10"/><circle cx="60" cy="52" r="14"/><path d="M53 52h14M60 45v14"/><path d="M60 66v14M46 80h28"/><path d="M28 18c4-6-4-8 0-14M40 18c4-6-4-8 0-14" opacity=".6"/></svg><ul class="fc-peek" aria-hidden="true"><li>Steam traps</li><li>Separators, air vents and vacuum breakers</li><li>Condensate pumps</li><li>Silencers</li></ul></span><h3>Steam systems</h3><span class="fc-meta">4 subfamilies <i style="background:var(--l-critical)" title="ATP Critical"></i><span class="go" aria-hidden="true">→</span></span></a></li><li class="rv d0"><a class="famc" href="productos/intercambiadores/" style="--lc:var(--l-critical)"><span class="fc-top"><span>06</span><span>EQU</span></span><span class="fc-media"><svg aria-hidden="true" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="14" y="30" width="92" height="30" rx="15"/><path d="M26 30v30M94 30v30M30 40h60M30 50h60" opacity=".7"/><path d="M36 30V14M84 60v16M4 45h10M106 45h10"/></svg><ul class="fc-peek" aria-hidden="true"><li>Shell-and-tube heat exchangers</li><li>Plate heat exchangers</li><li>Air coolers</li></ul></span><h3>Heat exchangers</h3><span class="fc-meta">3 subfamilies <i style="background:var(--l-critical)" title="ATP Critical"></i><span class="go" aria-hidden="true">→</span></span></a></li><li class="rv d1"><a class="famc" href="productos/bombas/" style="--lc:var(--l-critical)"><span class="fc-top"><span>07</span><span>BOM</span></span><span class="fc-media"><svg aria-hidden="true" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="54" cy="46" r="22"/><path d="M54 46l14-10M8 46h24M54 24V8h44"/><path d="M32 76h48M40 68v8M70 68v8"/><path d="M76 46h18v-10h12v20H94v-10" opacity=".7"/></svg><ul class="fc-peek" aria-hidden="true"><li>Centrifugal, double-diaphragm and peristaltic</li><li>Metering pumps</li></ul></span><h3>Pumps</h3><span class="fc-meta">2 subfamilies <i style="background:var(--l-critical)" title="ATP Critical"></i><span class="go" aria-hidden="true">→</span></span></a></li><li class="rv d2"><a class="famc" href="productos/sanitarios/" style="--lc:var(--l-purity)"><span class="fc-top"><span>08</span><span>SAN</span></span><span class="fc-media"><img src="../img/fam_sani-500.webp" width="500" height="375" loading="lazy" decoding="async" alt=""><ul class="fc-peek" aria-hidden="true"><li>Seamless and welded sanitary tubing</li><li>Tubing fittings</li><li>Clamp, threaded and flanged unions</li><li>Valves and components (ball, butterfly, diaphragm, control)</li><li class="more">+6 more</li></ul></span><h3>Sanitary & hygienic systems</h3><span class="fc-meta">10 subfamilies <i style="background:var(--l-purity)" title="ATP Purity"></i><span class="go" aria-hidden="true">→</span></span></a></li><li class="rv d3"><a class="famc" href="productos/incendio/" style="--lc:var(--l-ignis)"><span class="fc-top"><span>09</span><span>INC</span></span><span class="fc-media"><img src="../img/line_ignis-600.webp" width="600" height="750" loading="lazy" decoding="async" alt=""><ul class="fc-peek" aria-hidden="true"><li>Smoke, heat, flame and gas detectors</li><li>Detection and alarm control panels</li><li>Call points, sirens and strobes</li><li>UL/FM valves</li><li class="more">+4 more</li></ul></span><h3>Fire protection</h3><span class="fc-meta">8 subfamilies <i style="background:var(--l-ignis)" title="ATP Ignis"></i><span class="go" aria-hidden="true">→</span></span></a></li><li class="rv d4"><a class="famc" href="productos/control-electrico/" style="--lc:var(--l-exact)"><span class="fc-top"><span>10</span><span>ELE</span></span><span class="fc-media"><svg aria-hidden="true" viewBox="0 0 120 90" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="30" y="8" width="60" height="74" rx="4"/><path d="M40 22h40M40 34h40" opacity=".7"/><circle cx="44" cy="52" r="4"/><circle cx="60" cy="52" r="4"/><circle cx="76" cy="52" r="4"/><path d="M56 62l-6 10h10l-6 10"/></svg><ul class="fc-peek" aria-hidden="true"><li>PLC, RTU, HMI</li><li>Power supplies, barriers and relays</li><li>Control panels and junction boxes</li><li>Instrumentation, control and power cables</li></ul></span><h3>Electrical control & panels</h3><span class="fc-meta">4 subfamilies <i style="background:var(--l-exact)" title="ATP Exact"></i><span class="go" aria-hidden="true">→</span></span></a></li></ul>
+    <p class="exp-foot rv">Don't know what the part is called? <button type="button" data-mode="aplicacion">Tell us the application</button> and the technical team will guide you.</p>
+  </div>
+</section>
+<!-- 5 · PLANTA INTERACTIVA (industrias) -->
+<section class="section plant3 on-dark" id="industrias" aria-labelledby="h-planta">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div><span class="eyebrow" style="color:var(--ivory-dim)">Industries and applications</span><h2 id="h-planta">Walk through a plant and find what goes where</h2></div>
+      <p>Tap a number to see what each zone solves and which ATP families cover it. Filter by industry to see what is used most in yours.</p>
+    </div>
+    <div class="ind-chips rv" role="group" aria-label="Filter by industry"><button type="button" data-ind="todas" aria-pressed="true">Whole plant</button><button type="button" data-ind="oil" aria-pressed="false">Oil &amp; gas and petrochemicals</button><button type="button" data-ind="mining" aria-pressed="false">Mining</button><button type="button" data-ind="energy" aria-pressed="false">Power generation</button><button type="button" data-ind="food" aria-pressed="false">Food, beverage and pharma</button><button type="button" data-ind="fire" aria-pressed="false">Fire protection</button></div>
+    <div class="plant-grid rv">
+      <div>
+        <div class="plant-stage" id="plant"><svg viewBox="0 0 1200 540" role="img" aria-label="Diagram of a process plant with tank, pump, valves, instruments, heat exchanger, column, sanitary line, fire protection network and electrical panel."><g class="z" data-z="pip" style="--zc:#DDA46F"><path class="pl" d="M396 345v150M606 345v150M816 360v135M386 395h440"/><path class="pl" d="M279 319v22M285 319v22"/><path class="pl" d="M377 319v22M383 319v22"/><path class="pl" d="M517 319v22M523 319v22"/><path class="pl" d="M607 319v22M613 319v22"/><path class="pl" d="M767 319v22M773 319v22"/><path class="pl" d="M962 319v22M968 319v22"/><path class="pl" d="M809 197h22M809 203h22"/><path class="pl" d="M899 397h22M899 403h22"/><text class="ptxt" x="560" y="515">PIPE RACK</text></g><g class="z" data-z="incendio" style="--zc:#E0866F"><path class="pipe" d="M90 452V40H1150"/><path class="flow" d="M90 452V40H1150"/><path class="pl" d="M190 40v14"/><path class="plf" d="M182 54h16l-8 10z"/><path class="pl" d="M350 40v14"/><path class="plf" d="M342 54h16l-8 10z"/><path class="pl" d="M510 40v14"/><path class="plf" d="M502 54h16l-8 10z"/><path class="pl" d="M670 40v14"/><path class="plf" d="M662 54h16l-8 10z"/><path class="pl" d="M830 40v14"/><path class="plf" d="M822 54h16l-8 10z"/><path class="pl" d="M990 40v14"/><path class="plf" d="M982 54h16l-8 10z"/><path class="pl" d="M1150 40v14"/><path class="plf" d="M1142 54h16l-8 10z"/><rect class="plf" x="70" y="440" width="36" height="52" rx="8"/><path class="pl" d="M64 456h-10M112 456h10M76 440v-8h24v8"/><circle class="plf" cx="130" cy="100" r="11"/><path class="pl" d="M124 100h12M130 94v12" opacity=".8"/><path class="pl" d="M90 100h29" stroke-dasharray="3 4"/><path class="plf" d="M79 369L101 391L101 369L79 391Z" transform="rotate(90 90 380)"/><text class="ptxt" x="30" y="520">RED CONTRA INCENDIO</text></g><g class="z z-proc"><rect class="plf" x="140" y="170" width="120" height="210" rx="16"/><path class="pl" d="M140 205h120" opacity=".5"/><text class="ptxt" x="158" y="300">T-101</text><rect class="plf" x="985" y="140" width="74" height="300" rx="34"/><path class="pl" d="M985 190h74M985 240h74M985 290h74M985 340h74M985 390h74" opacity=".35"/><text class="ptxt" x="992" y="470">C-201</text></g><g class="z" data-z="alivio" style="--zc:#DDA46F"><path class="pipe" d="M200 170V118H250V96"/><path class="flow" d="M200 170V118H250V96"/><path class="plf" d="M189 129L211 151L211 129L189 151Z" transform="rotate(90 200 140)"/><path class="pl" d="M190 152l20-24" opacity=".5"/></g><g class="z" data-z="bombas" style="--zc:#DDA46F"><path class="pipe" d="M260 330H304"/><path class="flow" d="M260 330H304"/><circle class="plf" cx="330" cy="330" r="26"/><path class="pl" d="M330 330l16-12M318 356v14h24v-14M304 370h52"/></g><g class="z" data-z="bloqueo" style="--zc:#DDA46F"><path class="pipe" d="M356 330H780"/><path class="flow" d="M356 330H780"/><path class="plf" d="M408 318L432 342L432 318L408 342Z"/><path class="plf" d="M468 318L492 342L492 318L468 342Z"/><path class="pl" d="M420 318v-14M412 304h16M480 318v-14M472 304h16"/></g><g class="z" data-z="auto" style="--zc:#DDA46F"><path class="plf" d="M548 318L572 342L572 318L548 342Z"/><path class="pl" d="M560 318v-30"/><rect class="plf" x="540" y="262" width="40" height="28" rx="4"/><path class="pl" d="M548 276h24" opacity=".6"/></g><g class="z" data-z="medicion" style="--zc:#6BBBAE"><path class="plf" d="M638 318L662 342L662 318L638 342Z"/><path class="pl" d="M650 318v-26"/><path class="plf" d="M626 292h48a24 20 0 0 0-48 0z"/><path class="pl" d="M718 330v-62"/><circle class="plf" cx="718" cy="250" r="18"/><text class="ptxt" x="707" y="254" style="fill:#aab0b7">PT</text><rect class="plf" x="738" y="318" width="26" height="24" rx="3"/><text class="ptxt" x="740" y="364">FT</text></g><g class="z" data-z="vapor" style="--zc:#DDA46F"><path class="pipe" d="M700 80H1180M820 80V305"/><path class="flow" d="M700 80H1180M820 80V305"/><path class="pipe" d="M950 330H985"/><path class="flow" d="M950 330H985"/><rect class="plf" x="780" y="305" width="170" height="50" rx="25"/><path class="pl" d="M800 318h130M800 330h130M800 342h130" opacity=".45"/><path class="pipe" d="M910 355V430H1000"/><path class="flow" d="M910 355V430H1000"/><circle class="plf" cx="940" cy="430" r="12"/><path class="pl" d="M932 430h16M940 422v16"/><text class="ptxt" x="720" y="70">VAPOR</text><text class="ptxt" x="845" y="300">E-301</text></g><g class="z" data-z="ele" style="--zc:#6BBBAE"><rect class="plf" x="440" y="410" width="90" height="84" rx="4"/><path class="pl" d="M452 426h66M452 440h66" opacity=".6"/><circle class="pl" cx="460" cy="470" r="4"/><circle class="pl" cx="476" cy="470" r="4"/><circle class="pl" cx="492" cy="470" r="4"/><path class="pl" d="M440 430H360V372M530 420H560V294" stroke-dasharray="4 5"/><text class="ptxt" x="446" y="515">TABLERO</text></g><g class="z" data-z="san" style="--zc:#05C3DE"><path class="plf" d="M1094 300h68v110l-34 30-34-30z"/><path class="pl" d="M1128 300v-18M1118 282h20"/><circle class="pl" cx="1128" cy="318" r="7"/><path class="pipe" d="M1128 440V480H1190"/><path class="flow" d="M1128 440V480H1190"/><circle class="pl" cx="1150" cy="480" r="7"/><circle class="pl" cx="1176" cy="480" r="7"/><text class="ptxt" x="1084" y="520">CIP</text></g></svg><button type="button" class="hs" data-z="bloqueo" style="left:37.50%;top:61.11%;--zc:#DDA46F" aria-pressed="false" aria-label="1. Block and isolation"><span aria-hidden="true">1</span></button><button type="button" class="hs" data-z="alivio" style="left:16.67%;top:23.70%;--zc:#DDA46F" aria-pressed="false" aria-label="2. Safety and relief"><span aria-hidden="true">2</span></button><button type="button" class="hs" data-z="auto" style="left:46.67%;top:46.67%;--zc:#DDA46F" aria-pressed="false" aria-label="3. Automation"><span aria-hidden="true">3</span></button><button type="button" class="hs" data-z="medicion" style="left:59.83%;top:43.70%;--zc:#6BBBAE" aria-pressed="false" aria-label="4. Measurement and control"><span aria-hidden="true">4</span></button><button type="button" class="hs" data-z="bombas" style="left:27.50%;top:61.11%;--zc:#DDA46F" aria-pressed="false" aria-label="5. Pumping"><span aria-hidden="true">5</span></button><button type="button" class="hs" data-z="vapor" style="left:72.08%;top:61.11%;--zc:#DDA46F" aria-pressed="false" aria-label="6. Steam and heat exchange"><span aria-hidden="true">6</span></button><button type="button" class="hs" data-z="pip" style="left:53.33%;top:77.78%;--zc:#DDA46F" aria-pressed="false" aria-label="7. Piping and connections"><span aria-hidden="true">7</span></button><button type="button" class="hs" data-z="incendio" style="left:7.33%;top:83.70%;--zc:#E0866F" aria-pressed="false" aria-label="8. Fire protection network"><span aria-hidden="true">8</span></button><button type="button" class="hs" data-z="san" style="left:94.00%;top:73.33%;--zc:#05C3DE" aria-pressed="false" aria-label="9. Sanitary line"><span aria-hidden="true">9</span></button><button type="button" class="hs" data-z="ele" style="left:40.42%;top:83.70%;--zc:#6BBBAE" aria-pressed="false" aria-label="10. Electrical control"><span aria-hidden="true">10</span></button></div>
+        <div class="zone-list" role="group" aria-label="Plant zones"><button type="button" data-z="bloqueo" aria-pressed="false">1. Block and isolation</button><button type="button" data-z="alivio" aria-pressed="false">2. Safety and relief</button><button type="button" data-z="auto" aria-pressed="false">3. Automation</button><button type="button" data-z="medicion" aria-pressed="false">4. Measurement and control</button><button type="button" data-z="bombas" aria-pressed="false">5. Pumping</button><button type="button" data-z="vapor" aria-pressed="false">6. Steam and heat exchange</button><button type="button" data-z="pip" aria-pressed="false">7. Piping and connections</button><button type="button" data-z="incendio" aria-pressed="false">8. Fire protection network</button><button type="button" data-z="san" aria-pressed="false">9. Sanitary line</button><button type="button" data-z="ele" aria-pressed="false">10. Electrical control</button></div>
+        <p class="plant-note">Illustrative diagram · does not represent a real installation</p>
+      </div>
+      <aside class="plant-panel" id="plant-panel" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+<!-- 4 · LÍNEAS -->
+<section class="section lines" id="lineas" aria-labelledby="h-lineas">
+  <div class="wrap">
+    <div class="section-head rv"><div><span class="eyebrow">Four ATP lines</span><h2 id="h-lineas">Choose the line by application</h2></div>
+      <p>Each line brings together components for one type of service. If you know what you need to solve, start here.</p></div>
+    <div class="lsel rv" role="tablist" aria-label="ATP lines"><button type="button" role="tab" id="lt-critical" aria-controls="lp-critical" aria-selected="true" tabindex="0" style="--lc:var(--l-critical)"><img src="../img/line-critical.png" width="872" height="210" alt="ATP Critical"></button><button type="button" role="tab" id="lt-exact" aria-controls="lp-exact" aria-selected="false" tabindex="-1" style="--lc:var(--l-exact)"><img src="../img/line-exact.png" width="779" height="210" alt="ATP Exact"></button><button type="button" role="tab" id="lt-ignis" aria-controls="lp-ignis" aria-selected="false" tabindex="-1" style="--lc:var(--l-ignis)"><img src="../img/line-ignis.png" width="742" height="210" alt="ATP Ignis"></button><button type="button" role="tab" id="lt-purity" aria-controls="lp-purity" aria-selected="false" tabindex="-1" style="--lc:var(--l-purity)"><img src="../img/line-purity.png" width="798" height="210" alt="ATP Purity"></button></div>
+    <div class="lpanel" role="tabpanel" id="lp-critical" aria-labelledby="lt-critical" style="--lc:var(--l-critical)">
+      <figure><img src="../img/line_critical-600.webp" width="600" height="750" loading="lazy" decoding="async" alt=""></figure>
+      <div class="lp-body"><img class="lp-logo" src="../img/line-critical.png" width="872" height="210" alt="" loading="lazy"><p class="lp-when">Critical service and corrosive fluid handling.</p><p class="lp-desc">Worth exploring when the fluid attacks standard materials or when a failure puts process continuity at risk.</p>
+        <p class="mono-meta" style="margin:0">36 subfamilies in 6 families</p><div class="lp-fams"><a href="productos/valvulas/">Industrial valves <small>13</small></a><a href="productos/automatizacion/">Valve automation <small>5</small></a><a href="productos/canerias/">Piping, flanges & fittings <small>9</small></a><a href="productos/vapor/">Steam systems <small>4</small></a><a href="productos/intercambiadores/">Heat exchangers <small>3</small></a><a href="productos/bombas/">Pumps <small>2</small></a></div>
+        <div class="lp-acts"><a class="btn btn-primary" href="lineas/critical/">See ATP Critical <span class="arrow" aria-hidden="true">→</span></a><button type="button" class="linkbtn" data-consult="ATP CRITICAL">Ask about this line</button></div></div>
+    </div><div class="lpanel" role="tabpanel" id="lp-exact" aria-labelledby="lt-exact" style="--lc:var(--l-exact)" hidden>
+      <figure><img src="../img/line_exact-600.webp" width="600" height="750" loading="lazy" decoding="async" alt=""></figure>
+      <div class="lp-body"><img class="lp-logo" src="../img/line-exact.png" width="779" height="210" alt="" loading="lazy"><p class="lp-when">Measurement and instrumentation for process monitoring and control.</p><p class="lp-desc">Worth exploring when you need to know and record what happens in the line: pressure, flow or other process variables.</p>
+        <p class="mono-meta" style="margin:0">22 subfamilies in 5 families</p><div class="lp-fams"><a href="productos/valvulas/">Industrial valves <small>2</small></a><a href="productos/automatizacion/">Valve automation <small>1</small></a><a href="productos/instrumentacion/">Instrumentation & measurement <small>14</small></a><a href="productos/canerias/">Piping, flanges & fittings <small>1</small></a><a href="productos/control-electrico/">Electrical control & panels <small>4</small></a></div>
+        <div class="lp-acts"><a class="btn btn-primary" href="lineas/exact/">See ATP Exact <span class="arrow" aria-hidden="true">→</span></a><button type="button" class="linkbtn" data-consult="ATP EXACT">Ask about this line</button></div></div>
+    </div><div class="lpanel" role="tabpanel" id="lp-ignis" aria-labelledby="lt-ignis" style="--lc:var(--l-ignis)" hidden>
+      <figure><img src="../img/line_ignis-600.webp" width="600" height="750" loading="lazy" decoding="async" alt=""></figure>
+      <div class="lp-body"><img class="lp-logo" src="../img/line-ignis.png" width="742" height="210" alt="" loading="lazy"><p class="lp-when">Materials and components for fire protection networks.</p><p class="lp-desc">Worth exploring when you are designing, expanding or maintaining a plant's fire protection network.</p>
+        <p class="mono-meta" style="margin:0">8 subfamilies in 1 family</p><div class="lp-fams"><a href="productos/incendio/">Fire protection <small>8</small></a></div>
+        <div class="lp-acts"><a class="btn btn-primary" href="lineas/ignis/">See ATP Ignis <span class="arrow" aria-hidden="true">→</span></a><button type="button" class="linkbtn" data-consult="ATP IGNIS">Ask about this line</button></div></div>
+    </div><div class="lpanel" role="tabpanel" id="lp-purity" aria-labelledby="lt-purity" style="--lc:var(--l-purity)" hidden>
+      <figure><img src="../img/line_purity-600.webp" width="600" height="750" loading="lazy" decoding="async" alt=""></figure>
+      <div class="lp-body"><img class="lp-logo" src="../img/line-purity.png" width="798" height="210" alt="" loading="lazy"><p class="lp-when">Sanitary components for food and pharmaceutical processes.</p><p class="lp-desc">Worth exploring when the product being conveyed requires hygienic conditions and a cleanable installation.</p>
+        <p class="mono-meta" style="margin:0">10 subfamilies in 1 family</p><div class="lp-fams"><a href="productos/sanitarios/">Sanitary & hygienic systems <small>10</small></a></div>
+        <div class="lp-acts"><a class="btn btn-primary" href="lineas/purity/">See ATP Purity <span class="arrow" aria-hidden="true">→</span></a><button type="button" class="linkbtn" data-consult="ATP PURITY">Ask about this line</button></div></div>
+    </div>
+  </div>
+</section>
+<!-- 6 · SERVICIOS -->
+<section class="svj" id="servicios" aria-labelledby="h-servicios">
+  <div class="svj-stick">
+    <div class="svj-bg" aria-hidden="true"><img src="../img/plant-1280.webp" srcset="../img/plant-800.webp 800w, ../img/plant-1280.webp 1280w" sizes="100vw" alt="" loading="lazy" decoding="async"></div>
+    <div class="wrap">
+      <span class="eyebrow" style="color:var(--ivory-dim)">How we work</span>
+      <h2 id="h-servicios" style="margin-top:14px">From requirement to delivery at the plant</h2>
+      <div class="svj-track" aria-hidden="true"><div class="svj-fill" id="svj-fill"></div><i class="svj-node" data-i="0" style="left:0.000%"></i><i class="svj-node" data-i="1" style="left:33.333%"></i><i class="svj-node" data-i="2" style="left:66.667%"></i><i class="svj-node" data-i="3" style="left:100.000%"></i></div>
+      <ol class="svj-steps"><li data-i="0"><span class="k">01</span><b>Requirement</b><span>You share the list, the specification or the application.</span></li><li data-i="1"><span class="k">02</span><b>Technical review</b><span>We validate service data, standards and materials.</span></li><li data-i="2"><span class="k">03</span><b>Proposal</b><span>We quote the solution and, where appropriate, equivalent alternatives.</span></li><li data-i="3"><span class="k">04</span><b>Supply</b><span>We coordinate supply and delivery to the plant.</span></li></ol>
+    </div>
+  </div>
+</section>
+<section class="section" aria-labelledby="h-svc">
+  <div class="wrap">
+    <div class="section-head rv"><div><span class="eyebrow">Services</span><h2 id="h-svc">Technical support, beyond the product</h2></div>
+      <p>The same team that imports and distributes helps you define what you need.</p></div>
+    <div class="svc3"><article class="rv d1"><span class="tnum">01</span><h3>Detail engineering</h3><p>We work from the project specification to define the conveyance and control components.</p></article><article class="rv d2"><span class="tnum">02</span><h3>Valve and automation consulting</h3><p>We help you select and size valves and actuators for the operating conditions.</p></article><article class="rv d3"><span class="tnum">03</span><h3>Project supply</h3><p>We coordinate the supply of components for a plant turnaround, an expansion or a maintenance plan.</p></article></div>
+    <div class="about-strip rv"><div class="iso-mark" aria-hidden="true">ISO<br>9001<br>:2015</div>
+      <p><b>ISO 9001:2015 certified processes</b> · Offices in Buenos Aires, Campana, Miami and Lima.</p>
+      <div class="lp-acts"><a class="btn btn-ghost-dark btn-sm" href="servicios/">See services</a><a class="btn btn-primary btn-sm" href="nosotros/">Get to know ATP</a></div></div>
+  </div>
+</section>
+<!-- 7 · COTIZACIÓN -->
+<section class="section quote on-dark" id="cotizar" aria-labelledby="h-cotizar">
+  <div class="wrap quote-grid">
+    <div class="quote-intro">
+      <span class="eyebrow" style="color:var(--ivory-dim)">Request a quote</span>
+      <h2 id="h-cotizar" style="margin-top:14px">Do you have a specification or a bill of materials?</h2>
+      <p>Share your requirement so our team can review it.</p>
+      <div class="quote-help">
+        <p><strong>If you have a list:</strong> attach it as it is, in PDF, Excel or Word.</p>
+        <p><strong>If you don't know the part yet:</strong> tell us the fluid, the application and the operating conditions you know.</p>
+      </div>
+    </div>
+    <form class="form" id="quote-form" novalidate aria-labelledby="h-cotizar">
+      <div id="form-body">
+        <ol class="steps-bar" aria-label="Steps"><li class="on" data-s="0">1. Your requirement</li><li data-s="1">2. Your details</li><li data-s="2">3. Review and send</li></ol>
+        <p class="sr-only" id="step-status" aria-live="polite"></p>
+        <div class="fstep" data-step="0"><div class="form-grid">
+          <fieldset class="mode field full">
+            <legend>How would you like to start?</legend>
+            <div class="mode-opts">
+              <label><input type="radio" name="modo" id="modo-listado" value="listado" checked> I have a list or specification</label>
+              <label><input type="radio" name="modo" id="modo-aplicacion" value="aplicacion"> I have an application to solve</label>
+            </div>
+          </fieldset>
+          <div class="context field full" id="context" hidden>
+            <span>Request about <strong id="context-name"></strong></span>
+            <button type="button" class="linkbtn" id="context-change">Change</button>
+            <button type="button" class="linkbtn" id="context-clear">Remove</button>
+          </div>
+          <div class="field full">
+            <label for="f-interes">Family or line of interest <span class="opt">(optional)</span></label>
+            <select id="f-interes" name="interes">
+              <option value="">I don't know yet</option>
+              <optgroup label="Familias de productos">
+                <option>Industrial valves</option>
+                <option>Valve automation</option>
+                <option>Instrumentation & measurement</option>
+                <option>Piping, flanges & fittings</option>
+                <option>Steam systems</option>
+                <option>Heat exchangers</option>
+                <option>Pumps</option>
+                <option>Sanitary & hygienic systems</option>
+                <option>Fire protection</option>
+                <option>Electrical control & panels</option>
+              </optgroup>
+              <optgroup label="Líneas ATP">
+                <option>ATP CRITICAL</option>
+                <option>ATP EXACT</option>
+                <option>ATP IGNIS</option>
+                <option>ATP PURITY</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="f-detalle">Requirement details</label>
+            <p class="hint" id="h-detalle">Paste the list or describe it in your own words: quantities, sizes, materials or standards you know.</p>
+            <textarea id="f-detalle" name="detalle" required aria-describedby="h-detalle e-detalle"></textarea>
+            <p class="err" id="e-detalle" aria-live="polite"></p>
+          </div>
+          <div class="field full">
+            <span id="l-adjunto" style="font-weight:600;font-size:.9375rem">Attachment <span class="opt">(optional)</span></span>
+            <div class="file-drop" id="file-drop">
+              <div class="file-row" id="file-empty">
+                <label class="btn btn-ghost btn-sm" for="f-adjunto">Choose file</label>
+                <span class="hint" id="h-adjunto">PDF, Excel, Word, CSV or image. Up to 10 MB. If it is Excel or CSV, we show you what we read.</span>
+              </div>
+              <input type="file" id="f-adjunto" name="adjunto" class="sr-only" accept=".pdf,.xls,.xlsx,.csv,.doc,.docx,.png,.jpg,.jpeg" aria-labelledby="l-adjunto" aria-describedby="h-adjunto e-adjunto">
+              <div class="file-row" id="file-full" hidden>
+                <div class="file-chip"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1h8l4 4v10H1z M9 1v4h4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg><span class="fname" id="file-name"></span></div>
+                <button type="button" class="linkbtn" id="file-remove">Remove file</button>
+              </div>
+            </div>
+            <p class="err" id="e-adjunto" aria-live="polite"></p>
+            <div id="bom" aria-live="polite"></div>
+          </div>
+        </div><div class="fstep-actions"><button type="button" class="btn btn-primary" data-next>Next: your details <span class="arrow" aria-hidden="true">→</span></button></div></div>
+        <div class="fstep" data-step="1" hidden><div class="form-grid">
+          <div class="field">
+            <label for="f-nombre">Full name</label>
+            <input type="text" id="f-nombre" name="nombre" autocomplete="name" required aria-describedby="e-nombre">
+            <p class="err" id="e-nombre" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-empresa">Company</label>
+            <input type="text" id="f-empresa" name="empresa" autocomplete="organization" required aria-describedby="e-empresa">
+            <p class="err" id="e-empresa" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-correo">Work email</label>
+            <input type="email" id="f-correo" name="correo" autocomplete="email" inputmode="email" required aria-describedby="e-correo">
+            <p class="err" id="e-correo" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-tel">Phone <span class="opt">(optional)</span></label>
+            <input type="tel" id="f-tel" name="telefono" autocomplete="tel" inputmode="tel" aria-describedby="e-tel">
+            <p class="err" id="e-tel" aria-live="polite"></p>
+          </div>
+        </div><div class="fstep-actions"><button type="button" class="btn btn-primary" data-next>Next: review <span class="arrow" aria-hidden="true">→</span></button><button type="button" class="btn btn-ghost" data-prev>Back</button></div></div>
+        <div class="fstep" data-step="2" hidden>
+          <dl class="review" id="review"></dl>
+          <div class="form-grid"><div class="field full">
+            <label class="check" for="f-consent"><input type="checkbox" id="f-consent" name="consentimiento" required aria-describedby="e-consent"> <span>I agree that ATP Solutions may use this data to answer my request, in accordance with Argentine Personal Data Protection Law 25.326.</span></label>
+            <p class="err" id="e-consent" aria-live="polite"></p>
+          </div></div>
+          <div class="fstep-actions"><button type="submit" class="btn btn-primary" id="submit">Send request</button><button type="button" class="btn btn-ghost" data-prev>Back</button><span class="demo-note">Prototype: no data is sent.</span></div>
+        </div>
+      </div>
+      <div class="done" id="done" hidden tabindex="-1" role="status">
+        <h3>Demo request validated. No data was sent.</h3>
+        <p>This is how the confirmation would look. In production, the request reaches ATP's sales team.</p>
+        <dl id="done-summary"></dl>
+        <button type="button" class="btn btn-ghost" id="again" style="justify-self:start">Send another request</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img class="foot-logo" src="../img/atp-logo-neg.png" width="342" height="120" loading="lazy" decoding="async" alt="ATP Solutions">
+        <p style="margin-top:10px;max-width:42ch">Import and distribution of solutions for industrial fluid conveyance and control.</p>
+        <p class="foot-sign">Everything Flows Well</p>
+      </div>
+      <div>
+        <ul>
+          <li><a href="#explorador">Products</a></li>
+          <li><a href="#lineas">Lines</a></li>
+          <li><a href="#industrias">Industries</a></li>
+        </ul>
+      </div>
+      <div>
+        <ul>
+          <li><a href="#servicios">Services</a></li>
+          <li><a href="nosotros/">About us</a></li>
+          <li><a href="#cotizar">Request a quote</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© 2026 ATP Solutions S.R.L.</span>
+      <span>Buenos Aires · Campana · Miami · Lima</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-cta" id="mobile-cta" aria-hidden="true">
+  <a class="btn btn-primary" href="#cotizar" data-quote tabindex="-1">Request a quote</a>
+</div>
+
+<script>
+/* Origen: interacción de la portada v3 del prototipo ATP · ALIVE · dic 2026 */
+document.documentElement.lang = 'es-AR';
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var root = document.documentElement;
+  var mqMobile = window.matchMedia('(max-width: 860px)');
+  var mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var motion = !mqReduce.matches;
+  root.classList.add('js'); if (motion) root.classList.add('motion');
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* Cabecera con sombra al bajar */
+  var header = $('.site-header');
+  function onScrollHeader() { header.classList.toggle('scrolled', scrollY > 8); }
+  addEventListener('scroll', onScrollHeader, { passive: true }); onScrollHeader();
+
+  /* Mega menú */
+  var megaBtn = $('#mega-btn'), mega = $('#mega');
+  function openMega() { mega.hidden = false; megaBtn.setAttribute('aria-expanded', 'true'); }
+  function closeMega(f) { if (mega.hidden) return; mega.hidden = true; megaBtn.setAttribute('aria-expanded', 'false'); if (f) megaBtn.focus(); }
+  megaBtn.addEventListener('click', function () { mega.hidden ? openMega() : closeMega(); });
+  megaBtn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown') { e.preventDefault(); openMega(); var f = $('a', mega); f && f.focus(); } });
+  document.addEventListener('click', function (e) { if (!mega.hidden && !mega.contains(e.target) && !megaBtn.contains(e.target)) closeMega(); if (e.target.closest('[data-close-mega]')) closeMega(); });
+  mega.addEventListener('focusout', function (e) { if (e.relatedTarget && !mega.contains(e.relatedTarget) && e.relatedTarget !== megaBtn) closeMega(); });
+
+  /* Menú móvil */
+  var drawer = $('#drawer'), menuBtn = $('#menu-btn');
+  function openDrawer() { drawer.hidden = false; menuBtn.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; $('#drawer-close').focus(); }
+  function closeDrawer(f) { if (drawer.hidden) return; drawer.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; if (f) menuBtn.focus(); }
+  menuBtn.addEventListener('click', openDrawer);
+  $('#drawer-close').addEventListener('click', function () { closeDrawer(true); });
+  drawer.addEventListener('click', function (e) { if (e.target.closest('a')) closeDrawer(false); });
+  drawer.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var f = $$('a, button', drawer), a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; if (!drawer.hidden) closeDrawer(true); else if (!mega.hidden) closeMega(true); });
+  mqMobile.addEventListener && mqMobile.addEventListener('change', function () { closeDrawer(false); closeMega(false); });
+
+  function goTo(id, focusEl) {
+    var el = document.getElementById(id);
+    var target = (focusEl && mqMobile.matches) ? focusEl : el;
+    target.scrollIntoView({ behavior: motion ? 'smooth' : 'auto', block: 'start' });
+    if (focusEl) setTimeout(function () { focusEl.focus({ preventScroll: true }); }, motion ? 500 : 0);
+    try { history.replaceState(null, '', '#' + id); } catch (err) {}
+  }
+
+  /* Apariciones y contadores */
+  var rvs = $$('.rv');
+  function countUp(el) {
+    var to = +el.dataset.count; if (!motion) { el.textContent = to; return; }
+    var t0 = performance.now(), dur = 1100;
+    (function step(t) { var p = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); })(t0);
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (!e.isIntersecting && e.boundingClientRect.top > 0) return; e.target.classList.add('in'); var c = $('[data-count]', e.target); if (c) countUp(c); io.unobserve(e.target); });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+    rvs.forEach(function (el) { io.observe(el); });
+  } else rvs.forEach(function (el) { el.classList.add('in'); });
+
+  /* Planta interactiva */
+  var ZONES = {"bloqueo": {"n": 1, "t": "Block and isolation", "d": "Open, close or isolate a section of the line, including in severe service and with corrosive fluids.", "f": [["Industrial valves", "productos/valvulas/"]], "l": "ATP Critical", "lu": "lineas/critical/", "c": "#DDA46F"}, "alivio": {"n": 2, "t": "Safety and relief", "d": "Protect tanks, equipment and piping from overpressure with safety and relief valves.", "f": [["Industrial valves", "productos/valvulas/"]], "l": "ATP Critical", "lu": "lineas/critical/", "c": "#DDA46F"}, "auto": {"n": 3, "t": "Automation", "d": "Operate valves remotely or within a control loop, with actuators and positioners.", "f": [["Valve automation", "productos/automatizacion/"]], "l": "ATP Critical", "lu": "lineas/critical/", "c": "#DDA46F"}, "medicion": {"n": 4, "t": "Measurement and control", "d": "Know pressure, flow, level or temperature and regulate the process with control valves.", "f": [["Instrumentation & measurement", "productos/instrumentacion/"], ["Industrial valves", "productos/valvulas/"]], "l": "ATP Exact", "lu": "lineas/exact/", "c": "#6BBBAE"}, "bombas": {"n": 5, "t": "Pumping", "d": "Move the fluid at the flow and pressure the process requires.", "f": [["Pumps", "productos/bombas/"]], "l": "ATP Critical", "lu": "lineas/critical/", "c": "#DDA46F"}, "vapor": {"n": 6, "t": "Steam and heat exchange", "d": "Heat or cool the process and recover condensate without losses.", "f": [["Steam systems", "productos/vapor/"], ["Heat exchangers", "productos/intercambiadores/"]], "l": "ATP Critical", "lu": "lineas/critical/", "c": "#DDA46F"}, "pip": {"n": 7, "t": "Piping and connections", "d": "Pipes, flanges, gaskets, studs and fittings that connect the whole installation.", "f": [["Piping, flanges & fittings", "productos/canerias/"]], "l": "ATP Critical", "lu": "lineas/critical/", "c": "#DDA46F"}, "incendio": {"n": 8, "t": "Fire protection network", "d": "Detect, raise the alarm and fight fire: sprinklers, hydrants, valves and pumping.", "f": [["Fire protection", "productos/incendio/"]], "l": "ATP Ignis", "lu": "lineas/ignis/", "c": "#E0866F"}, "san": {"n": 9, "t": "Sanitary line", "d": "Convey food or pharmaceutical product hygienically, with clean-in-place (CIP).", "f": [["Sanitary & hygienic systems", "productos/sanitarios/"]], "l": "ATP Purity", "lu": "lineas/purity/", "c": "#05C3DE"}, "ele": {"n": 10, "t": "Electrical control", "d": "Panels, PLCs, power supplies and cables that drive pumps and valves.", "f": [["Electrical control & panels", "productos/control-electrico/"]], "l": "ATP Exact", "lu": "lineas/exact/", "c": "#6BBBAE"}}, INDS = {"todas": {"n": "Whole plant", "z": null, "u": null}, "oil": {"n": "Oil & gas and petrochemicals", "z": ["bloqueo", "alivio", "auto", "medicion", "vapor", "pip", "incendio"], "u": "industrias/oil-gas/"}, "mining": {"n": "Mining", "z": ["bloqueo", "bombas", "pip", "medicion", "auto"], "u": null}, "energy": {"n": "Power generation", "z": ["vapor", "medicion", "alivio", "ele", "bombas"], "u": null}, "food": {"n": "Food, beverage and pharma", "z": ["san", "bombas", "vapor", "medicion"], "u": null}, "fire": {"n": "Fire protection", "z": ["incendio", "bombas", "bloqueo"], "u": null}};
+  var stage = $('#plant'), panel = $('#plant-panel'), curInd = 'todas', curZ = null;
+  function zoneOk(k) { var I = INDS[curInd]; return !I.z || I.z.indexOf(k) >= 0; }
+  function showZone(k, fromUser) {
+    var Z = ZONES[k]; curZ = k;
+    stage.classList.add('focus');
+    $$('.z[data-z]', stage).forEach(function (g) { g.classList.toggle('on', g.dataset.z === k); });
+    $$('[data-z]').forEach(function (b) { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(b.dataset.z === k)); });
+    var I = INDS[curInd];
+    panel.style.setProperty('--zc', Z.c);
+    panel.innerHTML = '<span class="eyebrow">Zone ' + Z.n + ' of 10</span><h3>' + esc(Z.t) + '</h3><p>' + esc(Z.d) + '</p>' +
+      '<ul class="pp-fams">' + Z.f.map(function (f) { return '<li><a href="' + f[1] + '">' + esc(f[0]) + '<span aria-hidden="true">→</span></a></li>'; }).join('') + '</ul>' +
+      '<a class="pp-line" href="' + Z.lu + '"><i style="background:' + Z.c + '"></i>' + esc(Z.l) + '</a>' +
+      '<div class="pp-acts"><button type="button" class="btn btn-primary btn-sm" data-consult="' + esc(Z.t) + '">Request a quote for this application</button></div>' +
+      (I.z ? '<p class="pp-ind">Industry: <b>' + esc(I.n) + '</b>' + (I.u ? ' · <a href="' + I.u + '">See the industry page</a>' : '') + '</p>' : '');
+    if (fromUser && motion && panel.animate) panel.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  }
+  function setInd(k) {
+    curInd = k; var I = INDS[k];
+    $$('.ind-chips button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.ind === k)); });
+    $$('.z[data-z]', stage).forEach(function (g) { g.classList.toggle('dim', !zoneOk(g.dataset.z)); });
+    $$('.hs').forEach(function (b) { b.classList.toggle('dim', !zoneOk(b.dataset.z)); });
+    showZone(I.z ? I.z[0] : (curZ || 'bloqueo'), true);
+  }
+  if (stage) {
+    document.addEventListener('click', function (e) { var b = e.target.closest('.hs, .zone-list button'); if (b) showZone(b.dataset.z, true); var c = e.target.closest('.ind-chips button'); if (c) setInd(c.dataset.ind); });
+    $$('.hs').forEach(function (b) { b.addEventListener('pointerenter', function () { if (matchMedia('(hover: hover)').matches) showZone(b.dataset.z, false); }); });
+    showZone('bloqueo', false);
+    /* Recorrido automático suave hasta que la persona interactúa */
+    if (motion && 'IntersectionObserver' in window) {
+      var tour = null, order = Object.keys(ZONES), touched = false;
+      ['pointerdown', 'keydown'].forEach(function (t) { $('#industrias').addEventListener(t, function () { touched = true; clearInterval(tour); }, { once: true }); });
+      new IntersectionObserver(function (es) {
+        clearInterval(tour);
+        if (es[0].isIntersecting && !touched) tour = setInterval(function () { var list = order.filter(zoneOk); var i = (list.indexOf(curZ) + 1) % list.length; showZone(list[i], true); }, 3200);
+      }, { threshold: .4 }).observe(stage);
+    }
+  }
+
+  /* Líneas: pestañas */
+  var tabs = $$('.lsel [role="tab"]');
+  function selTab(t, focus) {
+    tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; var p = document.getElementById(x.getAttribute('aria-controls')); p.hidden = !on;
+      if (on && motion && p.animate) p.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' }); });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { selTab(t); });
+    t.addEventListener('keydown', function (e) {
+      var k = { ArrowRight: 1, ArrowLeft: -1, Home: 'h', End: 'e' }[e.key]; if (k === undefined) return; e.preventDefault();
+      var n = k === 'h' ? 0 : k === 'e' ? tabs.length - 1 : (i + k + tabs.length) % tabs.length; selTab(tabs[n], true);
+    });
+  });
+
+  /* Servicios: recorrido con el scroll y foto en parallax */
+  var svj = $('#servicios');
+  if (svj) {
+    var fill = $('#svj-fill'), bg = $('.svj-bg', svj), sNodes = $$('.svj-node', svj), sSteps = $$('.svj-steps li', svj);
+    var setP = function (p) { fill.style.width = (p * 100) + '%'; var a = Math.min(3, Math.floor(p * 4 + .1));
+      sNodes.forEach(function (n) { n.classList.toggle('on', +n.dataset.i <= a); }); sSteps.forEach(function (n) { n.classList.toggle('on', +n.dataset.i <= a); }); };
+    if (!motion) setP(1);
+    else {
+      var onS = function () { var r = svj.getBoundingClientRect(), span = r.height - innerHeight; var q = -r.top / span;
+        setP(Math.max(0, Math.min(1, q))); bg.style.transform = 'translate3d(0,' + ((0.5 - Math.max(-1, Math.min(2, q))) * 10) + '%,0) scale(1.06)'; };
+      addEventListener('scroll', onS, { passive: true }); addEventListener('resize', onS); onS();
+    }
+  }
+
+  /* ---------- Formulario por pasos ---------- */
+  var form = $('#quote-form'), interes = $('#f-interes'), ctx = $('#context'), ctxName = $('#context-name');
+  var hintDet = $('#h-detalle'), step = 0, stepsEl = $$('.fstep', form), bar = $$('.steps-bar li', form);
+  var hints = {
+    listado: 'Paste the list or describe it in your own words: quantities, sizes, materials or standards you know.',
+    aplicacion: 'Tell us what fluid you convey, for what process and under what conditions (pressure, temperature, flow), even if you don\'t know the part\'s name.'
+  };
+  function setMode(m) { var r = document.getElementById('modo-' + m); if (r) r.checked = true; hintDet.textContent = hints[m]; }
+  $$('input[name="modo"]').forEach(function (r) { r.addEventListener('change', function () { setMode(r.value); }); });
+  function setContext(name) {
+    if (name && ![].some.call(interes.options, function (o) { return o.value === name || o.text === name; })) { var o = document.createElement('option'); o.text = name; interes.appendChild(o); }
+    interes.value = name || ''; ctx.hidden = !name; ctxName.textContent = name || '';
+  }
+  interes.addEventListener('change', function () { setContext(interes.value); });
+  $('#context-change').addEventListener('click', function () { interes.focus(); });
+  $('#context-clear').addEventListener('click', function () { setContext(''); interes.focus(); });
+  (function () { var q = new URLSearchParams(location.search), it = q.get('interes'), md = q.get('modo'); if (md) setMode(md); if (it) setContext(it); })();
+
+  function showStep(n, focus) {
+    step = n;
+    stepsEl.forEach(function (s, i) { s.hidden = i !== n; });
+    bar.forEach(function (b, i) { b.classList.toggle('on', i === n); b.classList.toggle('done', i < n); if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    $('#step-status').textContent = 'Step ' + (n + 1) + ' of 3: ' + bar[n].textContent.replace(/^\d\.\s*/, '');
+    if (n === 2) review();
+    if (motion && stepsEl[n].animate) stepsEl[n].animate([{ opacity: 0, transform: 'translateX(14px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    if (focus) { var f = $('input:not([type=hidden]):not(.sr-only), select, textarea, button', stepsEl[n]); f && f.focus(); }
+  }
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-consult]'), q = e.target.closest('[data-quote]'), m = e.target.closest('[data-mode]');
+    if (c) { e.preventDefault(); setContext(c.dataset.consult); showStep(0); goTo('cotizar', $('#f-detalle')); }
+    else if (q || m) { e.preventDefault(); closeDrawer(false); closeMega(false); if (m) setMode(m.dataset.mode); showStep(0); goTo('cotizar', $('#f-detalle')); }
+  });
+
+  /* Adjunto con vista previa de Excel o CSV */
+  var file = $('#f-adjunto'), drop = $('#file-drop'), MAX = 10 * 1024 * 1024, dropped = null, bomRows = 0;
+  var okExt = /\.(pdf|xlsx?|csv|docx?|png|jpe?g)$/i;
+  function curFile() { return file.files[0] || dropped; }
+  function showFile(f) {
+    var err = $('#e-adjunto'); err.textContent = ''; $('#bom').innerHTML = ''; bomRows = 0;
+    if (!f) { $('#file-empty').hidden = false; $('#file-full').hidden = true; return; }
+    if (!okExt.test(f.name)) { err.textContent = 'That format can\'t be attached. Use PDF, Excel, Word, CSV or an image.'; file.value = ''; dropped = null; return showFile(null); }
+    if (f.size > MAX) { err.textContent = 'The file is larger than 10 MB. Make it smaller or share the details in the text field.'; file.value = ''; dropped = null; return showFile(null); }
+    var kb = f.size / 1024;
+    $('#file-name').textContent = f.name + ' · ' + (kb > 1024 ? (kb / 1024).toFixed(1) + ' MB' : Math.max(1, Math.round(kb)) + ' KB');
+    $('#file-empty').hidden = true; $('#file-full').hidden = false;
+    preview(f);
+    var d = $('#f-detalle'); if (d.getAttribute('aria-invalid') === 'true') check('f-detalle');
+  }
+  async function readXLSX(buf) {
+    var dv = new DataView(buf), u8 = new Uint8Array(buf), e = -1, i;
+    for (i = u8.length - 22; i >= Math.max(0, u8.length - 66000); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+    if (e < 0) throw new Error('zip');
+    var n = dv.getUint16(e + 10, true), p = dv.getUint32(e + 16, true), files = {};
+    for (var k = 0; k < n; k++) { var m = dv.getUint16(p + 10, true), cs = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+      files[new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nl))] = { m: m, cs: cs, off: off }; p += 46 + nl + xl + cl; }
+    async function get(name) { var f = files[name]; if (!f) return null; var ln = dv.getUint16(f.off + 26, true), lx = dv.getUint16(f.off + 28, true), data = u8.subarray(f.off + 30 + ln + lx, f.off + 30 + ln + lx + f.cs);
+      if (f.m === 0) return new TextDecoder().decode(data);
+      return await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text(); }
+    var P = new DOMParser(), ss = [], sst = await get('xl/sharedStrings.xml');
+    if (sst) P.parseFromString(sst, 'application/xml').querySelectorAll('si').forEach(function (si) { ss.push([].map.call(si.querySelectorAll('t'), function (t) { return t.textContent; }).join('')); });
+    var sheet = Object.keys(files).filter(function (f) { return /^xl\/worksheets\/sheet\d+\.xml$/.test(f); }).sort()[0];
+    var doc = P.parseFromString(await get(sheet), 'application/xml'), rows = [];
+    doc.querySelectorAll('row').forEach(function (r) { var row = [];
+      r.querySelectorAll('c').forEach(function (c) { var ref = c.getAttribute('r') || '', col = ref.replace(/\d+/g, '').split('').reduce(function (a, ch) { return a * 26 + ch.charCodeAt(0) - 64; }, 0) - 1, t = c.getAttribute('t'), v = c.querySelector('v');
+        var val = t === 's' ? ss[+(v && v.textContent)] : t === 'inlineStr' ? (c.querySelector('t') || {}).textContent : v ? v.textContent : ''; row[col >= 0 ? col : row.length] = val == null ? '' : val; });
+      if (row.some(function (x) { return String(x || '').trim(); })) rows.push(Array.from(row, function (x) { return x == null ? '' : x; })); });
+    return rows;
+  }
+  function readCSV(t) { var lines = t.split(/\r?\n/).filter(function (l) { return l.trim(); }); var sep = (lines[0].match(/;/g) || []).length > (lines[0].match(/,/g) || []).length ? ';' : ',';
+    return lines.map(function (l) { var out = [], cur = '', q = false; for (var ch of l) { if (ch === '"') { q = !q; continue; } if (ch === sep && !q) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out; }); }
+  async function preview(x) {
+    var ext = x.name.toLowerCase().split('.').pop(); if (['xlsx', 'csv'].indexOf(ext) < 0 || !window.DecompressionStream && ext === 'xlsx') return;
+    try {
+      var rows = ext === 'csv' ? readCSV(await x.text()) : await readXLSX(await x.arrayBuffer()); if (!rows.length) return;
+      var head = rows[0], body = rows.slice(1), nc = Math.min(6, Math.max.apply(null, rows.slice(0, 8).map(function (r) { return r.length; }))); bomRows = body.length;
+      var cols = function (r, tag) { var o = ''; for (var i = 0; i < nc; i++) o += '<' + tag + '>' + esc(r[i] == null ? '' : r[i]) + '</' + tag + '>'; return o; };
+      $('#bom').innerHTML = '<div class="bom"><p><b>We read ' + body.length + ' ' + (body.length === 1 ? 'item' : 'items') + '</b> from «' + esc(x.name) + '». This is how the team receives it:</p><div class="tw"><table><thead><tr>' + cols(head, 'th') + '</tr></thead><tbody>' +
+        body.slice(0, 5).map(function (r) { return '<tr>' + cols(r, 'td') + '</tr>'; }).join('') + '</tbody></table></div>' + (body.length > 5 ? '<p>… and ' + (body.length - 5) + ' more items.</p>' : '') + '</div>';
+    } catch (err) { $('#bom').innerHTML = '<p class="hint">We couldn\'t preview «' + esc(x.name) + '», but it will be attached anyway.</p>'; }
+  }
+  file.addEventListener('change', function () { dropped = null; showFile(file.files[0]); });
+  $('#file-remove').addEventListener('click', function () { file.value = ''; dropped = null; showFile(null); $('label[for="f-adjunto"]').focus(); });
+  ['dragenter', 'dragover'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add('drag'); }); });
+  ['dragleave', 'drop'].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove('drag'); }); });
+  drop.addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files[0]; if (!f) return; try { var dt = new DataTransfer(); dt.items.add(f); file.files = dt.files; dropped = null; } catch (err) { dropped = f; } showFile(f); });
+  $('label[for="f-adjunto"]').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); } });
+  $('label[for="f-adjunto"]').tabIndex = 0;
+
+  var rules = {
+    'f-detalle': function (v) { return (v.trim().length < 10 && !curFile()) ? 'Tell us what you need in a few words (at least 10 characters) or attach your list.' : ''; },
+    'f-nombre': function (v) { return v.trim().length < 2 ? 'Enter your full name.' : ''; },
+    'f-empresa': function (v) { return v.trim().length < 2 ? 'Enter your company name.' : ''; },
+    'f-correo': function (v) { return !v.trim() ? 'Enter your email so we can reply.' : (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? 'Check the email: the @ or the domain is missing (for example, name@company.com).' : ''); },
+    'f-tel': function (v) { return v.trim() && !/^[+()\d\s-]{6,20}$/.test(v.trim()) ? 'Use only numbers, spaces, hyphens or the + sign.' : ''; },
+    'f-consent': function (v, el) { return !el.checked ? 'We need your consent to send the request.' : ''; }
+  };
+  var byStep = [['f-detalle'], ['f-nombre', 'f-empresa', 'f-correo', 'f-tel'], ['f-consent']];
+  function check(id) {
+    var el = document.getElementById(id), msg = rules[id](el.value, el), err = document.getElementById('e-' + id.replace('f-', ''));
+    err.textContent = msg; el.setAttribute('aria-invalid', msg ? 'true' : 'false'); return !msg;
+  }
+  Object.keys(rules).forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener('blur', function () { if (el.value || el.getAttribute('aria-invalid')) check(id); });
+    el.addEventListener('input', function () { if (el.getAttribute('aria-invalid') === 'true') check(id); });
+    el.addEventListener('change', function () { if (el.type === 'checkbox') check(id); });
+  });
+  function validStep(n) { var bad = null; byStep[n].forEach(function (id) { if (!check(id) && !bad) bad = document.getElementById(id); }); if (bad) bad.focus(); return !bad; }
+  form.addEventListener('click', function (e) {
+    if (e.target.closest('[data-next]')) { if (validStep(step)) { showStep(step + 1, true); goTo('cotizar'); } }
+    if (e.target.closest('[data-prev]')) { showStep(step - 1, true); }
+  });
+  function summary() {
+    var f = curFile(), det = $('#f-detalle').value.trim();
+    return [['Starting point', $('#modo-aplicacion').checked ? 'Application to solve' : 'List or specification'], ['Interest', interes.value || 'Not defined'],
+      ['Details', det ? (det.length > 160 ? det.slice(0, 160) + '…' : det) : '—'], ['Attachment', f ? f.name + (bomRows ? ' · ' + bomRows + ' items read' : '') : 'No attachment'],
+      ['Name', $('#f-nombre').value.trim()], ['Company', $('#f-empresa').value.trim()], ['Email', $('#f-correo').value.trim()], ['Phone', $('#f-tel').value.trim() || '—']];
+  }
+  function fillDl(dl, rows) { dl.innerHTML = ''; rows.forEach(function (r) { var dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = r[0]; dd.textContent = r[1]; dl.appendChild(dt); dl.appendChild(dd); }); }
+  function review() { fillDl($('#review'), summary()); }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (step !== 2) { if (validStep(step)) showStep(step + 1, true); return; }
+    if (!validStep(2)) return;
+    fillDl($('#done-summary'), summary());
+    $('#form-body').hidden = true; $('#done').hidden = false; $('#done').focus();
+  });
+  $('#again').addEventListener('click', function () {
+    form.reset(); setContext(''); setMode('listado'); dropped = null; showFile(null);
+    Object.keys(rules).forEach(function (id) { document.getElementById(id).removeAttribute('aria-invalid'); document.getElementById('e-' + id.replace('f-', '')).textContent = ''; });
+    $('#done').hidden = true; $('#form-body').hidden = false; showStep(0, true);
+  });
+
+  /* Video del héroe */
+  var hv = $('#hero-video'), tg = $('#video-toggle'), userPaused = false;
+  var PLAY = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z" fill="currentColor"/></svg><span>Play video</span>';
+  var PAUSE = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1h2v8H2zM6 1h2v8H6z" fill="currentColor"/></svg><span>Pause video</span>';
+  function canVideo() { return motion && !(navigator.connection && navigator.connection.saveData); }
+  function startVideo() {
+    if (!canVideo() || hv.dataset.on) return; hv.dataset.on = '1';
+    var src = document.createElement('source'); src.src = mqMobile.matches ? '../img/hero-video-m.mp4' : '../img/hero-video-720.mp4'; src.type = '../video/mp4';
+    hv.appendChild(src); hv.load(); tg.hidden = false;
+    var pr = hv.play(); if (pr && pr.catch) pr.catch(function () { userPaused = true; tg.innerHTML = PLAY; tg.setAttribute('aria-pressed', 'true'); });
+  }
+  tg.addEventListener('click', function () {
+    if (hv.paused) { userPaused = false; hv.play(); tg.innerHTML = PAUSE; tg.setAttribute('aria-pressed', 'false'); }
+    else { userPaused = true; hv.pause(); tg.innerHTML = PLAY; tg.setAttribute('aria-pressed', 'true'); }
+  });
+  if (document.readyState === 'complete') setTimeout(startVideo, 400); else addEventListener('load', function () { setTimeout(startVideo, 400); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { if (!hv.dataset.on) return; if (es[0].isIntersecting) { if (!userPaused) { var pr = hv.play(); if (pr && pr.catch) pr.catch(function () {}); } } else hv.pause(); }).observe(hv);
+
+  /* Barra de cotización en celular */
+  var mbar = $('#mobile-cta'), heroEl = $('.hero'), quoteEl = $('#cotizar');
+  if ('IntersectionObserver' in window) {
+    var heroVis = true, quoteVis = false;
+    var upd = function () { var show = !heroVis && !quoteVis; mbar.classList.toggle('show', show); mbar.setAttribute('aria-hidden', String(!show)); $('a', mbar).tabIndex = show ? 0 : -1; };
+    new IntersectionObserver(function (es) { heroVis = es[0].isIntersecting; upd(); }).observe(heroEl);
+    new IntersectionObserver(function (es) { quoteVis = es[0].isIntersecting; upd(); }).observe(quoteEl);
+  }
+
+  /* Logo: en la portada vuelve arriba (sin recargar) */
+  var brand = document.querySelector('.site-header .brand');
+  if (brand) brand.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (typeof closeDrawer === 'function') closeDrawer(false);
+    window.scrollTo({ top: 0, behavior: motion ? 'smooth' : 'auto' });
+    if (location.hash || location.search) history.replaceState(null, '', location.pathname);
+  });
+})();
+
+</script>
+<script src="../js/search.en.js" defer></script>
+
+</body>
+</html>

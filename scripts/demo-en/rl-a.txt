@@ -1,0 +1,458 @@
+0|Group RL · Website prototype
+1|Interactive prototype of the website of a Miami industrial supplier with three product lines: fire protection, electrical and fluid control. Animated map of supply routes, order journey, fire protection package builder, quick search and a step-by-step form to send a bill of materials.
+3|Skip to content
+4|Group RL, home
+6|Main
+7|Search
+9|Send bill of materials
+10|Open menu
+11|Search the site
+12|Search brands, products or certifications
+13|Search for a brand, a product or a certification…
+14|Results
+15|↑ ↓ to move
+16|Enter to open
+17|Esc to close
+18|Industrial materials supply for the US, the Caribbean and Latin America.
+19|13250 NW 25th St, Suite 102 · Miami, FL 33182 · USA
+24|Build your package
+25|Brands
+26|About us
+27|© 2026 Raising Logistics LLC. Brands, trade names and product images belong to their owners. Lifestyle photos: Pexels.
+28|ALIVE prototype · preview
+29|Fire detection, alarm, control and suppression, with the piping and couplings to install it all.
+30|Raceways, connections and electrical equipment for industry and hazardous locations, from cable tray to luminaire.
+31|Fluid conveyance and control for plant turnarounds, expansions and maintenance: valves, piping, flanges, automation and steam.
+32|USA · Viking Group
+33|Sprinklers and valves
+34|Sprinklers and deluge, preaction and dry pipe valves
+35|Sprinklers for every hazard and system valves ready to build the riser.
+38|Upright and pendent
+39|Sidewall and concealed
+40|Quick response and extended coverage
+41|ESFR for warehouses
+42|Residential and institutional
+43|Stainless steel
+44|Valves and systems
+45|VXD deluge and preaction (1½"–10")
+46|Model F deluge (2½"–8")
+47|VXR dry pipe
+48|Wet alarm and flow control
+49|Single and double interlock preaction
+50|Trims and accelerators
+51|VXD deluge and preaction valve
+52|Pendent sprinkler
+53|ESFR sprinkler
+54|Upright sprinkler
+55|VXR dry pipe valve
+56|UL / FM listings by model
+58|India · HD Fire Protect
+59|Fire-fighting foam
+60|Foam, bladder tanks, monitors and valves
+61|Complete foam systems for tanks, refineries and petrochemicals: from concentrate to monitor.
+62|AFFF at 1%, 3% and 6%
+64|Fluorine-free AR-SFFF
+65|Bladder tanks
+66|Proportioners and mobile units
+67|Discharge and valves
+68|Water-foam monitors (500–2,000 GPM)
+69|Foam-water sprinklers
+70|Water spray nozzles
+71|Alarm, deluge and preaction
+72|Proportioning bladder tank
+73|UL / FM listings by model · FM low-expansion foam
+74|USA · FireLock line
+75|Couplings and valves
+76|FireLock grooved couplings, fittings and valves
+77|Grooved joining to install the fire protection network faster and without welding.
+78|Couplings and fittings
+79|Rigid and flexible (Style 005, 009N, 107, 109)
+80|Reducing (Style 750)
+81|Installation-Ready elbows and tees
+82|Reducers and caps
+83|FireLock valves
+84|Supervised butterfly (765 / 766)
+85|OS&Y gate (771) and NRS (772)
+86|Check (717)
+87|NXT 768N dry pipe
+88|Indicator posts, test & drain
+89|FireLock valves, couplings and fittings
+91|China · Weifang East Steel Pipe
+92|Steel pipe
+93|Fire protection steel pipe and electrical conduit
+94|Steel pipe for sprinkler networks and electrical conduit, from the same manufacturer.
+95|Fire protection
+96|ERW and seamless steel
+97|ASTM A795, SCH 40
+98|Painted red
+99|Ends to project specification
+100|Electrical conduit
+101|Rigid galvanized RGS
+102|Metallic EMT
+103|Up to 4"
+104|Water, gas and drainage
+105|Red sprinkler pipe
+106|UL / FM certificates by product, on request
+107|USA · Potter Electric Signal
+108|Detection and alarm
+109|Fire alarm panels, flow detectors and supervisory devices
+110|Alarm and sprinkler supervision panels: every system event, reported to the panel.
+111|Addressable PFC-6800
+112|Addressable AFC-1000
+113|Conventional PFC-4064
+114|Wireless SignaLink for flow and tamper
+115|Supervision and notification
+116|VSR flow detectors
+117|PCVS valve supervisors
+118|Pressure switches
+119|Bells, sirens and strobes
+120|AFC-1000 addressable panel
+121|Equipment for NFPA 72 systems
+122|Germany · Fire Safety
+123|Detection and control
+124|Fire panels, detectors and peripherals
+125|Intelligent panels and detectors, from one building to a network of plants.
+126|Desigo Fire Safety and Cerberus PRO
+127|Compact FC2025 / FC2050
+128|Modular, networked
+129|Remote monitoring
+130|Detection and peripherals
+131|Smoke, heat and multi-criteria
+132|ASA technology
+133|Manual call points
+134|Input and output modules
+135|FC2025 compact panel
+136|UL / ULC and EN portfolio by market
+137|USA · Hazard Control Technologies
+138|Special agents
+139|Encapsulating agent and suppression systems
+140|Fluorine-free agent that encapsulates the fuel: for difficult fires and lithium batteries.
+141|F-500 EA agent
+142|Fluorine-free and biodegradable
+143|Classes A, B and D
+144|Lithium batteries
+145|5 gal pail · 55 gal drum · 175 gal tote
+146|Systems and applications
+147|Fixed proportioning at 1% and 3%
+148|Inductors for existing networks
+149|Portable and mobile units
+150|Petrochemicals, energy, BESS, recycling
+151|F-500 EA family
+152|Agent per NFPA 18A
+153|Peru · Metal fabrication
+154|Raceways and supports
+155|Cable trays, strut and fastening · UL / FM certified
+156|Cable trays and supports made in Lima, from design and structural calculation to installation.
+157|Metal cable trays
+158|Cable tray fittings
+159|Custom fabrication
+160|Strut channels
+161|Fastening accessories
+162|Metal poles
+163|Electrical panels
+164|Metal fabrication workshop
+165|UL / FM certified products
+166|UL certified PVC conduit
+167|PVC raceways
+168|SCH 40 and SCH 80 PVC conduit
+169|PVC conduit and fittings for embedded, underground and industrial raceways.
+170|SCH 40: embedded, underground, indoor
+171|SCH 80: higher impact resistance
+172|From ½" to 6", 10 ft with bell end
+173|90° elbows
+174|Male and female adapters
+175|End bell connectors
+176|90° SCH 40 conduit elbow
+178|PVC-coated conduit
+179|Corrosive environments
+180|PVC-coated conduit and fittings
+181|Double-protected steel conduit for chemical plants, coastal sites and mining.
+183|Coated RGS: 40 mil PVC + 2 mil urethane
+184|From ½" to 6", 10 ft
+185|U-bolt and strut clamps
+186|Ex unions
+187|Form 7 conduit bodies
+188|Hub and liquidtight connectors
+189|Grounding bushings
+190|PVC-coated RGS conduit
+191|UL / ETL by item
+192|Conduit bodies
+193|Galvanized iron and aluminum conduit bodies
+194|Galvanized malleable iron and aluminum conduit bodies, with local stock.
+196|Types C, LB, LL, LR, T, X
+197|Form 5 and Form 7
+198|From ½" to 4"
+199|Materials and accessories
+200|Hot-dip galvanized malleable iron
+201|Cast aluminum
+202|Covers and neoprene gaskets
+203|Type T conduit body
+205|Colombia · Ex equipment
+206|Hazardous locations
+207|Boxes and fittings for hazardous locations
+208|Boxes, fittings and equipment for areas with gas, vapors or combustible dust.
+209|Class I
+211|Boxes, control and power
+212|GUA and GUB pull boxes
+213|Explosion-proof NEMA 7
+214|Weatherproof NEMA 4
+215|NEMA 7 push-button stations, disconnects and panels
+216|Ex and grounding fittings
+217|Sealing fittings
+218|Unions and flexible couplings
+219|Elbows, reducers, plugs
+220|Exothermic welding, ground rods and lightning protection
+221|NEMA 7 explosion-proof box
+222|Class I · NEMA 7 · NEMA 4
+223|USA · Crouse-Hinds
+224|Explosion-proof luminaires and receptacles
+225|Explosion-proof lighting and portable power for the process industry.
+229|Receptacles and plugs
+231|Interlocked Ark-Gard ENR
+233|Ark-Gard ENR interlocked receptacle
+234|Class I Div. 1 and 2 · Zone 1 and 2
+236|United Kingdom · Cable glands
+237|Cable glands for armored and unarmored cable
+238|Safe cable entries for hazardous areas, onshore, offshore and mining.
+239|Armored and unarmored cable
+242|T3CDS deluge-proof
+243|A2F for unarmored cable
+244|Accessories and materials
+245|Adapters and reducers
+246|Plugs and unions
+247|Breathers and drains
+248|Brass, nickel-plated, 316L stainless
+249|Armored cable gland
+252|South Korea · Since 1997
+253|Industrial valves
+254|Butterfly, ball and check valves
+255|Butterfly, ball and check valves, from standard to severe service.
+258|Monarch 250 concentric
+259|Monarch 1414 double offset
+260|Monarch 1732 triple offset
+261|Ball and check
+262|Sfera F360 floating
+263|Sfera T360 trunnion (API 6D)
+264|X360 / R360 metal seated
+265|Gemini 180 dual plate check
+266|S&W butterfly valve
+267|Monarch 250 · concentric butterfly
+268|Sfera T360 · trunnion ball
+270|Detectors, call points and flow and valve supervision.
+272|Fire alarm panel and notification devices.
+274|Sprinklers and deluge, preaction and dry pipe valves.
+276|Concentrate, bladder tank, monitors and F-500 agent.
+278|Pipe, grooved couplings and network valves.
+280|Piping and fittings
+281|Carbon steel and alloys
+282|HDPE, PVC and CPVC
+283|Tees, elbows, reducers, nipples
+284|Bars, sheets and plates
+285|Flanges and gaskets
+286|WN, SO, blind, threaded, SW
+287|RTJ and orifice
+288|Spiral wound and RTJ gaskets
+289|Expansion joints
+290|Automation and instrumentation
+291|Actuators and positioners
+292|Solenoids and limit switch boxes
+293|Transmitters and pressure gauges
+294|Flow meters and HART
+295|Steam systems
+296|Steam traps
+297|Air vents
+298|Heat exchangers
+299|Condensate pumps
+300|Your bill of materials.
+301|Direct from the manufacturer or through our network.
+302|Control and traceability.
+303|Consolidation in Miami.
+304|Tracking to the job site.
+305|USA
+306|South Korea
+307|United Kingdom
+308|Detectors, call points and supervision
+309|Fire alarm panel and notification
+310|Sprinklers and system valves
+311|Concentrate, bladder and monitors
+312|Pipe, couplings and network valves
+314|Group RL supply map
+315|Routes from the brands' countries of origin (
+316|) to the consolidation center in Miami, and from Miami to the Caribbean, Mexico, Central America and South America.
+318|Tap a country to see which brands come from there.
+319|→ Miami → your job site.
+320|See the line
+321|Send us your bill of materials
+322|and we'll come back with a
+323|better proposal.
+324|Or write to us at
+327|Brands we sell
+328|How we work
+329|From the factory to your job site, with a single point of contact
+331|Photo: Kelly · Pexels
+335|Fire protection system stages
+336|Your package
+337|Quote this package
+338|Choose at least one stage.
+339|of 5 stages ·
+340|brands · a single purchase order
+341|Fire protection package:\n
+342|\n\nQuantities and specification:
+344|Materials supply for the US,
+345|the Caribbean and LATAM
+346|Everything you need, in one place. We negotiate with local and international manufacturers, optimize lead times and delivery terms, and improve current quotes for your plant turnarounds, expansions and maintenance.
+347|See product lines
+348|From the manufacturer
+349|To your job site
+350|Brands' countries of origin
+351|years
+352|of global supply solutions
+354|standardized quality processes
+355|lines
+356|Fire Safety, Electric and Fluid Control
+357|brands
+358|and others on project request
+359|countries
+360|of origin of our brands
+361|We distribute recognized brands for each product line
+362|Choose your project's line and find the brands, products and certifications your specification calls for.
+363|Build your fire protection package
+364|Choose the stages your project needs. We quote the complete system, with UL and FM listed brands, in a single purchase order.
+365|Photo: Tom Fisk · Pexels
+366|Plant turnarounds · Expansions · Maintenance
+367|We compare manufacturers against the same specification
+368|We improve current quotes to generate savings, without changing what your engineering asks for: same standard, same certification, better lead time.
+369|Get to know Group RL
+370|Aerial view of a refinery with towers, tanks and pipe racks
+371|Home
+372|/ Brands
+373|Grouped by line. We also sell Emerson, Fisher, Swagelok, Circor, Westlock and other brands on project request.
+374|/ Build your package
+375|The whole fire protection package in a single purchase order
+376|From detector to coupling: choose the stages your project needs and we quote the set with listed brands.
+377|/ Full supply
+378|Everything else for your plant turnaround
+379|Through our manufacturer network: piping, flanges, automation and steam in the same proposal.
+380|Brands we sell: Emerson · Fisher · Swagelok · Circor · Westlock
+381|/ About us
+382|About us · Raising Logistics LLC
+383|Specialists in industrial product procurement
+384|We negotiate with local and international manufacturers, optimize lead times and delivery terms, and improve current quotes to generate savings in plant turnarounds, expansions and maintenance.
+385|See the brands
+386|Photo: Léster Lau · Pexels
+387|A single point of contact between manufacturers and your job site
+388|We buy, consolidate and ship, so your team doesn't have to coordinate with each manufacturer separately.
+389|Map with the Miami office, the
+390|brands' countries of origin and the delivery regions in Latin America
+391|Countries of origin
+392|Delivery regions
+393|Where we are
+394|Office and warehouse in Miami
+395|From Miami we buy from manufacturers in
+396|countries and deliver to the Caribbean, Mexico, Central America and South America, with tracking to the job site.
+397|Quality
+398|Processes standardized under ISO 9001
+399|Our purchasing, inspection and shipping processes follow ISO 9001. The certification covers the company's processes, not each product: product certifications (UL, FM, ATEX and others) are those of each manufacturer.
+400|Certificate and scope
+401|The current certificate is published as a PDF.
+402|Pending: certificate and standard version
+403|Three product lines
+404|Each line brings together the brands and products for one type of installation.
+405|History, team and references
+406|These blocks are loaded from the admin panel with the information Group RL shares. This is how they look in the meantime.
+407|Procurement management
+408|We negotiate with local and international manufacturers and improve current quotes to generate savings.
+409|Consolidation in Miami
+410|We gather orders from different manufacturers in our warehouse and ship them together.
+411|Project supply
+412|Plant turnarounds, expansions and maintenance: your whole list in a single proposal.
+413|How Group RL started and its more than 10 years of track record.
+414|Pending: text from Group RL
+415|People, roles and photos of the purchasing and logistics team.
+416|Pending: authorized photos and roles
+417|Projects and clients
+418|Projects and companies supplied. Published only with written authorization.
+419|Pending: authorized cases
+420|Choose the stages: the whole system in a single purchase order.
+421|Full supply
+422|Everything else for your plant turnaround, through our manufacturer network.
+423|Also: Emerson · Fisher · Swagelok · Circor · Westlock and other brands on project request.
+424|/ Lines /
+425|Get a quote
+426|Main brands
+427|Reference range: models and certifications are confirmed in the quote.
+428|Products by
+429|Other brands in
+430|· Reference range: confirmed in the quote.
+431|More brands in
+432|Combine them in the same purchase order.
+433|/ Send bill of materials
+434|Send us your list and we'll come back with a better proposal
+435|Four steps. A complete list avoids back-and-forth and lets us compare manufacturers against the same specification.
+436|Prefer email?
+437|What do you need?
+438|Request about
+439|Remove
+440|Bill of materials
+441|Paste your list or describe it: item, description, size and quantity.
+442|Or upload your list in Excel, CSV or PDF
+443|(up to 20 MB)
+444|Choose files
+445|You can also drag them here. If it is Excel or CSV, we instantly show you what we read.
+446|Order conditions
+447|Line
+448|(optional)
+449|Several or not sure
+450|Delivery country
+451|Brand
+452|The brand is mandatory
+453|I accept equivalent alternatives
+454|Standards and certifications
+455|Service conditions
+456|Fluid, pressure, temperature or area classification
+457|Preferred Incoterm
+458|No preference
+459|Required date
+460|Who should we reply to?
+461|Full name
+462|Company
+463|Email
+464|Phone
+465|I agree that Raising Logistics LLC may use this data to answer my request, according to its privacy policy.
+466|Review and send
+467|← Back
+468|Prototype: no data is sent.
+469|Continue
+470|Item, description, size and quantity. If you have an Excel file, upload it.
+471|Brand or equivalent
+472|Say whether the brand is mandatory or you accept alternatives.
+473|Standard and certification
+474|UL, FM, ATEX/IECEx, NEMA, API, ASTM, depending on the project.
+475|Destination and lead time
+476|Delivery location, required date and Incoterm.
+478|We read
+479|from «
+480|». This is how we will receive it:
+481|more items.
+482|We couldn't preview «
+483|», but it will be attached anyway.
+484|» is larger than 20 MB.
+485|Paste your list or upload the file.
+486|Enter the delivery country.
+487|Enter your name.
+488|Enter your company.
+489|Check the email (e.g. name@company.com).
+490|We need your consent to reply.
+491|lines written
+492|items read
+494|Demo request validated. No data was sent.
+495|On the real website, the list reaches the sales team with its attachments, the customer gets an email confirmation and the opportunity is logged for follow-up.
+496|Send another list
+497|Home page
+498|Piping, flanges, automation and steam
+499|All brands
+500|15 brands in 3 lines
+501|Who we are, Miami office and how we work
+502|Quote in 4 steps
+503|No results. Send us your list and we'll find it for you.
+504|Fire protection package

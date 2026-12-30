@@ -716,3 +716,8 @@ html.js .rv.d1 { transition-delay: .06s; } html.js .rv.d2 { transition-delay: .1
   .lfam li { grid-template-columns: 1fr; gap: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .need, .fcard, .faq summary::after { transition: none; } }
+
+/* Botón de idioma (demo bilingüe) */
+.site-header .lang-sw,.drawer .lang-sw,#hdr .lang-sw,.lang-sw{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:0 .6rem;border:1px solid currentColor;border-radius:6px;font-weight:600;font-size:.85rem;letter-spacing:.04em;text-decoration:none;color:inherit}
+.site-header .lang-sw:hover,.lang-sw:hover{background:rgba(127,127,127,.12)}
+.lang-sw:focus-visible{outline:2px solid currentColor;outline-offset:2px}

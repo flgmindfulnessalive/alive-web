@@ -1,0 +1,499 @@
+2|Pipes and tubes, flanges, fittings, gaskets, tubing and strainers to build and maintain process and utility networks.
+4|Skip to content
+5|ATP Solutions, home
+7|Main
+8|Products
+9|Lines
+10|Industries
+11|Services
+12|About us
+13|Search products
+14|Search
+16|Request a quote
+17|Get a quote
+18|Open menu
+19|ATP catalog families for industrial fluid conveyance and control.
+20|See all families
+22|Ball, butterfly, gate, globe, check, safety and relief, lined and more, for general and critical service.
+24|Pneumatic, electric and hydraulic actuators, positioners and accessories to operate valves remotely or within a control loop.
+26|Flow, pressure, level, temperature and analytics: the instruments to measure, record and control what happens in the line.
+28|Steam traps, separators, vents and condensate pumps so the steam system runs with fewer losses.
+30|Shell-and-tube and plate heat exchangers and air coolers to heat or cool the process.
+32|Centrifugal, double-diaphragm, peristaltic and metering pumps, chosen by fluid and flow rate.
+34|Tubing, unions, valves, pumps and CIP cleaning for food and pharmaceutical processes.
+36|Detection, alarm, UL/FM valves, sprinklers, hydrants and pumping for the plant's fire protection network.
+38|PLCs, power supplies and barriers, panels and cables for the plant's electrical control.
+39|Menu
+40|Close menu
+41|Main (mobile)
+42|Breadcrumbs
+43|Home
+49|Illustrative image
+50|Subfamilies
+51|Choose the subfamily
+52|Grouped by ATP line. Each subfamily brings together the series and brands ATP sells; product sheets are completed as the catalog is loaded.
+55|Seamless and welded pipes and tubes (carbon, alloy, stainless, OCTG)
+56|Sheet in progress
+58|Heat exchanger and boiler tubes (U-bends, finned)
+60|Flanges
+62|Butt-weld fittings
+64|Threaded fittings, couplings, nipples, bushings
+66|Flange gaskets (spiral wound, RTJ), studs and bolting
+68|Expansion joints
+70|Y and basket strainers and sight glasses
+72|Bars, sheets, plates and headers
+75|Tubing and double-ferrule fittings
+76|Other families
+77|Keep exploring
+78|The full catalog, by family.
+79|Do you have a list or a specification?
+80|Share your requirement and the technical team will review it with you.
+82|I have an application to solve
+83|Import and distribution of solutions for industrial fluid conveyance and control.
+86|Buenos Aires · Campana · Miami · Lima
+95|Smoke, heat, flame and gas detectors
+97|Detection and alarm control panels
+99|Call points, sirens and strobes
+101|UL/FM valves
+103|Sprinklers and grooved fittings
+105|Hydrants, cabinets and hoses
+107|Clean agents, foam and special extinguishing
+109|Fire pump packages
+112|Ball, butterfly, gate, globe, check, safety and relief, lined and more, for general and critical service. Selected by fluid, pressure, temperature and standard.
+118|Floating and trunnion ball valves
+120|Concentric, double and triple offset butterfly
+121|See subfamily
+123|Gate
+125|Globe and needle
+127|Plug
+129|Check (swing, disc, dual plate, piston)
+131|Safety and relief (PSV/PRV)
+133|Self-operated regulators and automatic recirculation
+135|Diaphragm and pinch
+137|Knife gate
+139|PFA/PTFE lined
+141|Sampling
+143|Automated valves (assembled package)
+146|Modulating control valves
+148|Solenoid and on-off valves
+150|S&amp;W Monarch 1732 · triple offset butterfly valve | ATP Solutions
+151|S&amp;W Monarch 1732: triple offset butterfly valve for severe service. Sheet, applications and quotes with ATP Solutions.
+154|Triple offset butterfly valves
+155|Triple offset butterfly valve by S&W Valves for severe service.
+156|Butterfly
+158|Series · S&amp;W Valves
+159|Triple offset butterfly valve, with friction-free closing and metal seat, for severe service.
+160|Triple offset
+162|Quote this series
+163|See sheet
+164|Flanged S&amp;W butterfly valve with actuator.
+165|Illustrative image of the S&amp;W butterfly range · to be replaced with a photo of the series
+166|Sheet
+167|Series data
+168|Grey fields are completed from the admin panel with the manufacturer's data sheet. This is how every series in the catalog looks.
+169|Typical applications
+170|Steam and condensate
+171|Hydrocarbons and petrochemicals
+172|High temperature
+173|Block and isolation in severe service
+174|S&amp;W Monarch 1732 specifications
+175|Type
+176|Triple offset butterfly
+177|Manufacturer
+178|S&amp;W Valves · South Korea
+179|Design standard
+180|API 609 (manufacturer's butterfly range)
+181|ATP line
+183|Sizes
+184|Pending: manufacturer's data sheet
+185|Pressure classes
+186|Body and disc materials
+187|Seat and seals
+188|Connections
+189|Operation
+190|Downloads
+191|Data sheet (PDF)
+192|Installation and maintenance manual
+193|Certificates
+194|Related series
+195|Other S&amp;W butterfly valves
+196|For less demanding services, a concentric or double offset valve can be an alternative.
+197|S&amp;W Valves · Concentric
+200|S&amp;W Valves · Double offset
+202|S&amp;W Valves · Triple offset
+204|See series
+205|Do you need this series for your project?
+206|Request a quote for S&amp;W Monarch 1732
+208|Concentric, double and triple offset butterfly valves: differences, selection criteria and available series. Request a quote from ATP Solutions.
+209|What is the difference between a double and a triple offset butterfly valve?
+210|In a double offset valve the disc moves away from the seat when opening, which reduces friction. A triple offset valve adds a conical geometry that removes friction along the whole stroke and allows a metal seat, which is why it is used in severe and high-temperature service.
+211|When is a butterfly valve better than a ball valve?
+212|In medium and large sizes a butterfly valve is usually lighter and more compact. The final choice depends on the fluid, pressure, temperature, required shutoff and the project standard; ATP's technical team helps you define it.
+213|What information does ATP need to quote a butterfly valve?
+214|Size, pressure class, fluid, temperature, connection type (wafer, lug or flanged), required materials, type of operation and design standard. If you have the data sheet or the project list, attach it.
+216|Butterfly valves
+217|They regulate or shut off flow with a disc that turns a quarter turn. They are compact and light, and cover everything from general service to severe pressure and temperature conditions.
+218|Request a quote for butterfly valves
+219|See series
+220|Flanged butterfly valve with actuator.
+221|Illustrative image · S&amp;W Valves
+222|Types
+223|Concentric, double or triple offset
+224|The difference is the position of the shaft relative to the disc and the seat. That defines friction, seat type and the service it can handle.
+225|Concentric
+226|The shaft runs through the center of the disc and shutoff is achieved against an elastomer seat.
+227|Typical use
+228|Water, air and general service at moderate pressure and temperature.
+229|Double offset
+230|The shaft is offset from the disc center and the seat line: the disc lifts off before turning and rubs less.
+231|Higher pressures and temperatures, hydrocarbons and process service.
+232|Adds a third offset in the conical seat geometry: the disc closes without friction, with a metal seat.
+233|Severe service: steam, high temperature, hydrocarbons and critical isolation.
+234|How to choose
+235|What defines the right valve
+236|With this information the technical team can propose the right series or an equivalent alternative.
+237|Fluid
+238|Water, steam, hydrocarbons, chemicals or abrasives.
+239|Pressure and temperature
+240|They define the class and the body, disc and seat materials.
+241|Required shutoff
+242|Leakage class according to the project standard.
+243|Connection
+244|Wafer, lug or flanged, depending on the piping.
+245|Lever, gearbox, pneumatic or electric actuator.
+246|For example API 609, according to the specification.
+247|Available series
+248|Butterfly valve series
+249|Series from the S&amp;W Valves range (South Korea). Availability and variants are confirmed in the quote.
+250|Frequently asked questions
+251|About butterfly valves
+259|Flow meters
+261|Rotameters, variable area and turbine
+263|Transmitters and pressure switches
+265|Pressure gauges and seals
+267|Continuous level (radar, ultrasonic, hydrostatic)
+269|Level switches
+271|Temperature (RTD, thermocouples, thermowells)
+273|Thermometers and thermostats
+275|Densitometers
+277|Liquid and gas analytics
+279|Indicators and recorders
+281|Vibration and machinery protection
+283|Calibrators and HART communicators
+285|Manifolds and instrument valves
+294|PLC, RTU, HMI
+296|Power supplies, barriers and relays
+298|Control panels and junction boxes
+300|Instrumentation, control and power cables
+303|The ten families in the ATP Solutions catalog: valves, automation, instrumentation, piping, steam, heat exchangers, pumps, sanitary, fire protection and electrical control.
+304|Catalog · 10 families · 76 subfamilies
+305|Components to convey, control and measure industrial fluids, organized by family. Each subfamily shows the ATP line it belongs to.
+308|See family
+325|Request a quote for products
+332|Shell-and-tube heat exchangers
+334|Plate heat exchangers
+336|Air coolers
+342|Steam traps
+344|Separators, air vents and vacuum breakers
+346|Condensate pumps
+348|Silencers
+356|Seamless and welded sanitary tubing
+358|Tubing fittings
+360|Clamp, threaded and flanged unions
+362|Valves and components (ball, butterfly, diaphragm, control)
+364|Strainers
+366|Tank lids, manways and accessories
+368|Tank cleaning (CIP, spray balls)
+370|Sight glasses and sampling valves
+372|Sanitary pumps
+374|Mixers and agitators
+382|Pneumatic and diaphragm actuators
+384|Electric actuators
+386|Hydraulic and electro-hydraulic actuators
+388|Limit switch boxes
+390|Pneumatic accessories (filter regulators, boosters, lock-up)
+392|Positioners
+399|Centrifugal, double-diaphragm and peristaltic
+401|Metering pumps
+404|Materials and components for fire protection networks. Worth exploring when you are designing, expanding or maintaining a plant's fire protection network.
+405|Materials and components for fire protection networks.
+406|Worth exploring when you are designing, expanding or maintaining a plant's fire protection network.
+408|Ask about ATP Ignis
+409|What it includes
+410|ATP Ignis subfamilies
+411|Sorted by catalog family.
+412|Where it is used
+413|In-plant fire protection
+414|Other ATP lines
+415|Request a quote for ATP IGNIS
+417|Sanitary components for food and pharmaceutical processes. Worth exploring when the product being conveyed requires hygienic conditions and a cleanable installation.
+418|Sanitary components for food and pharmaceutical processes.
+419|Worth exploring when the product being conveyed requires hygienic conditions and a cleanable installation.
+421|Ask about ATP Purity
+422|ATP Purity subfamilies
+423|Food, beverage and pharma
+424|Request a quote for ATP PURITY
+426|Critical service and corrosive fluid handling. Worth exploring when the fluid attacks standard materials or when a failure puts process continuity at risk.
+427|Critical service and corrosive fluid handling.
+428|Worth exploring when the fluid attacks standard materials or when a failure puts process continuity at risk.
+430|Ask about ATP Critical
+431|ATP Critical subfamilies
+432|Oil &amp; gas and petrochemicals
+433|Mining
+434|Request a quote for ATP CRITICAL
+436|Measurement and instrumentation for process monitoring and control. Worth exploring when you need to know and record what happens in the line: pressure, flow or other process variables.
+437|Measurement and instrumentation for process monitoring and control.
+438|Worth exploring when you need to know and record what happens in the line: pressure, flow or other process variables.
+440|Ask about ATP Exact
+441|ATP Exact subfamilies
+442|Power generation
+443|Request a quote for ATP EXACT
+445|Detail engineering, valve and automation consulting and industrial project supply with ATP Solutions.
+446|From requirement to supply
+447|Beyond importing and distributing, ATP supports the technical definition of every order so that what arrives at the plant is what the process needs.
+448|Detail engineering
+449|We work from the project specification to define the conveyance and control components.
+450|What you get
+451|A technical review of your requirement and the definition of the components that solve it.
+452|Valve and automation consulting
+453|We help you select and size valves and actuators for the operating conditions.
+454|Support to choose the right valve for the fluid, pressure, temperature and type of operation.
+455|Project supply
+456|We coordinate the supply of components for a plant turnaround, an expansion or a maintenance plan.
+457|One point of contact to quote and supply your project's bill of materials.
+458|How we work
+459|Four steps
+460|The same process for a spare part or a plant turnaround.
+461|Requirement
+462|You share the list, the specification or the application.
+463|Technical review
+464|We validate service data, standards and materials.
+465|Proposal
+466|We quote the solution and, where appropriate, equivalent alternatives.
+467|Supply
+468|We coordinate supply and delivery to the plant.
+470|ISO 9001:2015 certified processes
+471|ATP's quality management system is certified to ISO 9001:2015. The certification covers the company's processes, not each product.
+472|Offices
+477|United States
+479|Peru
+480|Would you like us to review your requirement?
+484|Supplier of valves, instrumentation and fluid conveyance components in Argentina. Contact ATP Solutions and request a quote for your project.
+486|en_US
+488|Valves, instrumentation and fluid conveyance components. Request a quote for your project.
+491|Import and distribution · Argentina
+492|Valves, instrumentation and industrial fluid control
+493|We import and distribute components for plant turnarounds, expansions and maintenance. Our team supports you in technical selection and supply for your project.
+494|Explore products
+495|Pause video
+496|Globe control valve with pneumatic diaphragm actuator, three-quarter view: cast steel body, bolted flanges, bonnet, yoke and stem with travel indicator.
+498|Control valve with diaphragm actuator. Illustrative render.
+499|ATP in numbers
+500|product families
+501|subfamilies in the catalog
+502|specialized lines
+503|offices in Argentina, the US and Peru
+504|What component do you need?
+505|Ten families and 76 subfamilies. Choose a family or search for the part by name.
+506|Search by name: “butterfly”, “pressure gauge”, “steam trap”…
+507|+11 more
+509|+2 more
+511|+10 more
+512|+6 more
+513|+4 more
+514|Don't know what the part is called?
+515|Tell us the application
+516|and the technical team will guide you.
+517|Industries and applications
+518|Walk through a plant and find what goes where
+519|Tap a number to see what each zone solves and which ATP families cover it. Filter by industry to see what is used most in yours.
+520|Filter by industry
+521|Whole plant
+522|Diagram of a process plant with tank, pump, valves, instruments, heat exchanger, column, sanitary line, fire protection network and electrical panel.
+523|PIPE RACK
+530|1. Block and isolation
+531|2. Safety and relief
+532|3. Automation
+533|4. Measurement and control
+534|5. Pumping
+535|6. Steam and heat exchange
+536|7. Piping and connections
+537|8. Fire protection network
+538|9. Sanitary line
+539|10. Electrical control
+540|Plant zones
+541|Illustrative diagram · does not represent a real installation
+542|Four ATP lines
+543|Choose the line by application
+544|Each line brings together components for one type of service. If you know what you need to solve, start here.
+545|ATP lines
+546|36 subfamilies in 6 families
+547|See ATP Critical
+548|Ask about this line
+549|22 subfamilies in 5 families
+550|See ATP Exact
+551|8 subfamilies in 1 family
+552|See ATP Ignis
+553|10 subfamilies in 1 family
+554|See ATP Purity
+555|From requirement to delivery at the plant
+556|Technical support, beyond the product
+557|The same team that imports and distributes helps you define what you need.
+558|· Offices in Buenos Aires, Campana, Miami and Lima.
+559|See services
+560|Get to know ATP
+561|Do you have a specification or a bill of materials?
+562|Share your requirement so our team can review it.
+563|If you have a list:
+564|attach it as it is, in PDF, Excel or Word.
+565|If you don't know the part yet:
+566|tell us the fluid, the application and the operating conditions you know.
+567|Steps
+568|1. Your requirement
+569|2. Your details
+570|3. Review and send
+571|How would you like to start?
+572|I have a list or specification
+573|Request about
+574|Change
+575|Remove
+576|Family or line of interest
+577|(optional)
+578|I don't know yet
+583|Requirement details
+584|Paste the list or describe it in your own words: quantities, sizes, materials or standards you know.
+585|Attachment
+586|Choose file
+587|PDF, Excel, Word, CSV or image. Up to 10 MB. If it is Excel or CSV, we show you what we read.
+588|Remove file
+589|Next: your details
+590|Full name
+591|Company
+592|Work email
+593|Phone
+594|Next: review
+595|Back
+596|I agree that ATP Solutions may use this data to answer my request, in accordance with Argentine Personal Data Protection Law 25.326.
+597|Send request
+598|Prototype: no data is sent.
+599|Demo request validated. No data was sent.
+600|This is how the confirmation would look. In production, the request reaches ATP's sales team.
+601|Send another request
+604|Block and isolation
+605|Open, close or isolate a section of the line, including in severe service and with corrosive fluids.
+606|Safety and relief
+607|Protect tanks, equipment and piping from overpressure with safety and relief valves.
+608|Operate valves remotely or within a control loop, with actuators and positioners.
+609|Measurement and control
+610|Know pressure, flow, level or temperature and regulate the process with control valves.
+611|Move the fluid at the flow and pressure the process requires.
+612|Steam and heat exchange
+613|Heat or cool the process and recover condensate without losses.
+614|Piping and connections
+615|Pipes, flanges, gaskets, studs and fittings that connect the whole installation.
+616|Fire protection network
+617|Detect, raise the alarm and fight fire: sprinklers, hydrants, valves and pumping.
+618|Sanitary line
+619|Convey food or pharmaceutical product hygienically, with clean-in-place (CIP).
+620|Electrical control
+621|Panels, PLCs, power supplies and cables that drive pumps and valves.
+622|Oil & gas and petrochemicals
+623|Zone
+624|of 10
+625|">Request a quote for this application
+626|Industry:
+627|">See the industry page
+630|Tell us what fluid you convey, for what process and under what conditions (pressure, temperature, flow), even if you don't know the part's name.
+631|of 3:
+632|That format can't be attached. Use PDF, Excel, Word, CSV or an image.
+633|The file is larger than 10 MB. Make it smaller or share the details in the text field.
+634|We read
+635|from «
+636|». This is how the team receives it:
+637|more items.
+638|We couldn't preview «
+639|», but it will be attached anyway.
+640|Tell us what you need in a few words (at least 10 characters) or attach your list.
+641|Enter your full name.
+642|Enter your company name.
+643|Enter your email so we can reply.
+644|Check the email: the @ or the domain is missing (for example, name@company.com).
+645|Use only numbers, spaces, hyphens or the + sign.
+646|We need your consent to send the request.
+647|Starting point
+648|Application to solve
+649|List or specification
+650|Not defined
+651|items read
+652|No attachment
+653|Play video
+655|ATP Solutions imports and distributes solutions for industrial fluid conveyance and control. Offices in Buenos Aires, Campana, Miami and Lima. ISO 9001:2015 certified processes.
+656|We import, distribute and support every project
+657|ATP Solutions imports and distributes solutions for industrial fluid conveyance and control, and supports every customer in technical selection and supply.
+658|offices in 3 countries
+659|What we do
+660|More than a component supplier
+661|Three ways to work with ATP, from a single spare part to a full plant turnaround.
+662|Import and distribution
+663|Components to convey, control and measure industrial fluids, organized in ten families and four lines.
+664|Technical support
+665|We help define the right part for the fluid, pressure, temperature and project standard.
+666|One point of contact for plant turnarounds, expansions and maintenance plans.
+667|Map of the Americas with ATP's offices in Miami, Lima, Buenos Aires and Campana
+668|Where we are
+669|Four offices, one way of working
+670|From Argentina, the United States and Peru we serve industrial projects across the region.
+671|Address and contact: pending
+672|Quality
+673|Quality management system
+674|Pending: PDF certificate and scope
+675|Four lines
+676|One line for each type of service
+677|Each line brings together the components for one application.
+678|To be completed by ATP
+679|History, team and brands
+680|These blocks are loaded from the admin panel with the information ATP shares. This is how they look in the meantime.
+681|History
+682|Founding year, milestones and track record of ATP.
+683|Pending: text from ATP
+684|Team
+685|People, roles and photos of the sales and technical team.
+686|Pending: authorized photos and roles
+687|Brands we represent
+688|Manufacturers ATP works with. Logos are published only with written authorization.
+689|Pending: list and authorizations
+690|Let's work together
+691|Do you have a project or a plant turnaround coming up?
+693|Components for refineries, gas plants and petrochemicals: severe service valves, instrumentation, piping, steam and fire protection.
+694|Industry
+695|Refineries, gas treatment plants, terminals and petrochemicals: critical service, corrosive fluids and plant turnarounds on tight schedules.
+696|Request a quote for my plant
+697|Common needs
+698|Where to start
+699|Choose what you need to solve and we take you to the right product family.
+700|Ball, triple offset butterfly, gate and check valves.
+701|Pressure safety and relief
+702|Safety and relief valves (PSV/PRV) to protect equipment and lines.
+703|Process measurement and control
+704|Flow, pressure, level, temperature and control valves.
+705|Networks and connections
+706|Pipes, flanges, fittings, gaskets and studs.
+707|Steam traps, separators and condensate pumps.
+708|Plant fire protection
+709|Detection, UL/FM valves, sprinklers, foam and pumping.
+710|Plant turnarounds
+711|One point of contact for the whole list
+712|Share the bill of materials for the turnaround or expansion. The technical team reviews it, proposes equivalent alternatives when needed and coordinates supply across families in a single proposal.
+713|Do you have your turnaround list?
+714|Request a quote for oil &amp; gas and petrochemicals
+736|Series · triple offset butterfly · S&W Valves
+737|Engineering, consulting and supply
+738|Who we are, offices and certification
+739|Send your list or your application
+740|Search the catalog
+741|Search for a family, subfamily, line or series
+742|Results
+743|to move
+745|to open
+747|to close
+748|No results. Try another word or tell us the application in the form.

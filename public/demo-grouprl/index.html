@@ -388,6 +388,15 @@ footer a:hover{text-decoration:underline}
 .nlines a:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,29,40,.08)}
 .nlines b{font:700 22px var(--head)}.nlines span{color:var(--ink2)}.nlines small{font:500 12px var(--mono);color:var(--green)}
 @media (max-width:960px){.ndo,.nlines{grid-template-columns:minmax(0,1fr)}.niso{grid-template-columns:minmax(0,1fr)}}
+
+
+
+
+
+/* Botón de idioma (demo bilingüe) */
+.site-header .lang-sw,.drawer .lang-sw,#hdr .lang-sw,.lang-sw{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:0 .6rem;border:1px solid currentColor;border-radius:6px;font-weight:600;font-size:.85rem;letter-spacing:.04em;text-decoration:none;color:inherit}
+.site-header .lang-sw:hover,.lang-sw:hover{background:rgba(127,127,127,.12)}
+.lang-sw:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -398,6 +407,7 @@ footer a:hover{text-decoration:underline}
       <a class="logo" href="#inicio" aria-label="Group RL, inicio"><img src="img/rl-logo-h.png" alt="Raising Logistics LLC" width="754" height="240"></a>
       <nav class="main" aria-label="Principal" id="nav"></nav>
       <div class="hdr-r" style="display:flex;gap:8px;align-items:center">
+        <a class="lang-sw" href="en/" hreflang="en" lang="en" aria-label="English version" onclick="this.href=this.getAttribute('href').split('#')[0]+location.hash">EN</a>
         <button class="kbtn" id="kopen" type="button" aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg><span class="kl">Buscar</span> <kbd id="khint">Ctrl K</kbd></button>
         <a class="btn btn-g hcta" href="#cotizar">Enviar lista de materiales</a>
         <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="drawer" aria-label="Abrir menú">
