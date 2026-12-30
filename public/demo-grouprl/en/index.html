@@ -337,7 +337,10 @@ footer a:hover{text-decoration:underline}
 
 @media(max-width:1080px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.pkb{grid-template-columns:minmax(0,1fr)}.pksum{position:static}}
 @media(max-width:960px){
-  nav.main,.hcta,.kbtn .kl,.kbtn kbd{display:none}.mbtn{display:grid;place-items:center}.hdr-r{margin-left:auto}
+  nav.main,.hcta,.kbtn .kl,.kbtn kbd{display:none}
+  .kbtn{width:46px;height:46px;min-height:0;padding:0;justify-content:center;gap:0;color:var(--ink);flex-shrink:0}
+  .mbtn,#hdr .hdr-r .lang-sw{flex-shrink:0}
+  #hdr .hdr-r .lang-sw{min-width:46px;min-height:46px;border-radius:8px}.mbtn{display:grid;place-items:center}.hdr-r{margin-left:auto}
   .hgrid,.split,.bhero,.qgrid,.cta .wrap,.shead{grid-template-columns:minmax(0,1fr)}
   .hgrid{padding-block:36px 10px;gap:20px}
   .lines,.sup{grid-template-columns:minmax(0,1fr)}
@@ -700,7 +703,7 @@ function initJourney(){
   cleanups.push(() => { removeEventListener('scroll', on); removeEventListener('resize', on); });
 }
 const packBuilder = (full) => `<div class="pkb">
-  <div class="pkopts" role="group" aria-label="Fire protection system stages">${PACK.map((p,i)=>`<button type="button" class="pko" data-i="${i}" aria-pressed="${i<3}"><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2"/></svg></span>${img('paquete-'+(i+1),'')}<b>${p[0]}</b>${full?`<span class="d">${p[1]}</span>`:`<span class="d">${PACKD[i]}</span>`}<span class="mk">${p[2]}</span></button>`).join('')}</div>
+  <div class="pkopts" role="group" aria-label="Fire protection system stages">${PACK.map((p,i)=>`<button type="button" class="pko" data-i="${i}" aria-pressed="true"><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2"/></svg></span>${img('paquete-'+(i+1),'')}<b>${p[0]}</b>${full?`<span class="d">${p[1]}</span>`:`<span class="d">${PACKD[i]}</span>`}<span class="mk">${p[2]}</span></button>`).join('')}</div>
   <aside class="pksum" aria-live="polite"><span class="eyebrow">Your package</span><div class="pkbar" aria-hidden="true">${PACK.map(()=>'<i></i>').join('')}</div><ol id="pklist"></ol>
     <p id="pkmeta" style="font-size:14px;color:#AEBBC8"></p><button class="btn btn-g" type="button" id="pkgo">Quote this package ${ar}</button></aside>
 </div>`;
