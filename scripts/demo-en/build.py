@@ -91,7 +91,7 @@ def iq(v, fn):
     return quote((t or raw).replace('&amp;', '&'), safe='').replace('%26', '%26') if t else v
 
 def strip_lang(s):
-    s = re.sub(r'\n/\* Botón de idioma \(demo bilingüe\) \*/\n(?:[^\n]*lang-sw[^\n]*\n)+', '\n', s)
+    s = re.sub(r'\n/\* Botón de idioma \(demo bilingüe\) \*/\n(?:[^\n]*lang-sw[^\n]*\n)+', '', s)
     return re.sub(r'\s*<a class="lang-sw"[^>]*>[^<]*</a>', '', s)
 
 def add_atp_lang(s, href, txt, label, hl):
